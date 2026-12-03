@@ -14,8 +14,8 @@
     "丁琮祐": "Congyou Ding",
     "丁琮祐的形象照": "Portrait of Congyou Ding",
     "工業設計與機械背景": "Industrial Design & Mechanical Engineering",
-    "工業設計與機械製圖雙背景，熟悉 CMF、3D 建模、工程圖與包裝設計，能兼顧外觀美感與量產可行性。也會用 Claude 與腳本把重複的工作自動化，做過簡報生成、新聞推播與內部網站，並推廣到團隊。":
-      "Trained in both industrial design and mechanical drafting, with hands-on experience in CMF, 3D modeling, engineering drawings and packaging design. I balance good looks with manufacturability. I also use Claude and scripts to automate repetitive work, having built slide generation, news alerts and an internal website, and rolled them out to my team.",
+    "工業設計與機械製圖雙背景，熟悉 CMF、3D 建模、工程圖與包裝設計，能兼顧外觀美感與量產可行性。也會用 Claude 與腳本把重複的工作自動化，做過簡報生成、新聞推播與網站，並推廣到團隊。":
+      "Trained in both industrial design and mechanical drafting, with hands-on experience in CMF, 3D modeling, engineering drawings and packaging design. I balance good looks with manufacturability. I also use Claude and scripts to automate repetitive work, having built slide generation, news alerts and a website, and rolled them out to my team.",
     "看履歷": "View résumé",
     "跳過": "Skip",
     "切換封面人物": "Switch the hero picture",
@@ -36,7 +36,7 @@
     "簡報自動生成": "Slide generation",
     "排程推播": "Scheduled alerts",
     "Claude 技能": "Claude skills",
-    "內部網站": "Internal websites",
+    "網站": "Websites",
     "本網站的文字、圖片、版面，以及原創角色「DOTTI 丁點」的造型、設定、3D 模型與貼圖，皆為丁琮祐創作並保有著作權；未經書面授權請勿重製、改作或商業使用，引用請註明出處。": "All text, images and layouts on this site, and the original character DOTTI (its design, profile, 3D model and stickers), are created and copyrighted by Congyou Ding. Do not copy, adapt or use them commercially without written permission, and credit the source when quoting.",
     "文中提及的 LINE、Claude、SolidWorks 等名稱與商標，屬各自權利人所有。": "LINE, Claude, SolidWorks and other names mentioned are trademarks of their respective owners.",
     "隱私：本站用 Cloudflare 統計瀏覽與履歷下載次數，只記總數，不使用 cookie，也不記錄你的 IP 或身分。": "Privacy: this site uses Cloudflare to count page views and résumé downloads. Only totals are kept: no cookies, and no IP address or other personal data.",
@@ -56,12 +56,12 @@
 
     /* 關於 */
     "關於": "About",
-    "高雄科技大學工業設計系畢業的我，2025 年底進入宇隆科技擔任助理工程師，2026 年中升任副工程師。工作從拆圖、繪製工程圖開始，接著學機構設計；因為有工業設計背景，也接手包裝和品牌相關的設計。":
-      "A graduate of the Department of Industrial Design at National Kaohsiung University of Science and Technology, I joined TURVO as an assistant engineer at the end of 2025 and was promoted to associate engineer in mid-2026. I started by breaking down assemblies and drafting engineering drawings, then moved on to mechanism design. With my industrial design background, I also took on packaging and brand design.",
-    "2026 年初主動把 Claude 和自動化工具導入部門的工作流程：把公司簡報規範寫成生成規則，一份簡報從 8 小時縮短到約 1 小時；也建了內部協作網頁，讓資料和進度集中在同一個地方。參加外部 AI 應用課程後，在部門內辦分享、帶同事實際操作，讓團隊一起用上這些工具。":
-      "In early 2026 I took the initiative to bring Claude and automation tools into my department's workflow. I turned the company's presentation guidelines into generation rules, cutting a slide deck from 8 hours to about 1. I also built an internal collaboration site that keeps files and progress in one place. After an external course on applied AI, I ran sessions in my department and walked colleagues through hands-on practice so the whole team could use these tools.",
+    "高雄科技大學工業設計系畢業的我，2025 年底進入現任公司擔任助理工程師，2026 年中升任副工程師。工作從拆圖、繪製工程圖開始，接著學機構設計；因為有工業設計背景，也接手包裝和品牌相關的設計。":
+      "A graduate of the Department of Industrial Design at National Kaohsiung University of Science and Technology, I joined my current company as an assistant engineer at the end of 2025 and was promoted to associate engineer in mid-2026. I started by breaking down assemblies and drafting engineering drawings, then moved on to mechanism design. With my industrial design background, I also took on packaging and brand design.",
+    "2026 年初主動把 Claude 和自動化工具導入部門的工作流程：把公司簡報規範寫成生成規則，一份簡報從 8 小時縮短到約 1 小時；也建了協作網頁，讓資料和進度集中在同一個地方。參加外部 AI 應用課程後，在部門內辦分享、帶同事實際操作，讓團隊一起用上這些工具。":
+      "In early 2026 I took the initiative to bring Claude and automation tools into my department's workflow. I turned the company's presentation guidelines into generation rules, cutting a slide deck from 8 hours to about 1. I also built an collaboration site that keeps files and progress in one place. After an external course on applied AI, I ran sessions in my department and walked colleagues through hands-on practice so the whole team could use these tools.",
     "經歷": "Experience",
-    "宇隆科技股份有限公司": "TURVO International Co., Ltd.",
+    "現任公司": "Current employer",
     "副工程師": "Associate Engineer",
     "2026 年中 至今": "Mid-2026 – present",
     "助理工程師": "Assistant Engineer",
@@ -255,7 +255,7 @@
     "平日自動執行": "Runs every weekday",
     "電腦開著就會自動跑完，不需要手動操作。": "Runs by itself while the computer is on; nothing to do by hand.",
     "可延伸到其他用途": "Room to grow",
-    "同一套做法可以改成競品監控或公司內部日報。":
+    "同一套做法可以改成競品監控或團隊日報。":
       "The same setup can become competitor tracking or an internal daily report.",
     "實際效益":
       "Results",
