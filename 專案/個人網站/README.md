@@ -37,7 +37,7 @@
 └─ 社群/                 大頭貼、LinkedIn 封面（不上網站）
 ```
 
-個人名片（含手機）已經移到 [`專案/名片/`](../名片/README.md)，不在這個專案裡。
+個人名片含手機，不放在這個公開倉庫。
 
 ## 版面
 - 版面 A：上方一排淺藍底頁首（大頭照、姓名、介紹、按鈕）；下方左側 380px「關於」淺灰卡片，捲動時固定在左邊（卡片比畫面高時，卡片內可捲動）；右側作品條列。
@@ -67,7 +67,7 @@
 - **網站分享預覽圖（公開）**：`site/assets/brand/og.png`（1200 × 630），照首頁封面排（2026-12-02 改，同日第二版）：淺藍灰底、白色超大「丁」從右上角出血、左上 LOGO＋CONGYOU、左邊主視覺大標與一行事實、右邊 3D 丁點（正面、左眼眨眼、兩手朝下、身體往右傾 10°，放大到只露出頭和手、下緣被深藍條切齊；不放本人照片、不放名片。圖檔 `工具/og-dotti.png`：用 `專案/丁點/工具/render_avatar.html` 以 yaw 0、pitch 4、roll 0、dist 240、ty 38、wink 渲染 1600 × 1600，rembg 去背後順時針轉 10°，裁到手的下緣）、網址在深藍條；每頁的 Open Graph／Twitter 標籤都指向它。大標、事實文字寫在 `工具/make_images.py` 的 `HEADLINE`、`FACTS`（網站改了要同步），圖讀 `工具/og-dotti.png`；換圖或改文字後 `python 工具/make_images.py` 重新產生。
 - **Google 搜尋縮圖不放照片**：`site/robots.txt` 禁止搜尋引擎抓 `assets/photo/`；首頁結構化資料（JSON-LD）把縮圖指定為正方形 LOGO `site/assets/brand/logo-square.png`（1200 × 1200，也由 `make_images.py` 產生）。`site/sitemap.xml` 列出全部頁面。Google 要等重新檢索才會換圖，可到 Search Console 對首頁「要求建立索引」加快。
 - LINE、Facebook 會快取預覽：換圖後若還是舊的，到 Facebook「分享偵錯工具」重新抓取；LINE 通常要等一段時間。
-- 個人名片（含手機與 LINE）在 [`專案/名片/`](../名片/README.md)。
+- 個人名片含手機與 LINE，不公開。
 
 ## 驗收紀錄 v2（web-design-review，2026-12-01）
 - 看過 1440、1024、768、390 四種寬度、五個頁面：沒有橫向捲動、圖片都載得到，鍵盤 Tab 焦點框看得到。
