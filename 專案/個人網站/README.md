@@ -234,12 +234,12 @@ npm run check:a11y
 - 沒測：實機手機觸控、慢速網路。
 
 ## 英文版
-- 英文名字用 Congyou Ding；公司譯為 TURVO International Co., Ltd.；新民高中譯為 Shin Min High School；證照乙級／丙級譯為 Level B／Level C。
+- 英文名字用 Congyou Ding；新民高中譯為 Shin Min High School；證照乙級／丙級譯為 Level B／Level C。
 - 「下載履歷 PDF」按下去會展開選單，可選中文版或英文版（英文模式顯示 Chinese／English）。
 - 3D 模型頁（`dotti-3d.html`）沒有翻譯。
 
 ## 待補資料
-- 丁點（原名福比）以個人名義創作，原本為 TUF ONE 設計但尚未在宇隆內部討論，2026-12-02 改為個人角色；網站只介紹角色本身，不放和 TUF ONE LOGO 融合、品牌定位等設計板。
+- 丁點以個人名義創作，著作權屬作者個人；網站只介紹角色本身。
 - 第二版：發展自己的風格（個人主色、字體、LOGO）。
 
 ## 心得與待改進
