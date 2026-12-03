@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>找不到這個頁面｜丁琮祐</title>
+<meta name="robots" content="noindex">
+<meta name="author" content="丁琮祐">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<!-- GitHub Pages 會把這頁用在任何不存在的網址，所以連結都用根目錄開頭的絕對路徑 -->
+<link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=20261203g">
+<style>
+  /* 頁面至少一個螢幕高：中間區塊撐開，頁尾貼在最下面，底下不留白 */
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  main { flex: 1; display: flex; flex-direction: column; }
+  .nf { flex: 1; position: relative; overflow: hidden; min-height: 60vh; display: flex; align-items: center; }
+  .nf .wrap { position: relative; z-index: 1; width: 100%; }
+  .nf-code { margin: 0; font-family: var(--num); font-weight: 700; font-size: clamp(88px, 16vw, 168px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+  .nf-rule { width: 85px; height: 4px; margin: 20px 0 24px; background: var(--ink); }
+  .nf h1 { margin: 0 0 8px; font-size: 28px; font-weight: 900; line-height: 1.35; color: var(--ink); }
+  .nf p { margin: 0 0 28px; max-width: 32em; }
+  .nf-mark { position: absolute; right: -40px; top: 50%; width: min(52vw, 560px); height: auto; transform: translateY(-50%); z-index: 0; pointer-events: none; }
+  @media (max-width: 600px) {
+    .nf { min-height: 0; padding: 24px 0 48px; }
+    .nf-mark { right: -60px; top: 0; width: 300px; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<main id="top">
+  <section class="nf">
+    <svg class="nf-mark" viewBox="7 9 34 33" aria-hidden="true">
+      <path d="M7 9h27.5l6.5 6.5H7z" fill="#E1E8F2"/>
+      <path d="M34.5 9H41v6.5z" fill="#E1E8F2"/>
+      <path d="M21 17.5h6V34a8 8 0 0 1-8 8h-5v-6h5a2 2 0 0 0 2-2z" fill="#E1E8F2"/>
+    </svg>
+    <div class="wrap">
+      <p class="nf-code">404</p>
+      <div class="nf-rule"></div>
+      <h1>找不到這個頁面</h1>
+      <p>網址可能打錯了，或這個頁面已經移除。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>回到主頁</a>
+        <a class="btn btn-ghost" href="/#works">看作品</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-row">
+      <span class="contact">
+        <img class="footer-logo" src="/assets/brand/logo-reverse.svg" alt="" width="40" height="40">
+        <span class="dl dl-footer">
+          <button type="button" class="dl-btn footer-btn" aria-expanded="false" aria-controls="resume-menu">看履歷<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <span class="dl-menu" id="resume-menu" hidden>
+            <a href="/assets/resume.pdf" target="_blank" rel="noopener">中文版</a>
+            <a href="/assets/resume-en.pdf" target="_blank" rel="noopener" hreflang="en">英文版</a>
+          </span>
+        </span>
+        <a href="mailto:p92072718@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>p92072718@gmail.com</a>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>臺中市，臺灣</span>
+      </span>
+      <span>© 2026 丁琮祐　版權所有</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/menu.js?v=20261203g"></script>
+<script src="/i18n.js?v=20261203g"></script>
+</body>
+</html>

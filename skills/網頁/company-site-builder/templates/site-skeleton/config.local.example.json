@@ -1,0 +1,6 @@
+{
+  "_說明": "複製成 config.local.json（不進 Git、更新不會覆蓋），只放這台正式伺服器專用的設定；有寫的欄位蓋過 config.production.json",
+  "deployDir": ".",
+  "port": 8080,
+  "tls": {"cert": "certs/server.crt", "key": "certs/server.key"}
+}

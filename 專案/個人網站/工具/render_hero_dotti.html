@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>丁點大頭貼渲染</title>
+<style>
+:root{--bg:#f3f6fa;--ink:#0b2545}
+body{margin:0;background:#dde3ec;color:var(--ink);font:14px/1.6 system-ui,"Noto Sans TC",sans-serif;padding:16px}
+canvas{width:min(540px,100%);height:auto;display:block;background:#8a8a8a}
+button{font:inherit;padding:6px 14px;margin:8px 8px 0 0}
+#log{white-space:pre-wrap}
+</style></head>
+<body>
+<!-- 用新配色（B 組）的 3D 模型重新渲染丁點大頭貼。模型讀自 ../丁點 DOTTI 3D.html 內嵌的 GLB。
+     左眼做成眨眼：隱藏左邊的圓眼與高光，改放一條深藍弧線。
+     需要用 工具/render_server.py 開（存檔時 POST 回伺服器）。 -->
+<div id="wrap"></div>
+<button id="save1080">存 1080（通用）</button><button id="save640">存 640（LINE）</button>
+<div id="log">載入中…</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const BG = 0xf3f6fa, NAVY = 0x0b2545;
+const log = t => document.getElementById('log').textContent = t;
+
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true, alpha:true});
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
+document.getElementById('wrap').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene(); scene.background = null; renderer.setClearColor(0x000000, 0);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+// 燈光：和 3D 頁相同（flat 組），地面反光改冷灰
+const key = new THREE.DirectionalLight(0xffffff, 0.55); key.position.set(-60,120,300); key.castShadow = true;
+key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-140,right:140,top:140,bottom:-140,near:10,far:600}); key.shadow.radius = 6; key.shadow.bias = -0.0005;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 1.0); fill.position.set(0,60,300); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xfff1e6, 0.35); rim.position.set(200,60,-200); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfd8e6, 0.75));
+
+const cam = new THREE.PerspectiveCamera(28, 1, 1, 3000);
+const rig = new THREE.Group(); scene.add(rig);
+
+// 構圖參數（可在主控台用 setView({...}) 調整）
+const V = window.V = {yaw:-12, pitch:4, roll:0, dist:230, tx:0, ty:40, fov:28, wink:false};
+window.setView = (o, w, h) => { Object.assign(V, o); render(w, h); return V; };
+
+let winkGroup = null, EYE_MATS = null;
+// 裁左眼的切面定義在模型座標（x<0 裁掉），每次渲染跟著丁點的旋轉換算到世界座標；
+// 直接用世界座標的話，丁點轉身後會切到右眼的邊緣。
+const CLIP_BASE = new THREE.Plane(new THREE.Vector3(1,0,0), 0), clip = [CLIP_BASE.clone()];
+function render(w = 1080, h = w) {
+  renderer.setSize(w, h, false);
+  cam.fov = V.fov; cam.aspect = w / h; cam.updateProjectionMatrix();
+  rig.rotation.set(0, THREE.MathUtils.degToRad(V.yaw), 0);
+  rig.updateMatrixWorld(true); clip[0].copy(CLIP_BASE).applyMatrix4(window.G?(G.updateMatrixWorld(true),G.matrixWorld):rig.matrixWorld);
+  const p = THREE.MathUtils.degToRad(V.pitch);
+  cam.position.set(V.tx, V.ty + Math.sin(p) * V.dist, Math.cos(p) * V.dist);
+  cam.up.set(Math.sin(THREE.MathUtils.degToRad(V.roll)), Math.cos(THREE.MathUtils.degToRad(V.roll)), 0);
+  cam.lookAt(V.tx, V.ty, 0);
+  if (winkGroup) winkGroup.visible = V.wink;
+  if (EYE_MATS) for (const m of EYE_MATS) { const want = V.wink ? clip : []; if (m.clippingPlanes !== want) { m.clippingPlanes = want; m.needsUpdate = true; } }
+  renderer.render(scene, cam);
+}
+
+async function save(w, name, h = w) {
+  render(w, h);
+  const blob = await new Promise(r => renderer.domElement.toBlob(r, 'image/png'));
+  const res = await fetch('/?name=' + encodeURIComponent(name), {method:'POST', body:blob});
+  const t = await res.text(); render(1080); log(t); return t;
+}
+window.saveAll = async () => [await save(1080,'DOTTI_大頭貼_通用_Threads等_1080.png'), await save(640,'DOTTI_大頭貼_LINE官方帳號_640.png')];
+document.getElementById('save1080').onclick = () => save(1080,'DOTTI_大頭貼_通用_Threads等_1080.png');
+// 履歷用：3/4 視角、雙眼睜開、540 × 347（和履歷版面的圖框同比例）
+window.saveResume = async () => { const keep = {...V}; setView({yaw:-35, pitch:10, roll:0, dist:188, tx:0, ty:36, wink:false}); const t = await save(1080, 'DOTTI_3D_履歷用.png', 694); setView(keep); return t; };
+document.getElementById('save640').onclick = () => save(640,'DOTTI_大頭貼_LINE官方帳號_640.png');
+
+// 讀模型
+const html = await (await fetch('/model.html')).text();
+const b64 = html.match(/<script id="glb"[^>]*>([\s\S]*?)<\/script>/)[1].trim();
+const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+new GLTFLoader().parse(bin.buffer, '', g => {
+  const eyeBoxes = [];
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = o.name.includes('body'); o.receiveShadow = true;
+    const m = o.material; m.envMapIntensity = .55;
+    if (o.name.includes('body')) { m.sheen = 0; m.roughness = .62; }
+    if (o.name === 'eye') { m.metalness = 0; m.roughness = .45; m.envMapIntensity = .12; }
+  });
+  rig.add(g.scene); window.G=g.scene; window.THREE=THREE;
+  g.scene.updateMatrixWorld(true);
+
+  // 左眼（畫面左 = x<0）：裁掉圓眼和高光，改成弧線
+  const eye = g.scene.getObjectByName('eye'), shine = g.scene.getObjectByName('shine');
+  for (const o of [eye, shine]) { o.material = o.material.clone(); o.material.clippingPlanes = clip; }
+  EYE_MATS = [eye.material, shine.material];
+  // 量左眼位置
+  const pos = eye.geometry.attributes.position, v = new THREE.Vector3(), box = new THREE.Box3();
+  for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(eye.matrixWorld); if (v.x < 0) box.expandByPoint(v); }
+  const c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+  const r = Math.max(sz.x, sz.y) / 2;
+  // 弧線：沿著眼睛前緣，上拱的半圓弧，略往前凸貼著身體
+  const pts = [];
+  for (let i = 0; i <= 24; i++) {
+    const a = Math.PI * (0.1 + 0.8 * i / 24);
+    pts.push(new THREE.Vector3(c.x - Math.cos(a) * r * 1.3, c.y - r * 0.35 + Math.sin(a) * r * 0.75, box.max.z - r * 0.25 - Math.abs(Math.cos(a)) * r * 0.15));
+  }
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, r * 0.27, 12, false),
+    new THREE.MeshStandardMaterial({color: NAVY, roughness:.45, metalness:0, envMapIntensity:.12}));
+  const capGeo = new THREE.SphereGeometry(r * 0.27, 16, 12);
+  const caps = [pts[0], pts[pts.length - 1]].map(p => { const s = new THREE.Mesh(capGeo, tube.material); s.position.copy(p); return s; });
+  winkGroup = new THREE.Group(); winkGroup.add(tube, ...caps);
+  g.scene.attach(winkGroup);
+  window.EYE = {c: c.toArray().map(n => +n.toFixed(2)), size: sz.toArray().map(n => +n.toFixed(2))};
+  window.READY=true; render(); log('完成。左眼中心 ' + JSON.stringify(window.EYE));
+}, e => log('模型載入失敗：' + e));
+window.feet=()=>{const b=G.getObjectByName('body');const P=b.geometry.attributes.position;const v=new THREE.Vector3();const h={};for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(b.matrixWorld);if(v.y<14){const k=Math.round(v.y/2)*2+':'+Math.round(v.x/5)*5;h[k]=(h[k]||0)+1;}}return h;};
+window.names=()=>{const a=[];G.traverse(o=>{if(o.isMesh){const b=new THREE.Box3().setFromObject(o);a.push(o.name+' '+b.min.toArray().map(n=>n.toFixed(1))+' | '+b.max.toArray().map(n=>n.toFixed(1)));}});return a;};
+
+window.pose=(o)=>{ // o: {foot:+1 角色左腳(+x)/-1 右腳, lift:度, tilt:度（正=往 -x 側倒）}
+  const b=G.getObjectByName('body'); const P=b.geometry.attributes.position;
+  if(!window.ORIG) window.ORIG=P.array.slice();
+  const A=P.array; A.set(window.ORIG);
+  const inv=new THREE.Matrix4().copy(b.matrixWorld).invert(), v=new THREE.Vector3();
+  const sm=(e0,e1,x)=>{const t=Math.min(1,Math.max(0,(x-e0)/(e1-e0)));return t*t*(3-2*t);};
+  const f=o.foot||1, th=THREE.MathUtils.degToRad(o.lift||0)*f, px=2*f, py=9;
+  if(o.lift){ for(let i=0;i<P.count;i++){ v.fromBufferAttribute(P,i).applyMatrix4(b.matrixWorld);
+      const w=sm(11,4,v.y)*sm(1,6,v.x*f); if(w<=0) continue;
+      const dx=v.x-px, dy=v.y-py, c=Math.cos(th*w), s_=Math.sin(th*w);
+      v.set(px+dx*c-dy*s_, py+dx*s_+dy*c, v.z); v.applyMatrix4(inv); P.setXYZ(i,v.x,v.y,v.z); } }
+  P.needsUpdate=true; b.geometry.computeVertexNormals(); b.geometry.computeBoundingSphere();
+  // 整隻傾斜：以站著那隻腳的腳底為軸
+  const t=THREE.MathUtils.degToRad(o.tilt||0), pv=new THREE.Vector3(-10*f,0,0);
+  G.rotation.set(0,0,t); G.position.copy(pv).sub(pv.clone().applyAxisAngle(new THREE.Vector3(0,0,1),t));
+  G.updateMatrixWorld(true); return 'ok';
+};
+window.shot=(o,w,h)=>{ setView(o,w,h); return renderer.domElement.toDataURL('image/png'); };
+</script>
+</body></html>

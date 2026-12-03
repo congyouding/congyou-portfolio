@@ -1,0 +1,5 @@
+# Keep the headshot out of search results (Google thumbnails and image search).
+User-agent: *
+Disallow: /assets/photo/
+
+Sitemap: https://congyou727.com/sitemap.xml

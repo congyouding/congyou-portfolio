@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="丁琮祐 標誌（深色底用）">
+  <!-- 反白版：放在深藍底上，筆畫白色、倒角淺藍 -->
+  <path d="M7 9h27.5l6.5 6.5H7z" fill="#FFFFFF"/>
+  <path d="M34.5 9H41v6.5z" fill="#6FA5FF"/>
+  <path d="M21 17.5h6V34a8 8 0 0 1-8 8h-5v-6h5a2 2 0 0 0 2-2z" fill="#FFFFFF"/>
+  <!-- 丁點：反白版的點用淺藍 -->
+  <rect x="31.75" y="35.75" width="6.5" height="6.5" rx="3.25" fill="#6FA5FF"/>
+</svg>

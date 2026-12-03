@@ -1,0 +1,9 @@
+{
+  "_說明": "複製成 mail.json（正式版）或 mail.test.json（測試版），填好後不用重開伺服器。這個檔不進 Git、不要貼在對話裡",
+  "host": "smtp.example.com",
+  "port": 587,
+  "secure": false,
+  "user": "noreply@example.com",
+  "pass": "",
+  "from": "公司網站 <noreply@example.com>"
+}

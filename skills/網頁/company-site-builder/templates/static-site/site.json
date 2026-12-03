@@ -1,0 +1,11 @@
+{
+  "name": "[佔位] 公司名稱",
+  "tagline": "[佔位] 一句話：做什麼、給誰",
+  "color": "#3b5bdb",
+  "base": "/",
+  "domain": "",
+  "logo": "",
+  "ogImage": "",
+  "footer": "[佔位] 地址｜電話",
+  "nav": [["首頁", "./"], ["產品", "products.html"], ["關於我們", "about.html"], ["聯絡我們", "contact.html"]]
+}

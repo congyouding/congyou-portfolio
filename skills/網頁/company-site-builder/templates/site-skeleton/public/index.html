@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公司網站</title>
+<meta name="theme-color" content="#3b5bdb">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/css/app.css">
+<!-- 整頁縮放：最先載入（js/zoom.js） -->
+<script src="/js/zoom.js"></script>
+</head>
+<body>
+<header class="sh">
+  <!-- LOGO：放原檔（assets/logo.png），不要用文字或 SVG 模仿。沒有原檔前用佔位框 -->
+  <a class="sh-logo" href="#/" aria-label="回首頁"><span class="ph">公司 LOGO</span><span id="siteName"></span></a>
+  <nav id="gnav" class="gnav" aria-label="主選單"></nav>
+  <button id="who" class="who" data-act="userMenu" hidden></button>
+</header>
+<main id="main"><p class="empty">載入中…</p></main>
+<footer class="sf" id="siteF"></footer>
+<div id="modal" class="ov" hidden></div>
+<!-- 程式：依順序載入，後面的檔案會用到前面定義的東西；main.js 最後 -->
+<script src="/js/core.js"></script>
+<script src="/js/login.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/pages.js"></script>
+<script src="/js/admin.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

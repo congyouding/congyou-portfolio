@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丁.｜丁琮祐的個人網站</title>
+<meta name="description" content="丁琮祐的個人網站：工業設計與機械背景，用 AI 把工作自動化。這裡放我的設計作品、AI 工具和持續更新的實作紀錄。">
+<meta name="author" content="丁琮祐">
+<meta name="copyright" content="© 2026 丁琮祐 版權所有">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="丁.｜丁琮祐的個人網站">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="丁.｜丁琮祐的個人網站">
+<meta property="og:description" content="丁琮祐的個人網站：工業設計與機械背景，用 AI 把工作自動化。這裡放我的設計作品、AI 工具和持續更新的實作紀錄。">
+<meta property="og:url" content="https://congyou727.com/">
+<meta property="og:image" content="https://congyou727.com/assets/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="丁點與網站大標：把想法做出來，也把方法分享出去。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://congyou727.com/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"丁.｜丁琮祐的個人網站","url":"https://congyou727.com/",
+ "primaryImageOfPage":{"@type":"ImageObject","url":"https://congyou727.com/assets/brand/logo-square.png","width":1200,"height":1200},
+ "image":["https://congyou727.com/assets/brand/logo-square.png","https://congyou727.com/assets/brand/og.png"]}
+</script>
+<link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=20261203g">
+<script>
+/* 丁點開場動畫：每個分頁只播一次；網址帶 #錨點、系統設定「減少動態效果」時不播；?intro 強制播。動畫在 intro.js */
+(function () {
+  try {
+    var force = /[?&]intro(=|&|$)/.test(location.search);
+    var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!force && (location.hash || rm || sessionStorage.getItem("dotti-intro"))) return;
+    sessionStorage.setItem("dotti-intro", "1");
+    document.documentElement.classList.add("intro-on");
+    var s = document.createElement("script"); s.src = "intro.js?v=20261203g"; document.head.appendChild(s);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<div id="dotti-intro">
+  <svg id="stage" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+    <defs>
+      <clipPath id="clipBar"><rect id="clipBarR" x="0" y="0" width="0" height="48"/></clipPath>
+      <clipPath id="clipStem"><rect id="clipStemR" x="0" y="0" width="48" height="0"/></clipPath>
+      <clipPath id="clipChip"><rect id="clipChipR" x="34" y="9" width="8" height="0"/></clipPath>
+    </defs>
+    <rect id="bg" fill="#0B2545"/>
+    <g id="grid" stroke="#6FA5FF" fill="none"></g>
+    <g id="world">
+      <g id="barG"><g clip-path="url(#clipBar)"><path d="M7 9h27.5l6.5 6.5H7z" fill="#fff"/></g><g id="chipG" clip-path="url(#clipChip)"><path d="M34.5 9H41v6.5z" fill="#6FA5FF"/></g></g>
+      <g clip-path="url(#clipStem)"><path d="M21 17.5h6V34a8 8 0 0 1-8 8h-5v-6h5a2 2 0 0 0 2-2z" fill="#fff"/></g>
+      <g id="dotG"><path id="dotP" fill="#6FA5FF"/></g>
+      <ellipse id="shadow" rx="3.6" ry=".7" fill="#000"/>
+      <g id="headG"><g id="headOpen"></g><g id="headWink"></g></g>
+      <g id="dottiG"></g>
+      <g id="starsG"></g>
+      <g id="linesG"></g>
+    </g>
+    <circle id="reveal" fill="#F3F6FA" r="0"/>
+  </svg>
+  <div class="intro-ctl"><button type="button" id="dotti-snd" aria-pressed="false" aria-label="開啟音效"></button><button type="button" id="dotti-skip">跳過</button></div>
+</div>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="nav-brand" href="#top" aria-label="CONGYOU，丁琮祐的個人網站，回到頂端"><img src="assets/brand/logo.svg" alt="" width="40" height="40"><span class="brand-en" lang="en">CONGYOU</span></a>
+    <nav aria-label="主選單">
+      <a href="#about">關於</a>
+      <a href="#track-design">設計</a>
+      <a href="#track-ai">AI 自動化</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+    <button type="button" class="lang-btn" aria-label="Switch to English" title="English" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <!-- wide screens: bar fixed at the top right, hook pinned to the hero bottom edge, stem fills between -->
+      <svg class="hero-bar" viewBox="7 9 34 33"><path d="M7 9h27.5l6.5 6.5H7z" fill="#FFFFFF"/><path d="M34.5 9H41v6.5z" fill="#FFFFFF"/></svg>
+      <div class="hero-stem"></div>
+      <svg class="hero-hook" viewBox="14 26 13 16"><path d="M21 26h6V34a8 8 0 0 1-8 8h-5v-6h5a2 2 0 0 0 2-2z" fill="#FFFFFF"/></svg>
+      <!-- narrow screens: the whole logo as one piece -->
+      <svg class="hero-mark" viewBox="7 9 34 33"><path d="M7 9h27.5l6.5 6.5H7z" fill="#FFFFFF"/><path d="M34.5 9H41v6.5z" fill="#FFFFFF"/><path d="M21 17.5h6V34a8 8 0 0 1-8 8h-5v-6h5a2 2 0 0 0 2-2z" fill="#FFFFFF"/></svg>
+    </div>
+    <div class="wrap">
+    <div>
+      <h1 class="headline"><span class="hl-line">把想法做出來，</span><br><span class="hl-line hl">也把方法分享出去。</span></h1>
+      <p class="intro">工業設計與機械製圖雙背景，熟悉 CMF、3D 建模、工程圖與包裝設計，能兼顧外觀美感與量產可行性。也會用 Claude 與腳本把重複的工作自動化，做過簡報生成、新聞推播與內部網站，並推廣到團隊。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#works">看我做了什麼<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a>
+        <div class="dl dl-contact">
+          <button type="button" class="btn btn-ghost dl-btn" aria-expanded="false" aria-controls="contact-menu">聯絡我<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <div class="dl-menu contact-menu" id="contact-menu" hidden>
+            <a href="mailto:p92072718@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg><span>p92072718@gmail.com</span></a>
+            <button type="button" class="copy-line" data-copy="@p92072718"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.3 9.3 9.3 0 0 1-3.6-.7L3 21l1.6-4.3A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"></path></svg><span>LINE ID</span><b>@p92072718</b><em class="copy-hint">複製</em></button>
+          </div>
+        </div>
+      </div>
+      <p class="facts"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg>工業設計與機械背景</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path></svg>14 個 AI 技能</span><span><i class="live-dot" aria-hidden="true"></i>持續更新</span></p>
+    </div>
+    <img class="hero-portrait" id="hero-dotti" src="assets/dotti/hero.webp" alt="丁點 DOTTI 的 3D 模型" width="820" height="800" fetchpriority="high">
+    <img class="hero-portrait" id="hero-photo" src="assets/photo/portrait.webp" alt="丁琮祐的形象照" width="680" height="800" loading="lazy" hidden>
+    <button type="button" class="portrait-kbd" aria-pressed="false">切換封面人物</button>
+    </div>
+  </section>
+
+  <section class="home-sec" id="about">
+    <div class="wrap">
+      <h2 class="block-title">關於我</h2>
+      <div class="about-grid">
+        <div>
+        <div class="about-text">
+          <p>高雄科技大學工業設計系畢業的我，2025 年底進入宇隆科技擔任助理工程師，2026 年中升任副工程師。工作從拆圖、繪製工程圖開始，接著學機構設計；因為有工業設計背景，也接手包裝和品牌相關的設計。</p>
+          <p>2026 年初主動把 Claude 和自動化工具導入部門的工作流程：把公司簡報規範寫成生成規則，一份簡報從 8 小時縮短到約 1 小時；也建了內部協作網頁，讓資料和進度集中在同一個地方。參加外部 AI 應用課程後，在部門內辦分享、帶同事實際操作，讓團隊一起用上這些工具。</p>
+        </div>
+          <ul class="stats-row">
+            <li><span class="num">8h<span class="arr">→</span>1h</span><span class="lbl">單份簡報製作時間</span></li>
+            <li><span class="num">14</span><span class="lbl">個自建 Claude 技能</span></li>
+            <li><span class="num">41</span><span class="lbl">輪吉祥物造型與命名提案</span></li>
+          </ul>
+        </div>
+        <dl class="about-list">
+          <div><dt><span class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M2 13h20"></path></svg></span>經歷</dt><dd><b>宇隆科技股份有限公司</b><br>副工程師　<span class="yr">2026 年中 至今</span><br>助理工程師　<span class="yr">2025.12 起</span></dd></div>
+          <div><dt><span class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg></span>學歷</dt><dd><b>國立高雄科技大學</b>　工業設計系<br><span class="yr">2021–2025</span><br><b>私立新民高級中學</b>　製圖科<br><span class="yr">2018–2021</span></dd></div>
+          <div><dt><span class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"></path></svg></span>證照</dt><dd>電腦輔助機械設計製圖 乙級<br>電腦輔助立體製圖 丙級</dd></div>
+          <div><dt><span class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5l-8.4 8.4a2.1 2.1 0 0 1-3-3z"></path><path d="M14.7 6.3 17 4l3 3-2.3 2.3"></path></svg></span>技能</dt><dd class="skill-groups"><b>工程與設計軟體</b><br>SolidWorks、AutoCAD、Inventor、KeyShot、Illustrator、Photoshop、Blender<br><b>AI 與自動化</b><br>Claude、Claude Code、Python／PowerShell 腳本、LINE Messaging API 串接、Git 版本控制、HTML／CSS</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-sec" id="works">
+    <div class="wrap">
+      <h2 class="block-title">作品</h2>
+      <div class="work-group" id="track-design">
+        <div class="group-head">
+          <h3>設計</h3>
+          <div>
+            <p>把外觀做好看，也把細節做到能量產。</p>
+            <ul class="track-tags">
+            <li>造型與 CMF</li>
+            <li>3D 建模與工程圖</li>
+            <li>包裝與品牌</li>
+            <li>角色設計</li>
+            </ul>
+          </div>
+        </div>
+        <ol class="work-list">
+        <li>
+          <a class="work-row" href="works/dotti.html">
+            <div class="row-meta"><span class="kind">品牌視覺</span><span>2026.11</span></div>
+            <div class="row-main">
+              <h4>吉祥物 DOTTI 丁點</h4>
+              <p>個人原創角色，由網站 LOGO「丁.」的那一點長成。角色規範、3D 模型，以及靜態、動態 LINE 貼圖各 16 張。</p>
+              <span class="more">查看設計過程</span>
+            </div>
+            <div class="row-thumb cover-dotti" aria-hidden="true"><img src="assets/dotti/front.png" alt="" width="600" height="600" loading="lazy"></div>
+          </a>
+        </li>
+        </ol>
+      </div>
+      <div class="work-group" id="track-ai">
+        <div class="group-head">
+          <h3>AI 自動化</h3>
+          <div>
+            <p>用 Claude 和腳本，把重複的工作交給電腦做。</p>
+            <ul class="track-tags">
+            <li>簡報自動生成</li>
+            <li>排程推播</li>
+            <li>Claude 技能</li>
+            <li>內部網站</li>
+            </ul>
+          </div>
+        </div>
+        <ol class="work-list">
+        <li>
+          <a class="work-row" href="works/slide-builder.html">
+            <div class="row-meta"><span class="kind">AI 應用</span><span>2026</span></div>
+            <div class="row-main">
+              <h4>簡報自動生成技能</h4>
+              <p>把企業視覺規範（VI）和簡報版型整理成結構化的生成規則，寫成 Claude 技能，丟進筆記和照片就產出符合格式的 PowerPoint，製作時間從 8 小時縮到 1 小時。</p>
+              <span class="more">查看製作流程</span>
+            </div>
+            <div class="row-thumb cover-slides" aria-hidden="true">
+              <div class="time-card">
+                <div class="tc-head"><span class="tc-slide"></span>一份簡報的製作時間</div>
+                <div class="tc-row"><span class="tc-lbl">以前</span><span class="tc-track"><span class="tc-bar old"></span></span><b class="tc-val old">8h</b></div>
+                <div class="tc-row"><span class="tc-lbl">現在</span><span class="tc-track"><span class="tc-bar new"></span></span><b class="tc-val new">1h</b></div>
+              </div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="work-row" href="works/tech-news.html">
+            <div class="row-meta"><span class="kind">自動化</span><span>2026</span></div>
+            <div class="row-main">
+              <h4>每日科技新聞 LINE 推播</h4>
+              <p>用 cron 排程在每個工作日早上 8 點自動執行：抓取 RSS 與網路新聞、由 AI 篩出重點，再透過 LINE Messaging API 推送 Flex 訊息，電腦開著就會自動跑完。</p>
+              <span class="more">查看運作方式</span>
+            </div>
+            <div class="row-thumb cover-news" aria-hidden="true"><div class="mini-news"><b>每日科技新聞重點</b><i style="color:#7C3AED">AI</i><span></span><i style="color:#0E7490">軟體／產品更新</i><span></span></div></div>
+          </a>
+        </li>
+        <li>
+          <a class="work-row" href="works/claude-skills.html">
+            <div class="row-meta"><span class="kind">AI 工作流</span><span>2026</span></div>
+            <div class="row-main">
+              <h4>自建 Claude 技能庫</h4>
+              <p>把反覆做的工作拆成 14 個模組化的 Claude 技能，分 6 類管理；原始檔集中在一處，用一支同步腳本自動部署，修改一次就全部生效。</p>
+              <span class="more">查看技能清單</span>
+            </div>
+            <div class="row-thumb cover-skills" aria-hidden="true">
+              <div class="term">
+                <div class="term-bar"><i></i><i></i><i></i><span>skills/</span></div>
+                <ul>
+                  <li><span class="dir">簡報/</span>slide-deck-builder</li>
+                  <li><span class="dir">網頁/</span>web-design-review</li>
+                  <li><span class="dir">工具與自動化/</span>tech-news</li>
+                  <li><span class="dir">履歷/</span>resume-designer</li>
+                </ul>
+                <div class="term-foot">14 個技能・6 類</div>
+              </div>
+            </div>
+          </a>
+        </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-row">
+      <span class="contact">
+        <img class="footer-logo" src="assets/brand/logo-reverse.svg" alt="" width="40" height="40">
+        <span class="dl dl-footer">
+          <button type="button" class="dl-btn footer-btn" aria-expanded="false" aria-controls="resume-menu">看履歷<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <span class="dl-menu" id="resume-menu" hidden>
+            <a href="assets/resume.pdf" target="_blank" rel="noopener">中文版</a>
+            <a href="assets/resume-en.pdf" target="_blank" rel="noopener" hreflang="en">英文版</a>
+          </span>
+        </span>
+        <a href="mailto:p92072718@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>p92072718@gmail.com</a>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>臺中市，臺灣</span>
+      </span>
+      <span>© 2026 丁琮祐　版權所有</span>
+    </div>
+    <section class="legal" aria-labelledby="legal-title">
+      <h2 id="legal-title">著作權聲明</h2>
+      <p>本網站的文字、圖片、版面，以及原創角色「DOTTI 丁點」的造型、設定、3D 模型與貼圖，皆為丁琮祐創作並保有著作權；未經書面授權請勿重製、改作或商業使用，引用請註明出處。</p>
+      <p>文中提及的 LINE、Claude、SolidWorks 等名稱與商標，屬各自權利人所有。</p>
+      <p>隱私：本站用 Cloudflare 統計瀏覽與履歷下載次數，只記總數，不使用 cookie，也不記錄你的 IP 或身分。</p>
+    </section>
+  </div>
+</footer>
+
+<script>
+/* 主視覺人物：預設丁點（3D，眨單眼），點圖就換成本人照片（鍵盤用看不見的按鈕），再點換回來。
+   轉場：舊圖往左下縮小淡出，新圖從右下角放大淡入，兩張重疊一小段時間。減少動態效果時直接換。 */
+(function () {
+  var dotti = document.getElementById("hero-dotti"), photo = document.getElementById("hero-photo");
+  if (!dotti || !photo) return;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canAnim = !reduce && typeof dotti.animate === "function";
+  var busy = false;
+  function swap() {
+    if (busy) return;
+    var from = photo.hidden ? dotti : photo, to = from === dotti ? photo : dotti;
+    function end() { from.hidden = true; }
+    if (!canAnim) { to.hidden = false; end(); return; }
+    busy = true;
+    to.hidden = false; from.style.zIndex = 1; to.style.zIndex = 2;
+    from.animate([
+      { opacity: 1, transform: "scale(1)", transformOrigin: "0% 100%" },
+      { opacity: 0, transform: "scale(.55)", transformOrigin: "0% 100%" }
+    ], { duration: 480, easing: "cubic-bezier(.55,0,.45,1)", fill: "forwards" });
+    to.animate([
+      { opacity: 0, transform: "scale(.4)", transformOrigin: "100% 100%" },
+      { opacity: 1, transform: "scale(1)", transformOrigin: "100% 100%" }
+    ], { duration: 620, delay: 120, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }).onfinish = function () {
+      end(); from.getAnimations().forEach(function (a) { a.cancel(); });
+      from.style.zIndex = to.style.zIndex = ""; busy = false;
+    };
+  }
+  dotti.addEventListener("click", swap); photo.addEventListener("click", swap);
+  /* 頁面載完、閒下來時先下載照片，第一次切換就不會空一下 */
+  window.addEventListener("load", function () {
+    var go = function () { photo.loading = "eager"; new Image().src = photo.getAttribute("src"); };
+    if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500);
+  });
+  /* 鍵盤用：看不見的按鈕，Tab 到它時圖片外圍出現框線 */
+  var kbd = document.querySelector(".portrait-kbd");
+  if (kbd) kbd.addEventListener("click", function () { if (busy) return; var toPhoto = photo.hidden; swap(); kbd.setAttribute("aria-pressed", String(toPhoto)); });
+})();
+</script>
+<script src="menu.js?v=20261203g"></script>
+<script>
+/* 選單目前位置：只在點選單（或網址帶 #錨點進來）時標示，捲動頁面不改變。樣式在 style.css */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".site-nav nav a[href^='#']"));
+  function mark(hash) {
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === hash) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  /* 點任何頁內連結（選單、左上 LOGO、「看我做了什麼」）都重新判斷：連到選單項目就標示，連到其他地方（例如回頂端）就清掉 */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href^='#']");
+    if (a) mark(a.getAttribute("href"));
+  });
+  /* 用瀏覽器的上一頁／下一頁切換錨點時也跟著更新 */
+  window.addEventListener("hashchange", function () { mark(location.hash); });
+  if (location.hash) mark(location.hash);
+})();
+</script>
+<script src="i18n.js?v=20261203g"></script>
+</body>
+</html>

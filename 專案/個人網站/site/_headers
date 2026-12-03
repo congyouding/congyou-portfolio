@@ -1,0 +1,21 @@
+# Cloudflare Pages 回應標頭（瀏覽器看得到，訪客看不到）
+# 同一個標頭若被兩條規則套到，值會用逗號接起來，所以每個標頭只寫在一條規則裡。
+
+# 全站安全設定（X-Content-Type-Options、Referrer-Policy 是 Cloudflare 預設就有的，不用寫）
+/*
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Cloudflare 給的測試網址（*.pages.dev、預覽版）不讓搜尋引擎收錄，只收正式網域 congyou727.com
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# 樣式與程式每次都向伺服器確認有沒有新版（沒變只回 304，很快），改版後重新整理就看得到
+/*.css
+  Cache-Control: no-cache
+
+/*.js
+  Cache-Control: no-cache

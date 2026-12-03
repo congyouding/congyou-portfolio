@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="丁琮祐 標誌">
+  <!-- 「丁」EF1：橫畫右端 45° 倒角（切下的是藍色），直畫與橫畫間留組裝縫，鉤為圓角 -->
+  <path d="M7 9h27.5l6.5 6.5H7z" fill="#0B2545"/>
+  <path d="M34.5 9H41v6.5z" fill="#1F6FEB"/>
+  <path d="M21 17.5h6V34a8 8 0 0 1-8 8h-5v-6h5a2 2 0 0 0 2-2z" fill="#0B2545"/>
+  <!-- 丁點：右下角藍點，直徑與直畫同寬（6.5），底緣和鉤底對齊 -->
+  <rect x="31.75" y="35.75" width="6.5" height="6.5" rx="3.25" fill="#1F6FEB"/>
+</svg>

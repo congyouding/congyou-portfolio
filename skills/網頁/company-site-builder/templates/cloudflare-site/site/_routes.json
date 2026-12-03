@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/assets/resume.pdf", "/assets/resume-en.pdf", "/admin", "/admin/*"],
+  "exclude": []
+}

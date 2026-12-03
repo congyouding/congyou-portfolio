@@ -1,0 +1,47 @@
+# Checks for the personal site (專案/個人網站). Runs only when that project changes.
+# Details: 專案/個人網站/README.md, section 「自動檢查」.
+name: personal-site checks
+
+on:
+  pull_request:
+    paths:
+      - "專案/個人網站/**"
+      - ".github/workflows/personal-site.yml"
+  push:
+    branches: [main]
+    paths:
+      - "專案/個人網站/**"
+      - ".github/workflows/personal-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: 專案/個人網站
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: 專案/個人網站/package-lock.json
+
+      - name: Install check tools
+        run: npm ci
+
+      - name: HTML, i18n, links, sitemap, sensitive data
+        run: npm run check
+
+      - name: Install Chromium for the accessibility check
+        run: npx playwright install --with-deps chromium
+
+      - name: Accessibility (axe)
+        run: npm run check:a11y

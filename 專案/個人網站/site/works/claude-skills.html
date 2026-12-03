@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自建 Claude 技能庫｜丁琮祐</title>
+<meta name="description" content="把反覆做的工作寫成 14 個 Claude 技能，集中管理、用 Git 記錄每次修改，一支腳本就能同步到所有專案。">
+<meta name="author" content="丁琮祐">
+<meta name="copyright" content="© 2026 丁琮祐 版權所有">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="丁.｜丁琮祐的個人網站">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="自建 Claude 技能庫｜丁琮祐">
+<meta property="og:description" content="把反覆做的工作寫成 14 個 Claude 技能，集中管理、用 Git 記錄每次修改，一支腳本就能同步到所有專案。">
+<meta property="og:url" content="https://congyou727.com/works/claude-skills.html">
+<meta property="og:image" content="https://congyou727.com/assets/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="丁點與網站大標：把想法做出來，也把方法分享出去。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://congyou727.com/works/claude-skills.html">
+<link rel="icon" href="../assets/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=20261203g">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="nav-brand" href="../index.html" aria-label="CONGYOU，回到首頁"><img src="../assets/brand/logo.svg" alt="" width="40" height="40"><span class="brand-en" lang="en">CONGYOU</span></a>
+    <nav aria-label="主選單">
+      <a href="../index.html#about">關於</a>
+      <a href="../index.html#track-design">設計</a>
+      <a href="../index.html#track-ai">AI 自動化</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+    <button type="button" class="lang-btn" aria-label="Switch to English" title="English" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="block detail">
+    <div class="wrap">
+      <a class="back" href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>回到主頁</a>
+<article class="work case" id="skills">
+        <div class="work-meta">
+          <span class="kind">AI 工作流</span>
+          <span>2026</span>
+        </div>
+        <div class="case-body">
+          <h1 class="detail-title">自建 Claude 技能庫</h1>
+          <p class="subtitle">把反覆做的工作寫成 14 個 Claude 技能，集中管理、用 Git 記錄每次修改，一支腳本就能同步到所有專案。</p>
+          <figure class="shot">
+            <div class="shot-frame is-img"><img src="../assets/works/claude-skills-sync.png" alt="在 PowerShell 執行同步技能腳本：14 個技能依分類同步完成，公司專屬的 3 個名稱已遮蔽" width="1320" height="850" loading="lazy"></div>
+          </figure>
+          <section class="case-sec">
+            <h2 class="case-h"><span class="no">01</span>專案背景與痛點</h2>
+            <p>好用的提示詞散在不同對話裡，很難重複使用；換電腦或換專案時要手動複製設定檔，常常搞不清楚哪一份才是最新版。</p>
+          </section>
+          <section class="case-sec">
+            <h2 class="case-h"><span class="no">02</span>系統架構與目錄設計</h2>
+            <div class="tree-wrap">
+              <div class="tree" role="group" aria-label="skills 資料夾結構">
+                <div class="term-bar"><i></i><i></i><i></i><span>skills/</span></div>
+                <ul class="tree-root">
+                <li><span class="dir">公司專屬/</span><span class="cnt">3</span><ul><li><span class="private">公司設計系統、簡報範本（不公開）</span></li></ul></li>
+                <li><span class="dir">簡報/</span><span class="cnt">1</span><ul><li><code>slide-deck-builder</code></li></ul></li>
+                <li><span class="dir">網頁/</span><span class="cnt">4</span><ul><li><code>company-site-builder</code></li><li><code>personal-site-builder</code></li><li><code>web-design-review</code></li><li><code>ui-motion-craft</code></li></ul></li>
+                <li><span class="dir">品牌與吉祥物/</span><span class="cnt">3</span><ul><li><code>mascot-design-branding</code></li><li><code>mascot-3d-assets</code></li><li><code>mascot-video-voiceover</code></li></ul></li>
+                <li><span class="dir">工具與自動化/</span><span class="cnt">2</span><ul><li><code>tech-news</code></li><li><code>agent-desktop-operator</code></li></ul></li>
+                <li><span class="dir">履歷/</span><span class="cnt">1</span><ul><li><code>resume-designer</code></li></ul></li>
+                </ul>
+                <div class="tree-foot">14 個技能・6 類</div>
+              </div>
+              <div class="pipe-wrap"><ol class="pipeline is-vertical">
+              <li><span class="layer">Deploy Script</span><strong>一鍵同步腳本</strong>改完技能後執行一次，自動掃描所有分類資料夾。</li>
+              <li><span class="layer">校驗</span><strong>格式校驗</strong>每個技能都要有 SKILL.md、名稱不可重複，不符合就中止，不會部署壞掉的版本。</li>
+              <li><span class="layer">部署</span><strong>同步到使用位置</strong>鏡像同步到專案的 .claude/skills；加參數也同步到使用者全域目錄，任何資料夾都能用。</li>
+            </ol></div>
+            </div>
+          </section>
+          <section class="case-sec">
+            <h2 class="case-h"><span class="no">03</span>核心技術棧</h2>
+            <ul class="stack">
+              <li><span class="tag">Modular</span><strong>模組化架構設計</strong><p>一個技能只做一件事（單一職責），依用途分類；通用技能不寫死任何公司格式，公司專屬的另外放。</p></li>
+              <li><span class="tag">PowerShell</span><strong>自動化同步部署</strong><p>一支 CLI 腳本負責校驗與鏡像同步，不必手動逐一複製。</p></li>
+              <li><span class="tag">Git</span><strong>版本控制</strong><p>每次修改都有紀錄，可以比對差異、隨時還原（Rollback）。</p></li>
+              <li><span class="tag">Enablement</span><strong>分享給團隊</strong><p>把技能的做法整理成部門內部分享，帶同事實際操作。</p></li>
+            </ul>
+          </section>
+          <section class="case-sec">
+            <h2 class="case-h"><span class="no">04</span>實際效益</h2>
+            <div class="stats">
+              <div class="stat is-key"><span class="num"><em>14</em> <small>SOP</small></span><span class="lbl">標準化作業程序</span><p>散在對話裡的做法，整理成 14 個可以重複使用的技能。</p></div>
+              <div class="stat"><span class="num"><em>1</em> <span class="arr">→</span> <em>全部</em></span><span class="lbl">一次同步</span><p>改一個地方，專案和全域目錄同步更新。</p></div>
+              <div class="stat"><span class="num"><em>AI</em></span><span class="lbl">帶動部門應用</span><p>透過內部分享，帶動同事在日常工作中使用 AI。</p></div>
+            </div>
+          </section>
+        </div>
+      </article>
+      <nav class="pager" aria-label="作品導覽">
+        <a class="pager-link pager-prev" href="tech-news.html"><span class="pager-dir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>上一個作品</span><span class="pager-title">每日科技新聞 LINE 推播</span></a>
+        <span class="pager-empty" aria-hidden="true"></span>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-row">
+      <span class="contact">
+        <img class="footer-logo" src="../assets/brand/logo-reverse.svg" alt="" width="40" height="40">
+        <span class="dl dl-footer">
+          <button type="button" class="dl-btn footer-btn" aria-expanded="false" aria-controls="resume-menu">看履歷<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <span class="dl-menu" id="resume-menu" hidden>
+            <a href="../assets/resume.pdf" target="_blank" rel="noopener">中文版</a>
+            <a href="../assets/resume-en.pdf" target="_blank" rel="noopener" hreflang="en">英文版</a>
+          </span>
+        </span>
+        <a href="mailto:p92072718@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>p92072718@gmail.com</a>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>臺中市，臺灣</span>
+      </span>
+      <span>© 2026 丁琮祐　版權所有</span>
+    </div>
+    <section class="legal" aria-labelledby="legal-title">
+      <h2 id="legal-title">著作權聲明</h2>
+      <p>本網站的文字、圖片、版面，以及原創角色「DOTTI 丁點」的造型、設定、3D 模型與貼圖，皆為丁琮祐創作並保有著作權；未經書面授權請勿重製、改作或商業使用，引用請註明出處。</p>
+      <p>文中提及的 LINE、Claude、SolidWorks 等名稱與商標，屬各自權利人所有。</p>
+      <p>隱私：本站用 Cloudflare 統計瀏覽與履歷下載次數，只記總數，不使用 cookie，也不記錄你的 IP 或身分。</p>
+    </section>
+  </div>
+</footer>
+
+<script src="../menu.js?v=20261203g"></script>
+<script src="../i18n.js?v=20261203g"></script>
+</body>
+</html>

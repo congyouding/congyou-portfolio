@@ -1,0 +1,24 @@
+# 資料（正式、測試、備份）
+data/
+data-test/
+releases/
+*.db
+*.db-wal
+*.db-shm
+.maint-token
+# 這台電腦專用的設定、密碼、金鑰
+config.local.json
+mail.json
+mail.test.json
+.env
+release-notes.txt
+# 憑證與私鑰
+certs/
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+# 其他
+node_modules/
+dist/

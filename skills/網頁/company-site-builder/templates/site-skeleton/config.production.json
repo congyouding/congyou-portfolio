@@ -1,0 +1,10 @@
+{
+  "port": 8080,
+  "host": "0.0.0.0",
+  "dataDir": "data",
+  "mailFile": "mail.json",
+  "deployDir": "",
+  "tls": {"cert": "", "key": ""},
+  "trustProxy": false,
+  "httpRedirectPort": 0
+}

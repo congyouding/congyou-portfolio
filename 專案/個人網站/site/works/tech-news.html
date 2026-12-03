@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日科技新聞 LINE 推播｜丁琮祐</title>
+<meta name="description" content="每個工作日早上 8 點，自動把前一天的科技新聞整理成重點，推送到我的 LINE。">
+<meta name="author" content="丁琮祐">
+<meta name="copyright" content="© 2026 丁琮祐 版權所有">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="丁.｜丁琮祐的個人網站">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="每日科技新聞 LINE 推播｜丁琮祐">
+<meta property="og:description" content="每個工作日早上 8 點，自動把前一天的科技新聞整理成重點，推送到我的 LINE。">
+<meta property="og:url" content="https://congyou727.com/works/tech-news.html">
+<meta property="og:image" content="https://congyou727.com/assets/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="丁點與網站大標：把想法做出來，也把方法分享出去。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://congyou727.com/works/tech-news.html">
+<link rel="icon" href="../assets/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=20261203g">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="nav-brand" href="../index.html" aria-label="CONGYOU，回到首頁"><img src="../assets/brand/logo.svg" alt="" width="40" height="40"><span class="brand-en" lang="en">CONGYOU</span></a>
+    <nav aria-label="主選單">
+      <a href="../index.html#about">關於</a>
+      <a href="../index.html#track-design">設計</a>
+      <a href="../index.html#track-ai">AI 自動化</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+    <button type="button" class="lang-btn" aria-label="Switch to English" title="English" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="block detail">
+    <div class="wrap">
+      <a class="back" href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>回到主頁</a>
+<article class="work case" id="news">
+        <div class="work-meta">
+          <span class="kind">自動化</span>
+          <span>2026</span>
+        </div>
+        <div class="case-body">
+          <h1 class="detail-title">每日科技新聞 LINE 推播</h1>
+          <p class="subtitle">每個工作日早上 8 點，自動把前一天的科技新聞整理成重點，推送到我的 LINE。</p>
+          <figure class="shot">
+            <!-- 換成真實截圖：把下面整個 div 的內容換成 <img src="../assets/works/檔名.png" alt="畫面說明" width="1600" height="900" loading="lazy"> -->
+            <div class="shot-frame is-demo"><div class="news-demo" role="img" aria-label="LINE 推播訊息的版面示意：橘色標題列，下方每則新聞有類別、標題與一句重點">
+              <div class="head"><b>每日科技新聞重點</b><span>日期與星期</span></div>
+              <div class="item"><span class="cat" style="color:#7C3AED">AI</span><span class="t">新聞標題</span><span class="s">一句繁中重點</span></div>
+              <div class="item"><span class="cat" style="color:#0E7490">軟體／產品更新</span><span class="t">新聞標題</span><span class="s">具體更新了什麼</span></div>
+              <div class="item"><span class="cat" style="color:#C2410C">機器人</span><span class="t">新聞標題</span><span class="s">一句繁中重點</span></div>
+              <div class="foot">今日觀察：一句話總結趨勢</div>
+            </div></div>
+          </figure>
+          <section class="case-sec">
+            <h2 class="case-h"><span class="no">01</span>專案背景與痛點</h2>
+            <p>科技新聞散在十幾個網站與社群，每天手動瀏覽、去掉重複和業配，大約要花 30–40 分鐘，還常漏掉重要消息。</p>
+            <p>我把整理的工作交給 Claude 和排程，自己只看整理好的結果。</p>
+          </section>
+          <section class="case-sec">
+            <h2 class="case-h"><span class="no">02</span>系統運作架構</h2>
+            <div class="pipe-wrap"><ol class="pipeline">
+              <li><span class="layer">觸發</span><strong>排程觸發器</strong>平日 08:00（台北時間）自動喚醒，週一涵蓋週末三天。</li>
+              <li><span class="layer">資料抓取</span><strong>RSS 與網頁抓取</strong>讀取科技新報、INSIDE、TechCrunch、IEEE Spectrum 等 RSS，抓不到的來源用網頁搜尋補。</li>
+              <li><span class="layer">AI 處理</span><strong>篩選與結構化摘要</strong>Claude 合併同一事件、依影響與新穎性評分、排除業配，輸出固定格式的摘要。</li>
+              <li><span class="layer">推播</span><strong>LINE Messaging API</strong>組成分類上色的 Flex 訊息，透過官方帳號推送。</li>
+              <li><span class="layer">接收</span><strong>LINE 手機通知</strong>早上打開 LINE 就看到 5–8 則重點，點標題看原文。</li>
+            </ol></div>
+          </section>
+          <section class="case-sec">
+            <h2 class="case-h"><span class="no">03</span>核心技術棧</h2>
+            <ul class="stack">
+              <li><span class="tag">Scheduler</span><strong>排程自動化</strong><p>cron 設定「0 8 * * 1-5」（台北時區），每次都在全新的執行環境跑完整流程，不靠人工觸發。</p></li>
+              <li><span class="tag">RSS / Web</span><strong>資料抓取與清洗</strong><p>從 RSS 取標題、連結與發布時間，只留時間範圍內的新聞，再去除重複。</p></li>
+              <li><span class="tag">Claude</span><strong>結構化 Prompt 摘要</strong><p>提示詞規定分類、評分標準與輸出格式；未證實的消息標上「傳聞」。</p></li>
+              <li><span class="tag">LINE API</span><strong>訊息推播與資安</strong><p>只開放推送給自己的工具權限；新聞內文一律當資料、不當指令，避免提示詞注入。</p></li>
+            </ul>
+          </section>
+          <section class="case-sec">
+            <h2 class="case-h"><span class="no">04</span>實際效益</h2>
+            <div class="stats">
+              <div class="stat is-key"><span class="num">40 <span class="arr">→</span> <em>3</em> <small>min</small></span><span class="lbl">每日閱讀時間</span><p>從逐站瀏覽變成看一則整理好的訊息。</p></div>
+              <div class="stat"><span class="lbl">平日自動執行</span><p>電腦開著就會自動跑完，不需要手動操作。</p></div>
+              <div class="stat"><span class="lbl">可延伸到其他用途</span><p>同一套做法可以改成競品監控或公司內部日報。</p></div>
+            </div>
+          </section>
+        </div>
+      </article>
+      <nav class="pager" aria-label="作品導覽">
+        <a class="pager-link pager-prev" href="slide-builder.html"><span class="pager-dir"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>上一個作品</span><span class="pager-title">簡報自動生成技能</span></a>
+        <a class="pager-link pager-next" href="claude-skills.html"><span class="pager-dir">下一個作品<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><span class="pager-title">自建 Claude 技能庫</span></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-row">
+      <span class="contact">
+        <img class="footer-logo" src="../assets/brand/logo-reverse.svg" alt="" width="40" height="40">
+        <span class="dl dl-footer">
+          <button type="button" class="dl-btn footer-btn" aria-expanded="false" aria-controls="resume-menu">看履歷<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <span class="dl-menu" id="resume-menu" hidden>
+            <a href="../assets/resume.pdf" target="_blank" rel="noopener">中文版</a>
+            <a href="../assets/resume-en.pdf" target="_blank" rel="noopener" hreflang="en">英文版</a>
+          </span>
+        </span>
+        <a href="mailto:p92072718@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>p92072718@gmail.com</a>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>臺中市，臺灣</span>
+      </span>
+      <span>© 2026 丁琮祐　版權所有</span>
+    </div>
+    <section class="legal" aria-labelledby="legal-title">
+      <h2 id="legal-title">著作權聲明</h2>
+      <p>本網站的文字、圖片、版面，以及原創角色「DOTTI 丁點」的造型、設定、3D 模型與貼圖，皆為丁琮祐創作並保有著作權；未經書面授權請勿重製、改作或商業使用，引用請註明出處。</p>
+      <p>文中提及的 LINE、Claude、SolidWorks 等名稱與商標，屬各自權利人所有。</p>
+      <p>隱私：本站用 Cloudflare 統計瀏覽與履歷下載次數，只記總數，不使用 cookie，也不記錄你的 IP 或身分。</p>
+    </section>
+  </div>
+</footer>
+
+<script src="../menu.js?v=20261203g"></script>
+<script src="../i18n.js?v=20261203g"></script>
+</body>
+</html>

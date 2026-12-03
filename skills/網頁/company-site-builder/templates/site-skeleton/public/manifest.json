@@ -1,0 +1,9 @@
+{
+  "name": "公司網站",
+  "short_name": "公司網站",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b5bdb",
+  "icons": []
+}

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>後台｜網站數據</title>
+<link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
+<style>
+  :root { --accent: #1f6feb; --accent-text: #1558c7; --accent-soft: #e6effd; --ink: #0b2545; --text: #334155; --muted: #475569; --line: #d5deea; --soft: #e2e8f0; --panel: #f6f8fb; --en: #c2410c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--panel); color: var(--text); font: 16px/1.7 Inter, "Noto Sans TC", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  a { color: var(--accent-text); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  header { background: var(--ink); color: #fff; }
+  .bar { padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .bar img { height: 28px; width: auto; }
+  .bar .meta { margin: 0; font-size: 14px; color: #c7d4e6; }
+  .bar .meta a { color: #fff; margin-left: 14px; }
+
+  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; padding: 20px 24px 56px; align-items: start; }
+  .side { position: sticky; top: 20px; min-height: calc(100vh - 124px); background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 12px; display: flex; flex-direction: column; }
+  .side h2 { margin: 0 0 8px; padding: 0 12px; color: var(--accent-text); font-size: 18px; line-height: 1.4; font-weight: 800; }
+  .side nav { display: flex; flex-direction: column; gap: 4px; }
+  .side nav a { display: block; padding: 9px 12px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 15px; }
+  .side nav a:hover { background: var(--panel); color: var(--ink); }
+  .side nav a[aria-current="true"] { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+  .side hr { width: 100%; margin: 16px 0; border: 0; border-top: 1px solid var(--soft); }
+  .side .fine { margin: auto 0 0; padding: 16px 12px 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  main { min-width: 0; width: 100%; }
+  main section[hidden] { display: none; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .tile { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; padding: 16px 20px 14px; }
+  .tile.alt { border-left-color: var(--ink); }
+  .tile.en { border-left-color: var(--en); }
+  .tile b { display: block; color: var(--ink); font-size: 40px; line-height: 1.15; font-weight: 800; }
+  .tile span { font-size: 14px; color: var(--muted); }
+
+  .card { margin-top: 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 12px; color: var(--ink); font-size: 17px; line-height: 1.4; }
+  .card h3 small { margin-left: 8px; font-size: 14px; font-weight: 400; color: var(--muted); }
+  .legend { display: flex; gap: 18px; margin: 0 0 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+  svg { display: block; width: 100%; height: auto; }
+
+  td.key { text-align: left; max-width: 360px; overflow-wrap: anywhere; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--soft); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { background: var(--panel); color: var(--ink); font-size: 14px; font-weight: 700; }
+  thead th:first-child { border-radius: 8px 0 0 8px; }
+  thead th:last-child { border-radius: 0 8px 8px 0; }
+  tbody th { font-weight: 600; color: var(--ink); }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .cols > div { min-width: 0; }
+  .note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .msg { margin: 0 0 14px; padding: 14px 16px; border-radius: 12px; background: #fff7ed; border: 1px solid #fdba74; color: #7c2d12; }
+  .msg[hidden], [hidden] { display: none; }
+  @media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 16px; padding-top: 16px; }
+    .side { position: static; min-height: 0; padding: 12px; }
+    .side h2, .side hr, .side .fine, .side .links { display: none; }
+    .side nav { flex-direction: row; flex-wrap: wrap; }
+  }
+  @media (max-width: 560px) { .tile b { font-size: 32px; } .bar { padding: 12px 16px; } .layout { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <img src="/assets/brand/logo-reverse.svg" alt="">
+    <p class="meta">時間為台灣時間<a href="/">回網站</a><a href="/admin/logout">登出</a></p>
+  </div>
+</header>
+<div class="layout">
+<aside class="side">
+  <h2 id="g-data">網站數據</h2>
+  <nav aria-labelledby="g-data">
+    <a href="#h-visits" aria-current="true">網站訪問人數</a>
+    <a href="#h-search">搜尋表現</a>
+    <a href="#h-dl">履歷下載</a>
+  </nav>
+  <hr>
+  <h2 id="g-links" class="links">外部工具</h2>
+  <nav aria-labelledby="g-links" class="links">
+    <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Cloudflare 流量分析</a>
+    <a href="https://search.google.com/search-console?resource_id=sc-domain:congyou727.com" target="_blank" rel="noopener">Google Search Console</a>
+  </nav>
+  <p class="fine">只有你登入後看得到。履歷下載只記日期、檔案、次數；訪問人數來自 Cloudflare。都不記 IP，也不用 cookie。</p>
+</aside>
+<main>
+
+  <section aria-labelledby="h-visits">
+    <h2 id="h-visits" class="sr">網站訪問人數</h2>
+    <p id="vmsg" class="msg" role="status" hidden></p>
+    <div id="vcontent" hidden>
+      <div class="tiles">
+        <div class="tile"><b id="v-today">0</b><span>今天瀏覽量（頁面被打開幾次）</span></div>
+        <div class="tile alt"><b id="v-todayv">0</b><span>今天造訪次數（一次逛站算一次）</span></div>
+        <div class="tile"><b id="v-30">0</b><span>近 30 天瀏覽量</span></div>
+        <div class="tile alt"><b id="v-30v">0</b><span>近 30 天造訪次數</span></div>
+      </div>
+      <div class="cols"><div>
+      <div class="card">
+        <h3>每日趨勢<small>近 30 天</small></h3>
+        <p class="legend"><span><i style="background:var(--accent)"></i>瀏覽量</span><span><i style="background:var(--ink)"></i>造訪次數</span></p>
+        <svg id="vchart" role="img" aria-label="近 30 天每日瀏覽量與造訪次數折線圖，數字見下方明細表" viewBox="0 0 720 240"></svg>
+      </div>
+      <div class="card">
+        <h3>最近 14 天明細</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">日期</th><th scope="col">瀏覽量</th><th scope="col">造訪次數</th></tr></thead>
+            <tbody id="vrows"></tbody>
+          </table>
+        </div>
+        <p class="note">本站不用 cookie，所以算不出「幾個不同的人」，造訪次數是最接近的數字。熱門頁面、來源國家請到 <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Cloudflare Web Analytics</a> 看。</p>
+      </div>
+      </div>
+      <div id="vdetail">
+      <div class="card">
+        <h3>熱門頁面<small>近 30 天</small></h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">頁面</th><th scope="col">瀏覽量</th><th scope="col">占比</th></tr></thead>
+            <tbody id="v-pages"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>訪客從哪來<small>近 30 天</small></h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">來源</th><th scope="col">瀏覽量</th><th scope="col">占比</th></tr></thead>
+            <tbody id="v-refs"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>國家／地區</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">國家或地區</th><th scope="col">瀏覽量</th><th scope="col">占比</th></tr></thead>
+            <tbody id="v-countries"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>裝置</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">裝置</th><th scope="col">瀏覽量</th><th scope="col">占比</th></tr></thead>
+            <tbody id="v-devices"></tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-search" hidden>
+    <h2 id="h-search" class="sr">搜尋表現</h2>
+    <p id="smsg" class="msg" role="status" hidden></p>
+    <div id="scontent" hidden>
+      <div class="tiles">
+        <div class="tile"><b id="s-clicks">0</b><span>點擊（從 Google 點進本站）</span></div>
+        <div class="tile alt"><b id="s-imp">0</b><span>曝光（出現在搜尋結果）</span></div>
+        <div class="tile"><b id="s-ctr">0%</b><span>點擊率</span></div>
+        <div class="tile alt"><b id="s-pos">–</b><span>平均排名（越小越前面）</span></div>
+      </div>
+      <div class="cols"><div>
+      <div class="card">
+        <h3>每日曝光<small>Google 搜尋，近 28 天，資料約晚 2 到 3 天</small></h3>
+        <svg id="schart-imp" role="img" aria-label="近 28 天每日搜尋曝光折線圖" viewBox="0 0 720 200"></svg>
+      </div>
+      <div class="card">
+        <h3>每日點擊</h3>
+        <svg id="schart-clk" role="img" aria-label="近 28 天每日搜尋點擊折線圖" viewBox="0 0 720 200"></svg>
+      </div>
+      </div>
+      <div>
+      <div class="card">
+        <h3>熱門搜尋字詞</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">字詞</th><th scope="col">點擊</th><th scope="col">曝光</th><th scope="col">平均排名</th></tr></thead>
+            <tbody id="s-queries"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>熱門頁面</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">頁面</th><th scope="col">點擊</th><th scope="col">曝光</th><th scope="col">平均排名</th></tr></thead>
+            <tbody id="s-pages"></tbody>
+          </table>
+        </div>
+        <p class="note">資料來自 <a href="https://search.google.com/search-console?resource_id=sc-domain:congyou727.com" target="_blank" rel="noopener">Google Search Console</a>。新網站要幾週才會開始有搜尋流量，一開始是 0 很正常。</p>
+      </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-dl" hidden>
+    <h2 id="h-dl" class="sr">履歷下載</h2>
+    <p id="msg" class="msg" role="status" hidden></p>
+    <div id="content" hidden>
+      <div class="tiles">
+        <div class="tile"><b id="n-zh">0</b><span>中文履歷，累計</span></div>
+        <div class="tile en"><b id="n-en">0</b><span>英文履歷，累計</span></div>
+        <div class="tile alt"><b id="n-30">0</b><span>近 30 天，兩份合計</span></div>
+        <div class="tile alt"><b id="n-today">0</b><span>今天，兩份合計</span></div>
+      </div>
+      <div class="cols"><div>
+      <div class="card">
+        <h3>每日下載<small>近 30 天，中文與英文兩份</small></h3>
+        <p class="legend"><span><i style="background:var(--accent)"></i>中文</span><span><i style="background:var(--en)"></i>英文</span></p>
+        <svg id="chart" role="img" aria-label="近 30 天每日履歷下載次數長條圖，數字見下方明細表" viewBox="0 0 720 220"></svg>
+      </div>
+      </div>
+      <div>
+      <div class="card">
+        <h3>最近 14 天明細</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">日期</th><th scope="col">中文</th><th scope="col">英文</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+      </div></div>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ZH = "resume.pdf", EN = "resume-en.pdf";
+  var BLUE = "#1f6feb", INK = "#0b2545", ORANGE = "#c2410c", GRID = "#e2e8f0", AXIS = "#475569";
+  function say(id, text) { var m = $(id); m.textContent = text; m.hidden = false; }
+  function days(today, n) { // oldest -> newest, n days ending today
+    var out = [], d = new Date(today + "T00:00:00Z");
+    for (var i = n - 1; i >= 0; i--) out.push(new Date(d.getTime() - i * 864e5).toISOString().slice(0, 10));
+    return out;
+  }
+  function svg(tag, attrs) { var e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+  function niceMax(v) { var m = Math.max(4, v); if (m <= 10) return m + (m % 2); var p = Math.pow(10, Math.floor(Math.log(m) / Math.LN10)), f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+  function axes(c, list, top, bottom, left, right, max) {
+    [0, .5, 1].forEach(function (f) {
+      var y = bottom - (bottom - top) * f;
+      c.appendChild(svg("line", { x1: left, x2: right, y1: y, y2: y, stroke: GRID }));
+      var t = svg("text", { x: left - 6, y: y + 4, "font-size": 12, "text-anchor": "end", fill: AXIS }); t.textContent = Math.round(max * f); c.appendChild(t);
+    });
+    list.forEach(function (d, i) {
+      if (i % 5 !== 0 && i !== list.length - 1) return;
+      var x = left + (right - left) * (i + .5) / list.length;
+      var t = svg("text", { x: x, y: bottom + 18, "font-size": 12, "text-anchor": i === list.length - 1 ? "end" : "middle", fill: AXIS }); t.textContent = d.slice(5); c.appendChild(t);
+    });
+  }
+  function line(c, list, series, T, B) { // series: [[values, color, label]]
+    var L = 36, R = 712, n = list.length, max = niceMax(Math.max.apply(null, [].concat.apply([], series.map(function (s) { return s[0]; }))));
+    axes(c, list, T, B, L, R, max);
+    series.forEach(function (s) {
+      var pts = s[0].map(function (val, i) { return [L + (R - L) * (i + .5) / n, B - (B - T) * val / max]; });
+      c.appendChild(svg("polyline", { points: pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "), fill: "none", stroke: s[1], "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      pts.forEach(function (p, i) {
+        var dot = svg("circle", { cx: p[0], cy: p[1], r: 3.5, fill: "#fff", stroke: s[1], "stroke-width": 2 });
+        var tip = svg("title", {}); tip.textContent = list[i] + " " + s[2] + " " + s[0][i]; dot.appendChild(tip); c.appendChild(dot);
+      });
+    });
+  }
+  function rows(tbodyId, list, cols) {
+    var tb = $(tbodyId);
+    list.slice(-14).reverse().forEach(function (d, k) {
+      var i = list.length - 1 - k, tr = document.createElement("tr");
+      [d].concat(cols.map(function (c) { return c[i]; })).forEach(function (x, j) { var td = document.createElement(j ? "td" : "th"); if (!j) td.scope = "row"; td.textContent = x; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  }
+
+  function share(items, label, tbodyId) {
+    var tb = $(tbodyId), total = sum(items.map(function (x) { return x.views; }));
+    if (!items.length) { var r0 = document.createElement("tr"), c0 = document.createElement("td"); c0.colSpan = 3; c0.style.textAlign = "left"; c0.textContent = "還沒有資料"; r0.appendChild(c0); tb.appendChild(r0); return; }
+    items.forEach(function (it) {
+      var tr = document.createElement("tr");
+      [label(it.key), it.views, Math.round(it.views / total * 100) + "%"].forEach(function (x, j) { var td = document.createElement(j ? "td" : "th"); if (!j) { td.scope = "row"; td.className = "key"; } td.textContent = x; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  }
+  var DEVICES = { desktop: "電腦", mobile: "手機", tablet: "平板" };
+  function region(code) { try { return new Intl.DisplayNames(["zh-TW"], { type: "region" }).of(code) || code; } catch (e) { return code; } }
+  function renderDetail(d) {
+    if (!d) { $("vdetail").hidden = true; return; }
+    share(d.pages, function (k) { return k || "/"; }, "v-pages");
+    share(d.referrers, function (k) { return k || "直接輸入或書籤"; }, "v-refs");
+    share(d.countries, function (k) { return k ? region(k) : "不明"; }, "v-countries");
+    share(d.devices, function (k) { return DEVICES[k] || k || "不明"; }, "v-devices");
+  }
+
+  function renderVisits(data) {
+    if (data.configured === false) return say("vmsg", "訪問人數還沒接上：需要在 Cloudflare Pages 設定三個環境變數（CF_ACCOUNT_ID、WEB_ANALYTICS_SITE_TAG、ANALYTICS_API_TOKEN），設定方式寫在專案 README。");
+    if (data.error) return say("vmsg", "讀不到訪問人數（" + data.error + "）。履歷下載數字不受影響。");
+    var by = {}; data.daily.forEach(function (r) { by[r.day] = r; });
+    var list = days(data.today, 30), n = list.length;
+    var v = list.map(function (d) { return (by[d] || {}).views || 0; }), u = list.map(function (d) { return (by[d] || {}).visits || 0; });
+    $("v-30").textContent = sum(v); $("v-30v").textContent = sum(u); $("v-today").textContent = v[n - 1]; $("v-todayv").textContent = u[n - 1];
+    line($("vchart"), list, [[v, BLUE, "瀏覽量"], [u, INK, "造訪次數"]], 14, 200);
+    rows("vrows", list, [v, u]);
+    renderDetail(data.detail);
+    $("vcontent").hidden = false;
+  }
+
+  function plainRows(tbodyId, items, label) {
+    var tb = $(tbodyId);
+    if (!items.length) { var tr0 = document.createElement("tr"), td0 = document.createElement("td"); td0.colSpan = 4; td0.style.textAlign = "left"; td0.textContent = "還沒有資料"; tr0.appendChild(td0); tb.appendChild(tr0); return; }
+    items.forEach(function (it) {
+      var tr = document.createElement("tr");
+      [label(it.key), it.clicks, it.impressions, it.position.toFixed(1)].forEach(function (x, j) { var td = document.createElement(j ? "td" : "th"); if (!j) { td.scope = "row"; td.className = "key"; } td.textContent = x; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  }
+  function renderSearch(data) {
+    if (data.configured === false) return say("smsg", "搜尋表現還沒接上：需要在 Cloudflare Pages 設定 GSC_SERVICE_ACCOUNT（機密）與 GSC_SITE，設定方式寫在專案 README。");
+    if (data.error) return say("smsg", "讀不到搜尋資料（" + data.error + "）。其他數字不受影響。");
+    var by = {}; data.daily.forEach(function (r) { by[r.day] = r; });
+    var list = days(data.today, 28), last = data.daily.length ? data.daily.map(function (r) { return r.day; }).sort().pop() : null;
+    if (last) list = list.filter(function (d) { return d <= last; }); // Google data lags 2-3 days: do not draw the missing days as zero
+    var clk = list.map(function (d) { return (by[d] || {}).clicks || 0; }), imp = list.map(function (d) { return (by[d] || {}).impressions || 0; });
+    var t = data.totals;
+    $("s-clicks").textContent = t.clicks; $("s-imp").textContent = t.impressions;
+    $("s-ctr").textContent = (t.ctr * 100).toFixed(1) + "%"; $("s-pos").textContent = t.impressions ? t.position.toFixed(1) : "–";
+    line($("schart-imp"), list, [[imp, BLUE, "曝光"]], 12, 170);
+    line($("schart-clk"), list, [[clk, INK, "點擊"]], 12, 170);
+    plainRows("s-queries", data.queries, function (k) { return k; });
+    plainRows("s-pages", data.pages, function (k) { return k.replace(/^https:\/\/congyou727\.com/, "") || "/"; });
+    $("scontent").hidden = false;
+  }
+
+  function render(data) {
+    var by = {}; data.daily.forEach(function (r) { (by[r.day] = by[r.day] || {})[r.file] = r.count; });
+    var tot = {}; data.totals.forEach(function (r) { tot[r.file] = r.total; });
+    var list = days(data.today, 30), n = list.length;
+    var zh = list.map(function (d) { return (by[d] || {})[ZH] || 0; }), en = list.map(function (d) { return (by[d] || {})[EN] || 0; });
+    $("n-zh").textContent = tot[ZH] || 0; $("n-en").textContent = tot[EN] || 0;
+    $("n-30").textContent = sum(zh) + sum(en); $("n-today").textContent = zh[n - 1] + en[n - 1];
+    var c = $("chart"), L = 36, R = 712, T = 12, B = 190, max = niceMax(Math.max.apply(null, list.map(function (_, i) { return zh[i] + en[i]; })));
+    axes(c, list, T, B, L, R, max);
+    var w = (R - L) / n;
+    list.forEach(function (d, i) {
+      var hz = zh[i] / max * (B - T), he = en[i] / max * (B - T);
+      if (zh[i]) { var r1 = svg("rect", { x: L + i * w + 3, y: B - hz, width: w - 6, height: hz, fill: BLUE }); var t1 = svg("title", {}); t1.textContent = d + " 中文 " + zh[i]; r1.appendChild(t1); c.appendChild(r1); }
+      if (en[i]) { var r2 = svg("rect", { x: L + i * w + 3, y: B - hz - he, width: w - 6, height: he, fill: ORANGE }); var t2 = svg("title", {}); t2.textContent = d + " 英文 " + en[i]; r2.appendChild(t2); c.appendChild(r2); }
+    });
+    rows("rows", list, [zh, en]);
+    $("content").hidden = false;
+  }
+
+  var links = [].slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
+  var ids = links.map(function (a) { return a.getAttribute("href").slice(1); });
+  function show() { // one page at a time, chosen by the #hash; unknown or empty hash -> first page
+    var id = ids.indexOf(location.hash.slice(1)) < 0 ? ids[0] : location.hash.slice(1);
+    ids.forEach(function (x) { $(x).parentNode.hidden = x !== id; });
+    links.forEach(function (a) { if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); history.pushState(null, "", a.getAttribute("href")); show(); window.scrollTo(0, 0); });
+  });
+  window.addEventListener("popstate", show); window.addEventListener("hashchange", show); show();
+
+  fetch("/admin/api/visits", { credentials: "same-origin", cache: "no-store" })
+    .then(function (r) { if (r.status === 401) { location.reload(); return new Promise(function () {}); } return r.ok ? r.json() : { error: "HTTP " + r.status }; })
+    .then(renderVisits)
+    .catch(function () { say("vmsg", "讀不到訪問人數，稍後再試。履歷下載數字不受影響。"); });
+  fetch("/admin/api/search", { credentials: "same-origin", cache: "no-store" })
+    .then(function (r) { if (r.status === 401) { location.reload(); return new Promise(function () {}); } return r.ok ? r.json() : { error: "HTTP " + r.status }; })
+    .then(renderSearch)
+    .catch(function () { say("smsg", "讀不到搜尋資料，稍後再試。其他數字不受影響。"); });
+  fetch("/admin/api/stats", { credentials: "same-origin", cache: "no-store" })
+    .then(function (r) {
+      if (r.status === 401) { location.reload(); return new Promise(function () {}); }
+      if (r.status === 503) throw new Error("後台還沒設定完成：Cloudflare Access 登入保護尚未啟用，為了安全，資料先不顯示。");
+      if (r.status === 403) throw new Error("沒有權限。請用你的 Google 帳號登入後再開這個頁面。");
+      if (!r.ok) throw new Error("讀不到資料（" + r.status + "），稍後再試。");
+      return r.json();
+    })
+    .then(render)
+    .catch(function (e) { say("msg", e.message || "讀不到資料，稍後再試。"); });
+})();
+</script>
+</body>
+</html>

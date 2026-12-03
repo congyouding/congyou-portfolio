@@ -1,0 +1,34 @@
+# Cloudflare Pages 轉址規則
+# 格式：來源路徑  目的地  狀態碼。目的地不寫 .html：Cloudflare 會把 .html 網址轉成沒有副檔名的版本，直接寫可少跳一次。
+# 302 = 短網址（目的地以後可能換）；301 = 頁面永久搬家。
+# 只放公開的東西：不放手機號碼。改完跑 npm run check（check-links 會確認目的地存在）。
+
+# 短網址
+/resume            /assets/resume.pdf          302
+/resume/           /assets/resume.pdf          302
+/resume-en         /assets/resume-en.pdf       302
+/resume-en/        /assets/resume-en.pdf       302
+/dotti             /works/dotti                302
+/dotti/            /works/dotti                302
+/fuby              /works/dotti                302
+/fuby/             /works/dotti                302
+/slides            /works/slide-builder        302
+/slides/           /works/slide-builder        302
+/news              /works/tech-news            302
+/news/             /works/tech-news            302
+/skills            /works/claude-skills        302
+/skills/           /works/claude-skills        302
+
+# 搬家的頁面：作品頁改名（2026-12-01）
+/works/slides.html /works/slide-builder        301
+/works/slides      /works/slide-builder        301
+/works/news.html   /works/tech-news            301
+/works/news        /works/tech-news            301
+/works/skills.html /works/claude-skills        301
+/works/skills      /works/claude-skills        301
+
+# 搬家的頁面：福比改名丁點（2026-12-02）
+/works/fuby.html   /works/dotti                301
+/works/fuby        /works/dotti                301
+/fuby-3d.html      /dotti-3d                   301
+/fuby-3d           /dotti-3d                   301
