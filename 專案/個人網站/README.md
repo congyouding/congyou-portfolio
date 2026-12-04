@@ -111,7 +111,7 @@
 | `site/assets/works/slide-builder-deck.jpg` | 簡報案例頁的截圖：從 `專案/AI課程/AI應用課程分享.pptx` 用 PowerPoint 匯出第 1、6、8、14 頁，拼成 2 × 2（1600 × 900）；已去除右上角 LOGO、頁尾版權列、封面標語與大圖形，以及封面報告人前的公司名稱 |
 | `site/assets/works/claude-skills-sync.png` | 技能庫案例頁的截圖：依 `同步技能.ps1` 實際執行的輸出重繪成終端機畫面（1320 × 850，14 個技能，128 色 PNG），公司專屬 3 個技能名稱已遮蔽、路徑改成 `~` |
 | `site/intro.js` | 首頁開場動畫（丁點，約 4 秒，2026-12-03）。**由 `專案/丁點/開場動畫/預覽.html` 產生，不要直接改**：動畫要改就在丁點那邊改，再從預覽頁取出動畫本體、換掉預覽用的控制列，重新產生這個檔（音效用 Web Audio 即時合成，圖片以 base64 內嵌）。規則寫在 `index.html` 的 `<head>`：每個分頁只播一次（sessionStorage）、網址帶 `#錨點` 或系統開了「減少動態效果」時不播、`?intro` 強制重播；右上角有靜音切換和「跳過」，按 Esc 或點畫面也能跳過；播完首頁內容依序浮上來 |
-| 首頁封面人物切換 | 預設丁點（`assets/dotti/hero.webp`），點圖就換成本人照片，再點換回來；畫面上沒有按鈕和提示字，滑鼠移上去人物會輕輕晃一下。轉場：舊圖往左下縮小淡出、新圖從右下放大淡入。鍵盤用看不見的按鈕（`.portrait-kbd`，Tab 到它時圖片外圍出現框線）。照片頁面載完後在背景先下載，第一次切換不會空白。丁點加了很淡的深藍陰影，和背景白色「丁」分得開 |
+| 首頁封面人物切換 | 預設丁點（`assets/dotti/hero.webp`），點圖就換成本人照片，再點換回來；畫面上沒有按鈕和提示字，滑鼠移上去人物會輕輕晃一下（2026-12-04 改成 `skewX` ±1.5° 以底邊為軸擺動，底邊不動、不會超出淺藍底下緣）。轉場：舊圖往左下縮小淡出、新圖從右下放大淡入。鍵盤用看不見的按鈕（`.portrait-kbd`，Tab 到它時圖片外圍出現框線）。照片頁面載完後在背景先下載，第一次切換不會空白。丁點加了很淡的深藍陰影，和背景白色「丁」分得開 |
 | `site/i18n.js` | 中英切換：按翻譯按鈕把中文換成英文對照表裡的譯文，再按一次換回；選的語言記在瀏覽器，換頁維持。**改了網頁中文字，要同步改這裡的對照表**（key 要和網頁文字完全一樣，否則那段不會翻） |
 | `工具/make_images.py` | 產生網站分享預覽圖 `og.png` 與正方形 LOGO `logo-square.png`（公開，不含手機） |
 | `site/404.html` | 找不到頁面：大號 404、淡色大 LOGO、「回到主頁」與「看作品」按鈕；Cloudflare Pages 會用在所有不存在的網址，所以連結都用 `/` 開頭的絕對路徑；中英切換照常（文字在 `i18n.js`）；`noindex` 不被收錄 |
@@ -132,13 +132,15 @@
 
 | 欄位 | 值 |
 |---|---|
-| Repository | `congyouding/Congyou`（私人 repo；Cloudflare 只公開 `site/` 的內容） |
+| 專案名稱 | `congyou-site`（https://congyou-site.pages.dev ；2026-12-04 起。舊專案 `congyou` 接的是 Congyou repo，已停用自動部署） |
+| Repository | `congyouding/personal-site`（私人 repo；Cloudflare 只公開 `site/` 的內容） |
 | Production branch | `main` |
 | Framework preset | None |
 | Build command | 留空 |
-| Root directory（Advanced） | `專案/個人網站` |
+| Root directory（Advanced） | 留空（repo 根目錄就是這個專案） |
 | Build output directory | `site` |
-| Build watch paths（設定頁 → Builds） | Include：`專案/個人網站/*`（其他專案的 commit 不觸發部署） |
+| Build watch paths（設定頁 → Builds） | 不用設（整個 repo 都是這個網站） |
+| 繫結 | D1 `DB` → `portfolio-stats`（只綁正式環境） |
 
 - `site/_redirects`：短網址、搬家頁面與 www 的轉址。目的地不寫 `.html`，因為 Cloudflare 會自動把 `xxx.html` 轉成 `xxx`。`npm run check:links` 會確認每個目的地都存在。
 - `site/_headers`：加 `X-Frame-Options`、`Permissions-Policy`；`*.pages.dev` 測試網址加 `noindex`，只讓正式網域被收錄。
@@ -175,7 +177,7 @@ SELECT file, SUM(count) AS total FROM downloads GROUP BY file;
 
 - 網址：`https://congyou727.com/admin`（切換網域前先用 `https://congyou.pages.dev/admin`）。版面是控制台式：深色頁首（LOGO 靠左，「回網站」「登出」靠右）→ 左側白色圓角選單卡（「網站數據」三頁＋「外部工具」連結，目前項目淡藍底）→ 右側撐滿，上方 4 張統計卡、下方兩欄（左 2/3 圖表與明細、右 1/3 排行清單），寬度 1100px 以下變單欄、860px 以下選單變橫排。點左側切換頁面（網址 `#h-visits`、`#h-search`、`#h-dl`）。三頁：**網站訪問人數**（今天與近 30 天瀏覽量、造訪次數、折線圖、14 天明細；右欄熱門頁面、訪客來源、國家／地區、裝置）、**搜尋表現**、**履歷下載**。顏色用網站的藍白灰。
 - **三道鎖**（第三道見下方「自己的帳號密碼」）：① Cloudflare Access 擋在網址前面，只有指定的信箱能登入；② 程式（`lib/admin-stats.js` 的 `guard`）自己再驗一次 Access 的登入憑證。Access 沒設好時一律拒絕（回 503），資料不會外洩。頁面本身是靜態的、不含任何數字，也設了 `noindex`。測試：`scripts/test-admin.mjs`。
-- 目前設定（2026-12-03）：Zero Trust 免費方案，團隊網域 `super-thunder-2a33.cloudflareaccess.com`；Access 應用程式 `portfolio-admin`，保護 `congyou.pages.dev` 與 `congyou727.com` 的 `admin`、`admin/*`；原則 `only-owner`（Allow，電子郵件 = 站長信箱，用一次性驗證碼登入）。
+- 目前設定（2026-12-03）：Zero Trust 免費方案，團隊網域 `super-thunder-2a33.cloudflareaccess.com`；Access 應用程式 `portfolio-admin`，保護 `congyou-site.pages.dev`、`congyou.pages.dev`（舊專案）與 `congyou727.com` 的 `admin`、`admin/*`；原則 `only-owner`（Allow，電子郵件 = 站長信箱，用一次性驗證碼登入）。
 - Pages 專案的環境變數（設定 → 變數與機密）：`ACCESS_TEAM_DOMAIN`（上面的團隊網域）、`ACCESS_AUD`（Access 應用程式的 AUD 標籤，在應用程式的「其他設定」裡）。這兩個不是機密，但沒設就不會顯示資料。**改了變數要重新部署才生效**（部署 → 該次部署 → 管理部署 → 重試部署）。
 - **訪問人數**（`functions/admin/api/visits.js` → `lib/admin-visits.js`）：由後台伺服器端用 Cloudflare GraphQL Analytics API 讀 Web Analytics 的 `rumPageloadEventsAdaptiveGroups`（瀏覽量 = 頁面打開次數；造訪次數 = 一次逛站算一次）。本站不用 cookie，所以算不出「幾個不同的人」。熱門頁面、來源、國家、裝置用另一個查詢（失敗時只有右欄消失，每日數字照常）。需要再設三個環境變數，沒設時後台顯示「尚未設定」，不影響履歷下載數字：
   - `CF_ACCOUNT_ID`：Cloudflare 帳戶 ID（網址 `dash.cloudflare.com/` 後面那串，`f66f4608f26045526ad5c1132e087398`）。

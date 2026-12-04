@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://congyou727.com/works/tech-news.html">
 <link rel="icon" href="../assets/brand/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=20261203g">
+<link rel="stylesheet" href="../style.css?v=20261204f">
 </head>
 <body>
 
@@ -63,12 +63,12 @@
             </div></div>
           </figure>
           <section class="case-sec">
-            <h2 class="case-h"><span class="no">01</span>專案背景與痛點</h2>
+            <h2 class="case-h">專案背景與痛點</h2>
             <p>科技新聞散在十幾個網站與社群，每天手動瀏覽、去掉重複和業配，大約要花 30–40 分鐘，還常漏掉重要消息。</p>
             <p>我把整理的工作交給 Claude 和排程，自己只看整理好的結果。</p>
           </section>
           <section class="case-sec">
-            <h2 class="case-h"><span class="no">02</span>系統運作架構</h2>
+            <h2 class="case-h">系統運作架構</h2>
             <div class="pipe-wrap"><ol class="pipeline">
               <li><span class="layer">觸發</span><strong>排程觸發器</strong>平日 08:00（台北時間）自動喚醒，週一涵蓋週末三天。</li>
               <li><span class="layer">資料抓取</span><strong>RSS 與網頁抓取</strong>讀取科技新報、INSIDE、TechCrunch、IEEE Spectrum 等 RSS，抓不到的來源用網頁搜尋補。</li>
@@ -78,7 +78,7 @@
             </ol></div>
           </section>
           <section class="case-sec">
-            <h2 class="case-h"><span class="no">03</span>核心技術棧</h2>
+            <h2 class="case-h">核心技術棧</h2>
             <ul class="stack">
               <li><span class="tag">Scheduler</span><strong>排程自動化</strong><p>cron 設定「0 8 * * 1-5」（台北時區），每次都在全新的執行環境跑完整流程，不靠人工觸發。</p></li>
               <li><span class="tag">RSS / Web</span><strong>資料抓取與清洗</strong><p>從 RSS 取標題、連結與發布時間，只留時間範圍內的新聞，再去除重複。</p></li>
@@ -87,11 +87,11 @@
             </ul>
           </section>
           <section class="case-sec">
-            <h2 class="case-h"><span class="no">04</span>實際效益</h2>
+            <h2 class="case-h">實際效益</h2>
             <div class="stats">
               <div class="stat is-key"><span class="num">40 <span class="arr">→</span> <em>3</em> <small>min</small></span><span class="lbl">每日閱讀時間</span><p>從逐站瀏覽變成看一則整理好的訊息。</p></div>
-              <div class="stat"><span class="lbl">平日自動執行</span><p>電腦開著就會自動跑完，不需要手動操作。</p></div>
-              <div class="stat"><span class="lbl">可延伸到其他用途</span><p>同一套做法可以改成競品監控或團隊日報。</p></div>
+              <div class="stat"><span class="num"><em>08:00</em> <small>每個工作日</small></span><span class="lbl">平日自動執行</span><p>電腦開著就會自動跑完，不需要手動操作。</p></div>
+              <div class="stat"><span class="num"><em>2</em> <small>種延伸方向</small></span><span class="lbl">可延伸到其他用途</span><p>同一套做法可以改成競品監控或團隊日報。</p></div>
             </div>
           </section>
         </div>
@@ -130,7 +130,8 @@
   </div>
 </footer>
 
-<script src="../menu.js?v=20261203g"></script>
-<script src="../i18n.js?v=20261203g"></script>
+<script src="../menu.js?v=20261204a"></script>
+<script src="../i18n.js?v=20261204f"></script>
+<script src="../motion.js?v=20261204f"></script>
 </body>
 </html>

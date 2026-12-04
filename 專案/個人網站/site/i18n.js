@@ -14,8 +14,8 @@
     "丁琮祐": "Congyou Ding",
     "丁琮祐的形象照": "Portrait of Congyou Ding",
     "工業設計與機械背景": "Industrial Design & Mechanical Engineering",
-    "工業設計與機械製圖雙背景，熟悉 CMF、3D 建模、工程圖與包裝設計，能兼顧外觀美感與量產可行性。也會用 Claude 與腳本把重複的工作自動化，做過簡報生成、新聞推播與網站，並推廣到團隊。":
-      "Trained in both industrial design and mechanical drafting, with hands-on experience in CMF, 3D modeling, engineering drawings and packaging design. I balance good looks with manufacturability. I also use Claude and scripts to automate repetitive work, having built slide generation, news alerts and a website, and rolled them out to my team.",
+    "工業設計與機械製圖雙背景，熟悉 CMF、3D 建模、工程圖與包裝設計。也會用 Claude 與腳本把重複的工作自動化，做過簡報生成、新聞推播與網站，並推廣到團隊。":
+      "Trained in both industrial design and mechanical drafting, with hands-on experience in CMF, 3D modeling, engineering drawings and packaging design. I also use Claude and scripts to automate repetitive work, having built slide generation, news alerts and a website, and rolled them out to my team.",
     "看履歷": "View résumé",
     "跳過": "Skip",
     "切換封面人物": "Switch the hero picture",
@@ -28,7 +28,7 @@
 
     /* 首頁 v3：選單、大標、數據卡、專長與作品 */
     "關於我": "About me",
-    "把外觀做好看，也把細節做到能量產。": "Forms that look good, with details ready for production.",
+    "產品外觀、包裝、品牌到角色，用 3D 建模把想法做出來。": "Product forms, packaging, branding and characters, brought to life in 3D.",
     "造型與 CMF": "Form and CMF",
     "3D 建模與工程圖": "3D modeling and drawings",
     "包裝與品牌": "Packaging and branding",
@@ -59,13 +59,11 @@
     "高雄科技大學工業設計系畢業的我，2025 年底進入現任公司擔任助理工程師，2026 年中升任副工程師。工作從拆圖、繪製工程圖開始，接著學機構設計；因為有工業設計背景，也接手包裝和品牌相關的設計。":
       "A graduate of the Department of Industrial Design at National Kaohsiung University of Science and Technology, I joined my current company as an assistant engineer at the end of 2025 and was promoted to associate engineer in mid-2026. I started by breaking down assemblies and drafting engineering drawings, then moved on to mechanism design. With my industrial design background, I also took on packaging and brand design.",
     "2026 年初主動把 Claude 和自動化工具導入部門的工作流程：把公司簡報規範寫成生成規則，一份簡報從 8 小時縮短到約 1 小時；也建了協作網頁，讓資料和進度集中在同一個地方。參加外部 AI 應用課程後，在部門內辦分享、帶同事實際操作，讓團隊一起用上這些工具。":
-      "In early 2026 I took the initiative to bring Claude and automation tools into my department's workflow. I turned the company's presentation guidelines into generation rules, cutting a slide deck from 8 hours to about 1. I also built an collaboration site that keeps files and progress in one place. After an external course on applied AI, I ran sessions in my department and walked colleagues through hands-on practice so the whole team could use these tools.",
+      "In early 2026 I took the initiative to bring Claude and automation tools into my department's workflow. I turned the company's presentation guidelines into generation rules, cutting a slide deck from 8 hours to about 1. I also built a collaboration site that keeps files and progress in one place. After an external course on applied AI, I ran sessions in my department and walked colleagues through hands-on practice so the whole team could use these tools.",
     "經歷": "Experience",
     "現任公司": "Current employer",
     "副工程師": "Associate Engineer",
     "2026 年中 至今": "Mid-2026 – present",
-    "助理工程師": "Assistant Engineer",
-    "2025.12 起": "Dec 2025 – mid-2026",
     "學歷": "Education",
     "國立高雄科技大學": "National Kaohsiung University of Science and Technology",
     "工業設計系": "Department of Industrial Design",
@@ -149,6 +147,11 @@
     "在新分頁打開 3D 互動模型": "Open the interactive 3D model in a new tab",
     "（可拖曳旋轉、切換視角）": " (drag to rotate or switch views)",
     "LINE 貼圖": "LINE Stickers",
+    "LOGO 與標準字": "Logo & Wordmark",
+    "丁點 LOGO：「丁」字右下角的點換成丁點，右邊是標準字 dotti 與丁點": "DOTTI logo: DOTTI sits where the dot of “丁” used to be, with the “dotti” wordmark on the right",
+    "丁點 LOGO 反白版，用在深藍底": "DOTTI logo, reversed version for dark blue backgrounds",
+    "LOGO 與標準字：把「丁.」的藍點換成丁點，配上圓體小寫 dotti，i 的點就是呆毛尾端那顆藍點。":
+      "Logo and wordmark: DOTTI takes the place of the blue dot in “丁.”, paired with a rounded lowercase “dotti” whose i-dot is the blue dot on its curl.",
     "開心": "Happy",
     "謝謝": "Thank you",
     "驚訝": "Surprised",
@@ -256,7 +259,7 @@
     "電腦開著就會自動跑完，不需要手動操作。": "Runs by itself while the computer is on; nothing to do by hand.",
     "可延伸到其他用途": "Room to grow",
     "同一套做法可以改成競品監控或團隊日報。":
-      "The same setup can become competitor tracking or an internal daily report.",
+      "The same setup can become competitor tracking or a team daily report.",
     "實際效益":
       "Results",
     "作品導覽":
@@ -323,10 +326,24 @@
       "Time per deck",
     "從一整天縮短到一小時。":
       "From a full day down to an hour.",
-    "時間節省":
-      "Time saved",
-    "省下的時間拿來整理內容和溝通。":
-      "The time saved goes into content and communication.",
+    "個步驟":
+      "steps",
+    "個技能":
+      "skills",
+    "每個工作日":
+      "every weekday",
+    "種延伸方向":
+      "more uses",
+    "個分類":
+      "categories",
+    "依用途分類管理":
+      "Grouped by purpose",
+    "簡報、網頁、品牌與吉祥物、工具與自動化等，要找哪個技能一眼就知道。":
+      "Slides, web, branding and mascot, tools and automation, and more, so any skill is easy to find.",
+    "從筆記到可編輯的 .pptx":
+      "From notes to an editable .pptx",
+    "輸入、拆大綱、套 VI、生成、出圖檢查。":
+      "Input, outline, apply the VI, generate, check the thumbnails.",
     "跨部門視覺一致":
       "Consistent across teams",
     "大家用同一套規則產出，不同人做的簡報看起來也一致。":
@@ -391,10 +408,6 @@
       "One sync",
     "改一個地方，專案和全域目錄同步更新。":
       "Change it in one place; the project and global folders update together.",
-    "帶動部門應用":
-      "Team adoption",
-    "透過內部分享，帶動同事在日常工作中使用 AI。":
-      "Internal sessions got colleagues using AI in their daily work.",
   };
 
   var KEY = "portfolio-lang";

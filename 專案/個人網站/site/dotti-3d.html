@@ -7,7 +7,7 @@
 <style>
 /* Layout: one full-bleed stage; quiet label top-left, a single control dock bottom-center */
 :root{
-  --bg:#f3f6fa; --floor:#e6eefb; --ink:#0b2545; --mute:#475569; --chip:#ffffffcc; --line:#d5deea; --accent:#1f6feb;
+  --bg:#ffffff; --floor:#e6eefb; --ink:#0b2545; --mute:#475569; --chip:#ffffffcc; --line:#d5deea; --accent:#1f6feb;
   --f-disp:"Fredoka","Noto Sans TC",system-ui,sans-serif; --f-body:"Noto Sans TC",system-ui,sans-serif;
 }
 /* 深色模式也維持淺藍灰背景（配色同作品集網站） */
@@ -59,7 +59,7 @@ const stage=document.getElementById('stage');
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.6;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 
@@ -76,12 +76,12 @@ ctl.minDistance=140;ctl.maxDistance=520;ctl.maxPolarAngle=Math.PI*.56;
 ctl.target.set(0,36,0);
 
 // 燈光：與《自我介紹》影片相同（flat 組）
-const key=new THREE.DirectionalLight(0xffffff,0.55);key.position.set(-60,120,300);key.castShadow=true;
+const key=new THREE.DirectionalLight(0xffffff,0.8);key.position.set(-60,160,300);key.castShadow=true;
 key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-140,right:140,top:140,bottom:-140,near:10,far:600});key.shadow.radius=6;key.shadow.bias=-0.0005;
 scene.add(key);
-const fill=new THREE.DirectionalLight(0xffffff,1.0);fill.position.set(0,60,300);scene.add(fill);
-const rim=new THREE.DirectionalLight(0xfff1e6,0.35);rim.position.set(200,60,-200);scene.add(rim);
-scene.add(new THREE.HemisphereLight(0xffffff,0xcfd8e6,0.75));
+const fill=new THREE.DirectionalLight(0xffffff,1.1);fill.position.set(40,60,300);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xfff1e6,0.4);rim.position.set(200,60,-200);scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xffffff,0xe9eef5,1.1));
 
 const floorMat=new THREE.ShadowMaterial({opacity:.12});
 const floor=new THREE.Mesh(new THREE.CircleGeometry(400,64),floorMat);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);

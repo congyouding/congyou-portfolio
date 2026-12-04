@@ -17,6 +17,7 @@ ROOT = HERE.parent                                # 專案資料夾
 ASSETS = ROOT / "site" / "assets" / "brand"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 INK, ACCENT, PANEL, LINE, TEXT, BLUE_TEXT = "#0B2545", "#1F6FEB", "#F3F6FA", "#D5DEEA", "#334155", "#1F5BC4"
+HERO_BG = "#E6EEFB"  # 首頁頁首的淡藍底（2026-12-04 起），分享預覽圖跟著用
 
 LOGO_BASE = (
     '<path d="M7 9h27.5l6.5 6.5H7z" fill="{ink}"/>'
@@ -77,7 +78,7 @@ def hero_card(w=1200, h=630):
     ph = 480
     return f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">{FONTS}<style>{BASE_CSS}
 html, body {{ width: {w}px; height: {h}px; }}
-body {{ background: {PANEL}; }}
+body {{ background: {HERO_BG}; }}
 .giant {{ position: absolute; }}
 .brand {{ position: absolute; left: 64px; top: 46px; display: flex; align-items: flex-end; gap: 14px; }}
 .brand b {{ font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 21px; letter-spacing: 0.22em; line-height: 1;
