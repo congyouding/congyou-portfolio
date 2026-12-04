@@ -11,8 +11,8 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "預覽"))
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 
 NAVY, BLUE, SKY = "#0B2545", "#1F6FEB", "#6FA5FF"
-PANEL, SOFT, LINE = "#F3F6FA", "#E6EEFB", "#D5DEEA"
-TEXT, MUTED, RED = "#334155", "#64748B", "#D92D20"
+PANEL, SOFT, LINE = "#E6EEFB", "#E6EEFB", "#D5DEEA"
+TEXT, MUTED, RED = "#334155", "#475569", "#D92D20"
 
 def logo(fill=NAVY, bevel=BLUE, dot=BLUE, size=48):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 48 48"><path d="M7 9h27.5l6.5 6.5H7z" fill="{fill}"/>'
@@ -88,7 +88,7 @@ def thanks(v):
     bar = (f'<div style="position:absolute;left:0;bottom:0;width:1280px;height:14px;background:{NAVY}"></div>'
            f'<div style="position:absolute;left:0;bottom:0;width:260px;height:14px;background:{BLUE}"></div>'
            f'<div style="position:absolute;right:5px;bottom:16px;font:500 12px Arial;color:{MUTED}">{COPY}</div>')
-    base = (f'<div class="s" style="background:{PANEL}">{GIANT("#E1E8F2")}'
+    base = (f'<div class="s" style="background:{PANEL}">{GIANT("#FFFFFF")}'
             f'<div style="position:absolute;left:48px;top:30px">{logo(size=64)}</div>{bar}')
     if v == "A":   # 句點款：粗體大寫，結尾接丁的藍點
         body = (f'<div style="position:absolute;left:96px;top:250px"><div style="font:700 130px/1 Arial;color:{NAVY};letter-spacing:-.01em;display:flex;align-items:flex-end">'
@@ -113,7 +113,7 @@ def slides():
     S = []
     # 1 封面
     S.append(f'''<div class="s" style="background:{PANEL}">
-      {GIANT("#E1E8F2")}
+      {GIANT("#FFFFFF")}
       <div style="position:absolute;left:72px;top:112px">{logo(size=96)}</div>
       <div style="position:absolute;left:72px;top:240px;width:820px;font-size:48px;line-height:1.3;font-weight:800;color:{NAVY}">把想法做出來，<br>也把方法分享出去</div>
       <div style="position:absolute;left:76px;top:412px;width:300px;height:6px;background:{NAVY}"></div>
@@ -198,7 +198,7 @@ def slides():
     S.append(thanks("C"))
     # 0 規範頁（放最後當附錄）
     sw = "".join(f'<div style="width:150px"><div style="height:90px;border-radius:12px;background:{c};border:1px solid {LINE}"></div><div class="num" style="font-size:15px;margin-top:8px;color:{NAVY};font-weight:700">{n}</div><div class="num" style="font-size:14px;color:{MUTED}">{c}</div></div>'
-                 for n, c in [("深藍 主色", NAVY), ("藍 強調", BLUE), ("淺藍", SKY), ("淺藍灰 底", PANEL), ("淡藍 資訊框", SOFT), ("重點紅", RED)])
+                 for n, c in [("深藍 主色", NAVY), ("藍 強調", BLUE), ("淡藍 底／資訊框", SOFT), ("線條", LINE), ("重點紅", RED), ("淺藍 輔助", SKY)])
     S.append(frame("附：色票與字級規範", 11, f'''
       <div style="position:absolute;left:48px;top:122px;display:flex;gap:22px">{sw}</div>
       <div style="position:absolute;left:48px;top:300px;width:1184px;font-size:19px;line-height:2">
