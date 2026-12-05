@@ -28,7 +28,7 @@
 | 檔案 | 說明 |
 |---|---|
 | `個人簡報範本.pptx` | **定稿**：12 頁範本（封面、綱要、章節、條列、圖卡、對照、表格、數據、時程、總結、附錄規範、謝謝頁），原生形狀可編輯，頁碼自動更新 |
-| `預覽/pptx總覽.png` | pptx 用 PowerPoint 轉出的實際樣子。定稿前的 12 張預覽圖與總覽 2026-12-03 已刪除，要看再執行 `make_preview.py` 產生 |
+| `預覽/pptx總覽.png` | pptx 的實際樣子（2026-12-05 起用 Google 簡報轉出，字型是 Google 的替代字型，和 PowerPoint 略有差異）。定稿前的 12 張預覽圖與總覽 2026-12-03 已刪除，要看再執行 `make_preview.py` 產生 |
 | `工具/build_pptx.py` | 產生 pptx（python-pptx；icon 用 Edge 轉透明 PNG） |
 | `工具/make_preview.py` | 產生預覽圖（需要 Microsoft Edge） |
 
