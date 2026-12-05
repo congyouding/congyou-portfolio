@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>丁點開場動畫｜腳本與截圖分鏡表（第六版）</title>
 <style>
-  :root { --navy:#0B2545; --blue:#1F6FEB; --bg:#F3F6FA; --line:#D5DEEA; }
+  :root { --navy:#0B2545; --blue:#1F6FEB; --bg:#E6EEFB; --line:#D5DEEA; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--navy); font:15px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif; }
   main { max-width:1180px; margin:0 auto; padding:40px 24px 80px; }
@@ -62,7 +62,7 @@
 <tr><td>6.12–6.85</td><td>頭像周圍噴出幾顆星星，往外飄散、慢慢淡出。</td><td>星星「叮叮叮」，閃爍聲漸弱</td></tr>
 <tr><td>6.45–7.30</td><td>鏡頭<b>慢慢拉遠</b>，露出完整字樣；丁點頭像就是那一點，穩定停住。</td><td>無聲</td></tr>
 <tr><td>7.40–7.52</td><td>丁點眨一下眼睛（左眼）。</td><td>極輕的 tick</td></tr>
-<tr><td>7.55–8.30</td><td>頭稍微蹲低；<b>以眨眼的那隻眼睛為圓心</b>，淺色圓形向外擴張蓋滿螢幕（網站底色 <code>#F3F6FA</code>），開場層淡出，網站首頁出現。鏡頭同時推近。</td><td>吸氣聲 → 「咻～」→ 結尾「叮」</td></tr>
+<tr><td>7.55–8.30</td><td>頭稍微蹲低；<b>以眨眼的那隻眼睛為圓心</b>，淺色圓形向外擴張蓋滿螢幕（網站底色 <code>#E6EEFB</code>），開場層淡出，網站首頁出現。鏡頭同時推近。</td><td>吸氣聲 → 「咻～」→ 結尾「叮」</td></tr>
 </table>
 
 <h2>四、規格與做法</h2>
@@ -71,7 +71,7 @@
   <li><b>音效</b>：程式即時合成（Web Audio），沒有音樂、沒有額外音檔。</li>
   <li><b>進站體驗</b>：同一次瀏覽只播一次；點一下畫面或按 Esc 跳過；系統設定「減少動態效果」的人直接略過。</li>
   <li><b>3D 丁點</b>：網站即時用 three.js 讀現有 3D 模型（約 1 MB），超過約 2 秒還沒載好就直接略過開場；2D 的頭用 SVG。</li>
-  <li><b>配色</b>：和網站相同（深藍 <code>#0B2545</code>、藍 <code>#1F6FEB</code>、淺藍 <code>#6FA5FF</code>、底色 <code>#F3F6FA</code>）。</li>
+  <li><b>配色</b>：和網站相同（深藍 <code>#0B2545</code>、藍 <code>#1F6FEB</code>、淺藍 <code>#6FA5FF</code>、底色 <code>#E6EEFB</code>）。</li>
 </ul>
 
 <div class="note"><b>瀏覽器限制：</b>訪客第一次進站、還沒點過任何地方時，Chrome、Safari 會擋掉聲音（瀏覽器規定），所以聲音的處理方式要先選。</div>
@@ -217,7 +217,7 @@ function frameSVG(t,w,h,guide){
     ${D.vis?`<g opacity="${D.op}" transform="translate(${D.x} ${D.y}) rotate(${D.rot}) translate(0 ${BH/2}) scale(${D.sx} ${D.sy}) translate(0 ${-BH/2})"><image href="${IMG[D.img]}" x="${-IMGU/2}" y="${-IMGU/2}" width="${IMGU}" height="${IMGU}"/></g>`:''}
     ${stars}${sparks}${lines}
   </g>
-  ${rev>0?`<circle cx="${tip.x}" cy="${tip.y}" r="${rev*Rr*1.02}" fill="#F3F6FA"/>`:''}
+  ${rev>0?`<circle cx="${tip.x}" cy="${tip.y}" r="${rev*Rr*1.02}" fill="#E6EEFB"/>`:''}
   ${t>=8.3?`<rect x="0" y="0" width="${w}" height="${h*.1}" fill="#fff"/><rect x="${w*.06}" y="${h*.04}" width="${w*.07}" height="${h*.02}" fill="#0B2545"/><rect x="${w*.06}" y="${h*.3}" width="${w*.5}" height="${h*.07}" fill="#0B2545"/><rect x="${w*.06}" y="${h*.42}" width="${w*.32}" height="${h*.04}" fill="#1F6FEB"/>`:''}
   </svg>`;
   return s;

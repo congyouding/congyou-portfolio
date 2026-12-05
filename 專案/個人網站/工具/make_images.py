@@ -3,20 +3,22 @@
   site/assets/brand/og.png           1200 x 630  分享預覽圖（貼網址到 LINE、Facebook 時顯示）
   site/assets/brand/logo-square.png  1200 x 1200 搜尋結果用的正方形 LOGO
 
-og.png 照網站首頁封面排（2026-12-02）：淺藍灰底、白色超大「丁」從右上角出血、左上 LOGO＋CONGYOU、
+og.png 照網站首頁封面排（2026-12-02）：淡藍底、白色超大「丁」從右上角出血、左上 LOGO＋CONGYOU、
 左邊主視覺大標（第二行藍色螢光筆底線）和一行事實、右邊吉祥物丁點（去背，站在底部深藍條上；不放本人照片、不放名片）、網址在深藍條左側。圖讀 工具/og-dotti.png，
 換照片或改大標後重新執行就會更新。個人名片（含手機）在另一個專案 `專案/名片/`。make_social.py 也用這支的繪圖函式。
 
 用法（在專案資料夾）：python 工具/make_images.py
 """
+import os
 import pathlib
 import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent   # 工具/
 ROOT = HERE.parent                                # 專案資料夾
 ASSETS = ROOT / "site" / "assets" / "brand"
-EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-INK, ACCENT, PANEL, LINE, TEXT, BLUE_TEXT = "#0B2545", "#1F6FEB", "#F3F6FA", "#D5DEEA", "#334155", "#1F5BC4"
+EDGE = os.environ.get("EDGE", r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")  # 其他電腦可用環境變數 EDGE 指到 Chrome
+INK, ACCENT, PANEL, LINE, TEXT = "#0B2545", "#1F6FEB", "#E6EEFB", "#D5DEEA", "#334155"
+BLUE_TEXT = INK  # 2026-12-04 個人風格 8 主色：淺底上的藍色小字用深藍（原 #1F5BC4 已拿掉）
 HERO_BG = "#E6EEFB"  # 首頁頁首的淡藍底（2026-12-04 起），分享預覽圖跟著用
 
 LOGO_BASE = (
@@ -57,10 +59,10 @@ body {{ position: relative; background: #fff; color: {INK}; font-family: "Noto S
 
 
 def giant(w, h, x, y):
-    # direction A as approved: the logo blown up and pale, bleeding off the top right
+    # direction A as approved: the logo blown up, bleeding off the top right; white on the pale-blue panel (2026-12-04, same as og.png)
     return (
         f'<svg class="giant" style="left:{x}px;top:{y}px" width="{w}" height="{h}" viewBox="7 9 34 33" aria-hidden="true">'
-        + LOGO_BASE.format(ink="#E1E8F2", accent="#E1E8F2")  # chamfer pale too: it only shows as a sliver at the edge
+        + LOGO_BASE.format(ink="#FFFFFF", accent="#FFFFFF")  # chamfer white too: it only shows as a sliver at the edge
         + "</svg>"
     )
 

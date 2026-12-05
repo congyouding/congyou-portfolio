@@ -1,4 +1,4 @@
-"""Build social profile images in personal style v2 (navy #0B2545, blue #1F6FEB, panel #F3F6FA).
+"""Build social profile images in personal style v2 (navy #0B2545, blue #1F6FEB, panel #E6EEFB).
 
   社群/大頭貼_淺色.png   1080 x 1080  logo on the pale panel (LinkedIn, GitHub, LINE ...)
   社群/大頭貼_深藍.png   1080 x 1080  reversed logo on navy

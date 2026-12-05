@@ -28,9 +28,9 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "assets", "template.pptx"))
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 
 NAVY, BLUE, SKY = "0B2545", "1F6FEB", "6FA5FF"
-PANEL, SOFT, LINE = "F3F6FA", "E6EEFB", "D5DEEA"
-TEXT, MUTED, RED, WHITE = "334155", "64748B", "D92D20", "FFFFFF"
-GIANT_LIGHT, GIANT_WHITE_BG, GIANT_DARK = "E1E8F2", "F0F4FA", "16345F"
+PANEL, SOFT, LINE = "E6EEFB", "E6EEFB", "D5DEEA"
+TEXT, MUTED, RED, WHITE = "334155", "475569", "D92D20", "FFFFFF"
+GIANT_LIGHT, GIANT_WHITE_BG, GIANT_DARK = "FFFFFF", "E6EEFB", "16345F"  # 白底頁的大丁用淡藍（2026-12-04 8 主色）
 FONT_EA, FONT_LATIN = "微軟正黑體", "Arial"
 K = 0.75  # px -> pt
 
@@ -434,7 +434,7 @@ def slide_summary():
 
 def slide_spec():
     s = inner("附：色票與字級規範")
-    for i, (n, c) in enumerate([("深藍 主色", NAVY), ("藍 強調", BLUE), ("淺藍", SKY), ("淺藍灰 底", PANEL), ("淡藍 資訊框", SOFT), ("重點紅", RED)]):
+    for i, (n, c) in enumerate([("深藍 主色", NAVY), ("藍 強調", BLUE), ("淡藍 底／資訊框", SOFT), ("線條", LINE), ("重點紅", RED), ("淺藍 輔助", SKY)]):
         x = 48 + i * 172
         rect(s, x, 122, 150, 90, fill=c, line=LINE, radius=12)
         text(s, x, 220, 160, 20, n, size=11, color=NAVY, bold=True)

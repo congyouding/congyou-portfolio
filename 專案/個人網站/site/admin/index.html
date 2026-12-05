@@ -7,7 +7,7 @@
 <title>後台｜網站數據</title>
 <link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
 <style>
-  :root { --accent: #1f6feb; --accent-text: #1558c7; --accent-soft: #e6effd; --ink: #0b2545; --text: #334155; --muted: #475569; --line: #d5deea; --soft: #e2e8f0; --panel: #f6f8fb; --en: #c2410c; }
+  :root { --accent: #1f6feb; --accent-text: #0b2545; --accent-soft: #e6eefb; --ink: #0b2545; --text: #334155; --muted: #475569; --line: #d5deea; --soft: #d5deea; --panel: #e6eefb; --en: #c2410c; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--panel); color: var(--text); font: 16px/1.7 Inter, "Noto Sans TC", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
   a { color: var(--accent-text); text-underline-offset: 3px; }
@@ -246,7 +246,7 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var ZH = "resume.pdf", EN = "resume-en.pdf";
-  var BLUE = "#1f6feb", INK = "#0b2545", ORANGE = "#c2410c", GRID = "#e2e8f0", AXIS = "#475569";
+  var BLUE = "#1f6feb", INK = "#0b2545", ORANGE = "#c2410c", GRID = "#d5deea", AXIS = "#475569";
   function say(id, text) { var m = $(id); m.textContent = text; m.hidden = false; }
   function days(today, n) { // oldest -> newest, n days ending today
     var out = [], d = new Date(today + "T00:00:00Z");

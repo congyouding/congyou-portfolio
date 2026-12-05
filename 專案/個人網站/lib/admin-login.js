@@ -87,7 +87,7 @@ export function loginPage(message = "", status = 200) {
 <link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f6f8fb; color: #334155; font: 16px/1.7 Inter, "Noto Sans TC", system-ui, sans-serif; padding: 24px; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #e6eefb; color: #334155; font: 16px/1.7 Inter, "Noto Sans TC", system-ui, sans-serif; padding: 24px; }
   main { width: 100%; max-width: 380px; background: #fff; border: 1px solid #d5deea; border-radius: 16px; padding: 32px 28px; }
   img { display: block; height: 32px; width: auto; margin: 0 0 18px; }
   h1 { margin: 0 0 4px; color: #0b2545; font-size: 24px; }
@@ -99,7 +99,7 @@ export function loginPage(message = "", status = 200) {
   button:hover { background: #163a66; }
   button:focus-visible { outline: 2px solid #1f6feb; outline-offset: 3px; }
   .err { margin: 0 0 16px; padding: 10px 12px; border-radius: 10px; background: #fff7ed; border: 1px solid #fdba74; color: #7c2d12; font-size: 14px; }
-  .back { display: block; margin-top: 18px; text-align: center; font-size: 14px; color: #1558c7; }
+  .back { display: block; margin-top: 18px; text-align: center; font-size: 14px; color: #0b2545; }
 </style>
 </head>
 <body>

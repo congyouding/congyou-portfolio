@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>丁點大頭貼渲染</title>
 <style>
-:root{--bg:#f3f6fa;--ink:#0b2545}
+:root{--bg:#e6eefb;--ink:#0b2545}
 body{margin:0;background:#dde3ec;color:var(--ink);font:14px/1.6 system-ui,"Noto Sans TC",sans-serif;padding:16px}
 canvas{width:min(540px,100%);height:auto;display:block;background:var(--bg)}
 button{font:inherit;padding:6px 14px;margin:8px 8px 0 0}
@@ -22,7 +22,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-const BG = 0xf3f6fa, NAVY = 0x0b2545;
+const BG = 0xe6eefb, NAVY = 0x0b2545;
 const log = t => document.getElementById('log').textContent = t;
 
 const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});

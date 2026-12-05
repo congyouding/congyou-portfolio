@@ -305,7 +305,7 @@ button.btn { font-family: inherit; line-height: inherit; cursor: pointer; }
 
 /* ===== v2 個人風格 =====
    版面：精密工業（齒輪 LOGO、膠囊按鈕、型錄式粗線與數字字體）
-   配色：製圖藍圖（深藍 #0B2545、藍 #1F6FEB、淺藍灰 #F3F6FA） */
+   配色：製圖藍圖（深藍 #0B2545、藍 #1F6FEB、淡藍 #E6EEFB；2026-12-04 定稿為 8 主色） */
 :root { --num: "Space Grotesk", Inter, "Noto Sans TC", sans-serif; }
 .hero { background: var(--accent-soft); border-bottom: 0; } /* 2026-12-04 使用者選定：淡藍 #E6EEFB */
 .hero h1 { color: var(--ink); }

@@ -124,7 +124,7 @@ def slides():
     # 2 綱要
     items = ["為什麼要做這件事", "核心做法與工具", "實際案例", "成果與下一步"]
     li = "".join(f'<div style="display:flex;align-items:baseline;gap:18px;margin-bottom:26px"><b style="font-size:34px;color:{BLUE};width:70px">0{i+1}</b><b style="font-size:30px;color:{NAVY}">{t}</b></div>' for i, t in enumerate(items))
-    S.append(f'''<div class="s">{GIANT("#F0F4FA")}
+    S.append(f'''<div class="s">{GIANT("#E6EEFB")}
       <div class="title"><span>簡報綱要</span></div><div class="rule"></div>
       <div style="position:absolute;left:70px;top:150px">{li}</div>
       {foot(2)}{RULE_JS}</div>''')
