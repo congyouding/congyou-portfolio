@@ -7,7 +7,7 @@
 // Any of them missing -> everything under /admin is refused (fail closed).
 // The cookie has no Max-Age/Expires, so the browser drops it when it is closed. It also carries a hard
 // 12-hour limit, because some browsers bring session cookies back when they restore the last tabs.
-import { guard, json } from "./admin-stats.js";
+import { guard, json } from "./access.js";
 
 export const COOKIE = "admin_session";
 const SESSION_HOURS = 12;

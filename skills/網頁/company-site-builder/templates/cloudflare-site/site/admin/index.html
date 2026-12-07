@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>後台｜網站數據</title>
-<link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
+<title>後台｜[佔位] 公司名稱</title>
 <style>
-  :root { --accent: #1f6feb; --accent-text: #1558c7; --accent-soft: #e6effd; --ink: #0b2545; --text: #334155; --muted: #475569; --line: #d5deea; --soft: #e2e8f0; --panel: #f6f8fb; --en: #c2410c; }
+  /* 前三色由 build.cjs 依 site.json 自動寫入，跟前台品牌色一致；圖表顏色也從這裡讀 */
+  :root { --accent: #3b5bdb; --accent-text: #2f4ac0; --accent-soft: #e8edfd; --ink: #1d2420; --text: #334155; --muted: #5f6b64; --line: #d8dee6; --soft: #e6eaef; --panel: #f4f6f8; --en: #b5501c; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--panel); color: var(--text); font: 16px/1.7 Inter, "Noto Sans TC", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
   a { color: var(--accent-text); text-underline-offset: 3px; }
@@ -16,7 +16,12 @@
 
   header { background: var(--ink); color: #fff; }
   .bar { padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-  .bar img { height: 28px; width: auto; }
+  .bar .brand { font-weight: 800; font-size: 17px; }
+  /* 模組：詢價清單 */
+  .st { display:inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  select.stsel { min-height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; font: inherit; font-size: 14px; }
+  .inqt th, .inqt td { text-align: left; vertical-align: top; }
+  td.msgc { text-align: left; max-width: 360px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .bar .meta { margin: 0; font-size: 14px; color: #c7d4e6; }
   .bar .meta a { color: #fff; margin-left: 14px; }
 
@@ -75,7 +80,7 @@
 <body>
 <header>
   <div class="bar">
-    <img src="/assets/brand/logo-reverse.svg" alt="">
+    <span class="brand">[佔位] 公司名稱 後台</span>
     <p class="meta">時間為台灣時間<a href="/">回網站</a><a href="/admin/logout">登出</a></p>
   </div>
 </header>
@@ -83,9 +88,10 @@
 <aside class="side">
   <h2 id="g-data">網站數據</h2>
   <nav aria-labelledby="g-data">
-    <a href="#h-visits" aria-current="true">網站訪問人數</a>
+    <a href="#h-inq" aria-current="true">詢價清單</a>
+    <a href="#h-visits">網站訪問人數</a>
     <a href="#h-search">搜尋表現</a>
-    <a href="#h-dl">履歷下載</a>
+    <a href="#h-dl">檔案下載</a>
   </nav>
   <hr>
   <h2 id="g-links" class="links">外部工具</h2>
@@ -93,10 +99,34 @@
     <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Cloudflare 流量分析</a>
     <a href="https://search.google.com/search-console?resource_id=sc-domain:example.com" target="_blank" rel="noopener">Google Search Console</a>
   </nav>
-  <p class="fine">只有你登入後看得到。履歷下載只記日期、檔案、次數；訪問人數來自 Cloudflare。都不記 IP，也不用 cookie。</p>
+  <p class="fine">只有管理者登入後看得到。詢價和下載都不存 IP；訪問人數來自 Cloudflare，不用 cookie。</p>
 </aside>
 <main>
 
+  <!-- 模組：詢價清單（不用就刪這段 section、上面的選單項目、下面 renderInq 那段 JS） -->
+  <section aria-labelledby="h-inq">
+    <h2 id="h-inq" class="sr">詢價清單</h2>
+    <p id="imsg" class="msg" role="status" hidden></p>
+    <div id="icontent" hidden>
+      <div class="tiles">
+        <div class="tile en"><b id="i-new">0</b><span>新詢價，還沒處理</span></div>
+        <div class="tile"><b id="i-doing">0</b><span>處理中</span></div>
+        <div class="tile alt"><b id="i-all">0</b><span>全部詢價</span></div>
+      </div>
+      <div class="card">
+        <h3>最近的詢價<small>最新在上</small></h3>
+        <div class="tablewrap">
+          <table class="inqt">
+            <thead><tr><th scope="col">時間</th><th scope="col">客戶</th><th scope="col">類別／數量</th><th scope="col">需求</th><th scope="col">狀態</th></tr></thead>
+            <tbody id="irows"></tbody>
+          </table>
+        </div>
+        <p class="note">改狀態會立刻存檔。回覆客戶請直接用 Email。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模組：網站訪問人數 -->
   <section aria-labelledby="h-visits">
     <h2 id="h-visits" class="sr">網站訪問人數</h2>
     <p id="vmsg" class="msg" role="status" hidden></p>
@@ -166,6 +196,7 @@
     </div>
   </section>
 
+  <!-- 模組：搜尋表現（Google Search Console） -->
   <section aria-labelledby="h-search" hidden>
     <h2 id="h-search" class="sr">搜尋表現</h2>
     <p id="smsg" class="msg" role="status" hidden></p>
@@ -210,13 +241,14 @@
     </div>
   </section>
 
+  <!-- 模組：檔案下載計數（範例是中英文履歷兩份，ZH／EN 檔名在下面 JS） -->
   <section aria-labelledby="h-dl" hidden>
-    <h2 id="h-dl" class="sr">履歷下載</h2>
+    <h2 id="h-dl" class="sr">檔案下載</h2>
     <p id="msg" class="msg" role="status" hidden></p>
     <div id="content" hidden>
       <div class="tiles">
-        <div class="tile"><b id="n-zh">0</b><span>中文履歷，累計</span></div>
-        <div class="tile en"><b id="n-en">0</b><span>英文履歷，累計</span></div>
+        <div class="tile"><b id="n-zh">0</b><span>中文檔，累計</span></div>
+        <div class="tile en"><b id="n-en">0</b><span>英文檔，累計</span></div>
         <div class="tile alt"><b id="n-30">0</b><span>近 30 天，兩份合計</span></div>
         <div class="tile alt"><b id="n-today">0</b><span>今天，兩份合計</span></div>
       </div>
@@ -224,7 +256,7 @@
       <div class="card">
         <h3>每日下載<small>近 30 天，中文與英文兩份</small></h3>
         <p class="legend"><span><i style="background:var(--accent)"></i>中文</span><span><i style="background:var(--en)"></i>英文</span></p>
-        <svg id="chart" role="img" aria-label="近 30 天每日履歷下載次數長條圖，數字見下方明細表" viewBox="0 0 720 220"></svg>
+        <svg id="chart" role="img" aria-label="近 30 天每日檔案下載次數長條圖，數字見下方明細表" viewBox="0 0 720 220"></svg>
       </div>
       </div>
       <div>
@@ -246,7 +278,8 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var ZH = "resume.pdf", EN = "resume-en.pdf";
-  var BLUE = "#1f6feb", INK = "#0b2545", ORANGE = "#c2410c", GRID = "#e2e8f0", AXIS = "#475569";
+  var CV = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var BLUE = CV("--accent"), INK = CV("--ink"), ORANGE = CV("--en"), GRID = CV("--soft"), AXIS = CV("--muted");
   function say(id, text) { var m = $(id); m.textContent = text; m.hidden = false; }
   function days(today, n) { // oldest -> newest, n days ending today
     var out = [], d = new Date(today + "T00:00:00Z");
@@ -310,7 +343,7 @@
 
   function renderVisits(data) {
     if (data.configured === false) return say("vmsg", "訪問人數還沒接上：需要在 Cloudflare Pages 設定三個環境變數（CF_ACCOUNT_ID、WEB_ANALYTICS_SITE_TAG、ANALYTICS_API_TOKEN），設定方式寫在專案 README。");
-    if (data.error) return say("vmsg", "讀不到訪問人數（" + data.error + "）。履歷下載數字不受影響。");
+    if (data.error) return say("vmsg", "讀不到訪問人數（" + data.error + "）。檔案下載數字不受影響。");
     var by = {}; data.daily.forEach(function (r) { by[r.day] = r; });
     var list = days(data.today, 30), n = list.length;
     var v = list.map(function (d) { return (by[d] || {}).views || 0; }), u = list.map(function (d) { return (by[d] || {}).visits || 0; });
@@ -381,16 +414,59 @@
   fetch("/admin/api/visits", { credentials: "same-origin", cache: "no-store" })
     .then(function (r) { if (r.status === 401) { location.reload(); return new Promise(function () {}); } return r.ok ? r.json() : { error: "HTTP " + r.status }; })
     .then(renderVisits)
-    .catch(function () { say("vmsg", "讀不到訪問人數，稍後再試。履歷下載數字不受影響。"); });
+    .catch(function () { say("vmsg", "讀不到訪問人數，稍後再試。檔案下載數字不受影響。"); });
   fetch("/admin/api/search", { credentials: "same-origin", cache: "no-store" })
     .then(function (r) { if (r.status === 401) { location.reload(); return new Promise(function () {}); } return r.ok ? r.json() : { error: "HTTP " + r.status }; })
     .then(renderSearch)
     .catch(function () { say("smsg", "讀不到搜尋資料，稍後再試。其他數字不受影響。"); });
+  // 模組：詢價清單
+  var STL = { "new": "新詢價", doing: "處理中", replied: "已回覆" };
+  function td(tr, text, cls, tag) { var c = document.createElement(tag || "td"); if (cls) c.className = cls; if (tag === "th") c.scope = "row"; c.textContent = text; tr.appendChild(c); return c; }
+  function renderInq(d) {
+    if (d.error) throw new Error(d.error === "not-configured" ? "後台還沒設定完成，為了安全，資料先不顯示。" : "讀不到詢價（" + d.error + "）。");
+    var items = d.items || [], tb = $("irows");
+    function count() {
+      $("i-new").textContent = items.filter(function (x) { return x.status === "new"; }).length;
+      $("i-doing").textContent = items.filter(function (x) { return x.status === "doing"; }).length;
+      $("i-all").textContent = items.length;
+    }
+    count();
+    if (!items.length) { var r0 = document.createElement("tr"); var c0 = td(r0, "還沒有詢價"); c0.colSpan = 5; c0.style.textAlign = "left"; tb.appendChild(r0); }
+    items.forEach(function (it) {
+      var tr = document.createElement("tr"), t = new Date(it.created_at + 8 * 3600e3).toISOString().slice(5, 16).replace("T", " ");
+      td(tr, t, "", "th");
+      td(tr, it.name + (it.company ? "（" + it.company + "）" : "") + "\n" + it.email + (it.phone ? "\n" + it.phone : ""), "msgc");
+      td(tr, it.category + (it.qty ? "／" + it.qty : ""), "key");
+      td(tr, it.message, "msgc");
+      var c = td(tr, ""), sel = document.createElement("select");
+      sel.className = "stsel"; sel.setAttribute("aria-label", "狀態：" + it.name);
+      Object.keys(STL).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = STL[k]; if (k === it.status) o.selected = true; sel.appendChild(o); });
+      sel.addEventListener("change", function () {
+        var prev = it.status; it.status = sel.value; count();
+        fetch("/admin/api/inquiries", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-App": "1" }, body: JSON.stringify({ id: it.id, status: sel.value }) })
+          .then(function (r) { if (!r.ok) throw 0; })
+          .catch(function () { it.status = prev; sel.value = prev; count(); say("imsg", "狀態沒存到，請再試一次。"); });
+      });
+      c.appendChild(sel); tb.appendChild(tr);
+    });
+    $("icontent").hidden = false;
+  }
+  fetch("/admin/api/inquiries", { credentials: "same-origin", cache: "no-store" })
+    .then(function (r) {
+      if (r.status === 401) { location.reload(); return new Promise(function () {}); }
+      if (r.status === 503) throw new Error("後台還沒設定完成：Cloudflare Access 登入保護尚未啟用，為了安全，資料先不顯示。");
+      if (r.status === 403) throw new Error("沒有權限。請用管理者帳號登入後再開這個頁面。");
+      if (!r.ok) throw new Error("讀不到資料（" + r.status + "），稍後再試。");
+      return r.json();
+    })
+    .then(renderInq)
+    .catch(function (e) { say("imsg", e.message || "讀不到資料，稍後再試。"); });
+  // 模組：檔案下載
   fetch("/admin/api/stats", { credentials: "same-origin", cache: "no-store" })
     .then(function (r) {
       if (r.status === 401) { location.reload(); return new Promise(function () {}); }
       if (r.status === 503) throw new Error("後台還沒設定完成：Cloudflare Access 登入保護尚未啟用，為了安全，資料先不顯示。");
-      if (r.status === 403) throw new Error("沒有權限。請用你的 Google 帳號登入後再開這個頁面。");
+      if (r.status === 403) throw new Error("沒有權限。請用管理者帳號登入後再開這個頁面。");
       if (!r.ok) throw new Error("讀不到資料（" + r.status + "），稍後再試。");
       return r.json();
     })

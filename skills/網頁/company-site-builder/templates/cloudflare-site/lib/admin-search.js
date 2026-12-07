@@ -3,7 +3,7 @@
 //   GSC_SERVICE_ACCOUNT  the service account's JSON key (secret); the account is added in Search Console as a restricted user
 //   GSC_SITE             the Search Console property, e.g. sc-domain:example.com
 // The key is only used to sign a short-lived token for Google; it never leaves the server.
-import { guard, json } from "./admin-stats.js";
+import { guard, json } from "./access.js";
 import { taiwanDay } from "./download-counter.js";
 
 const SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";

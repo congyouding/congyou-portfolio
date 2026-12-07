@@ -1,6 +1,6 @@
 ---
 name: personal-site-builder
-description: 幫個人做或改版個人網站、作品集網站時使用：定位與主視覺大標、網站名稱與 LOGO、單頁分流首頁（選單、關於我、依專長分組的作品）、作品案例內頁範本、作品截圖處理、中英切換、分享預覽圖與名片等品牌延伸，最後交給 web-design-review 驗收再發布。部署與網域、下載計數、私人後台、登入保護照 company-site-builder（路線 A 或 B）；公司網站也改用 company-site-builder；履歷改用 resume-designer。
+description: 幫個人做或改版個人網站、作品集網站時使用（改丁琮祐的網站 congyou727.com 時，先用 flow-site 排流程，本技能提供做法）：定位與主視覺大標、網站名稱與 LOGO、單頁分流首頁（選單、關於我、依專長分組的作品）、作品案例內頁範本、作品截圖處理、中英切換、分享預覽圖與名片等品牌延伸，最後交給 web-design-review 驗收再發布。部署與網域、下載計數、私人後台、登入保護照 company-site-builder（路線 A 或 B）；公司網站也改用 company-site-builder；履歷改用 resume-designer。
 ---
 
 # 個人網站製作
@@ -9,7 +9,8 @@ description: 幫個人做或改版個人網站、作品集網站時使用：定�
 > - 功用：從定位到上線，做一個能持續放新內容的個人網站（靜態 HTML／CSS）。這份管「內容與版面」；部署、網域、快取、計數、後台與登入照 `company-site-builder` 的步驟 4～8（只要靜態頁走路線 A，要後台或計數走路線 B：Cloudflare Pages）。
 > - 使用時機：「做個人網站」「作品集網站改版」「網站加一個作品頁」「參考這個網站改我的版面」。
 > - 開工前：先問使用者的個人風格（顏色、字型、LOGO）；這份技能**不含任何人的格式**，所有值寫在使用者的專案裡。
-> - 搭配：驗收與防 AI 味 → `web-design-review`；動效 → `ui-motion-craft`；作品截圖打碼的規則 → `resume-designer` 第 6 節；公司網站 → `company-site-builder`。
+> - 改既有的個人網站：先走 `flow-site`（順序與三個確認點），本技能提供做法。
+> - 搭配：驗收與防 AI 味 → `web-design-review`；動效 → `ui-motion-craft`；作品截圖打碼 → `screenshot-redact`；公司網站 → `company-site-builder`。
 
 回覆一律繁體中文、短句、條列。要使用者決定的事，給 2–5 個選項並標出推薦（附理由），不要只丟一個問題。
 
@@ -79,10 +80,7 @@ description: 幫個人做或改版個人網站、作品集網站時使用：定�
 截圖下方不放說明小字；段落、副標題寬度和上方標題線同寬。
 
 ## 5. 作品截圖處理
-- 簡報：用 PowerPoint 匯出單頁 PNG（Windows COM `Slide.Export`），挑 4 頁拼成 2 × 2。
-- 公司資料：LOGO、標語、頁尾版權列、報告人前的公司名稱，**直接去除**（白底填白、紙紋底用旁邊的紋理補），不要只打碼；去除後放大檢查。打碼規則參考 `resume-designer` 第 6 節。
-- 程式或終端機畫面：實際執行一次，用真實輸出重繪成視窗圖；機密名稱用色塊遮住，使用者路徑改成 `~`。
-- 圖片壓縮：照片用 JPEG 85；終端機這類色數少的圖轉成 128 色 PNG，放大比對後再替換。
+- 含公司資料的截圖、簡報頁、程式畫面，一律照 `screenshot-redact` 處理（去除、打碼、重繪、壓縮）。
 
 ## 6. 中英切換
 - 用「中文原文 → 英文」對照表，按鈕切換文字節點與 `alt`、`aria-label`、`title`；選的語言存 `localStorage`（讀寫包 try/catch）。

@@ -2,7 +2,7 @@
 // Behind the same Access check as the download stats. Needs three settings; without them it answers { configured: false }.
 //   CF_ACCOUNT_ID, WEB_ANALYTICS_SITE_TAG, ANALYTICS_API_TOKEN (token with only "Account Analytics: Read").
 // Web Analytics uses no cookies, so it cannot count unique people: "visits" is the closest number.
-import { guard, json } from "./admin-stats.js";
+import { guard, json } from "./access.js";
 import { taiwanDay } from "./download-counter.js";
 
 const QUERY = `query ($account: String!, $site: String!, $start: Date!, $end: Date!) {

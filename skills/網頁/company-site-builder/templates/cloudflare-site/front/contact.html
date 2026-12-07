@@ -1,0 +1,29 @@
+<!-- title: 聯絡我們 | desc: [佔位] 線上詢價與聯絡方式 -->
+<!-- 詢價表單版：取代 static-site 的 pages/contact.html。類別 <option> 要和 lib/inquiry.js 的 CATEGORIES 一樣 -->
+<div class="wrap contact">
+  <div class="page-h"><h1>聯絡我們</h1></div>
+  <div class="contact-cols">
+    <form id="form" class="inq" method="post" action="{{base}}api/inquiry" novalidate>
+      <p id="form-msg" class="form-msg" role="status" hidden></p>
+      <div class="f2">
+        <label><span>姓名 <b aria-hidden="true">*</b></span><input name="name" required maxlength="40" autocomplete="name"></label>
+        <label><span>公司</span><input name="company" maxlength="80" autocomplete="organization"></label>
+      </div>
+      <div class="f2">
+        <label><span>Email <b aria-hidden="true">*</b></span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label><span>電話</span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+      </div>
+      <div class="f2">
+        <label><span>類別 <b aria-hidden="true">*</b></span><select name="category" required>
+          <option value="">請選擇</option><option>[佔位] 類別一</option><option>[佔位] 類別二</option><option>[佔位] 類別三</option><option>其他</option>
+        </select></label>
+        <label><span>數量</span><input name="qty" maxlength="20" inputmode="numeric" placeholder="例如 50"></label>
+      </div>
+      <label><span>需求說明 <b aria-hidden="true">*</b></span><textarea name="message" required minlength="5" maxlength="2000" rows="5" placeholder="[佔位] 提示要寫什麼"></textarea></label>
+      <label class="hp" aria-hidden="true"><span>網站</span><input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="fine">只用來回覆這次詢價，不存 IP、不用 cookie。</p>
+      <button class="btn primary" type="submit">送出詢價</button>
+    </form>
+    <dl class="info"><dt>地址</dt><dd>[佔位]</dd><dt>電話</dt><dd>[佔位]</dd><dt>Email</dt><dd>[佔位]</dd><dt>營業時間</dt><dd>[佔位]</dd></dl>
+  </div>
+</div>

@@ -1,11 +1,84 @@
 {
   "name": "[佔位] 公司名稱",
   "tagline": "[佔位] 一句話：做什麼、給誰",
+  "since": "",
   "color": "#3b5bdb",
+  "colorDeep": "#2f4ac0",
+  "colorSoft": "#e8edfd",
   "base": "/",
   "domain": "",
   "logo": "",
   "ogImage": "",
   "footer": "[佔位] 地址｜電話",
-  "nav": [["首頁", "./"], ["產品", "products.html"], ["關於我們", "about.html"], ["聯絡我們", "contact.html"]]
+  "i18n": true,
+  "fab": true,
+  "nav": [
+    [
+      "首頁",
+      "./"
+    ],
+    [
+      "產品介紹",
+      "products.html"
+    ],
+    [
+      "最新消息",
+      "news.html"
+    ],
+    [
+      "關於我們",
+      "about.html"
+    ],
+    [
+      "聯絡我們",
+      "contact.html"
+    ]
+  ],
+  "legal": [
+    [
+      "隱私權保護政策",
+      "privacy.html"
+    ],
+    [
+      "使用條款",
+      "terms.html"
+    ]
+  ],
+  "social": [
+    [
+      "home",
+      "首頁",
+      "./"
+    ],
+    [
+      "phone",
+      "電話",
+      ""
+    ],
+    [
+      "mail",
+      "Email",
+      ""
+    ],
+    [
+      "linkedin",
+      "LinkedIn",
+      ""
+    ],
+    [
+      "youtube",
+      "YouTube",
+      ""
+    ],
+    [
+      "facebook",
+      "Facebook",
+      ""
+    ],
+    [
+      "line",
+      "LINE",
+      ""
+    ]
+  ]
 }

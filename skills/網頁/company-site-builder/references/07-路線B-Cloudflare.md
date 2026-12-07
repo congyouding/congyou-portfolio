@@ -55,7 +55,7 @@
 三道鎖，任何一道沒設好，整個後台就關閉（fail closed）：
 
 1. **Cloudflare Access**（Zero Trust，免費 50 人內）：應用程式保護 `<網域>/admin`、`/admin/*` 和 `<專案>.pages.dev` 的同樣路徑；原則 Allow、電子郵件等於指定信箱、一次性驗證碼。工作階段可以設長一點（例如 1 個月），因為後面還有密碼。
-2. **程式再驗一次 Access 憑證**（`lib/admin-stats.js` 的 `guard`）：驗簽章、發行者、AUD、過期時間。沒設 `ACCESS_TEAM_DOMAIN`／`ACCESS_AUD` 就回 503。預覽網址沒有 Access，所以會回 403（正常）。
+2. **程式再驗一次 Access 憑證**（`lib/access.js` 的 `guard`，所有後台 API 共用）：驗簽章、發行者、AUD、過期時間。沒設 `ACCESS_TEAM_DOMAIN`／`ACCESS_AUD` 就回 503。預覽網址沒有 Access，所以會回 403（正常）。
 3. **自己的帳號密碼**（`lib/admin-login.js`）：PBKDF2 雜湊（Workers 上限 100000 次）、HMAC 簽章的工作階段 cookie（HttpOnly、Secure、SameSite=Strict、不設期限 → 關瀏覽器就失效，另有 12 小時上限）、錯 5 次鎖 15 分鐘、拒絕從別的網站送來的表單、頁首有登出。
 
 產生密碼：使用者自己在終端機跑 `npm run hash-password`。**輸入時要看得到字**（中文輸入法會吃掉英文字母，而且使用者看不到），提醒先切英文輸入法，做完輸入 `cls` 清畫面。
