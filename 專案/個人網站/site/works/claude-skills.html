@@ -64,6 +64,8 @@
 .stuck .q::before { content: "卡關"; display: block; margin-bottom: 2px; font-size: 12px; color: var(--muted); }
 .stuck .a { font-size: 15px; line-height: 1.8; }
 .stuck .a::before { content: "解法"; display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: var(--accent); }
+html[lang="en"] .stuck .q::before { content: "Problem"; }
+html[lang="en"] .stuck .a::before { content: "Fix"; }
 .try { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: t; }
 .try li { padding: 18px 20px; background: #fff; border: 3px solid var(--accent-soft); box-shadow: 0 0 0 1px var(--line); border-radius: 14px; font-size: 14px; line-height: 1.75; counter-increment: t; }
 .try li::before { content: counter(t); display: inline-grid; place-items: center; width: 24px; height: 24px; margin-bottom: 8px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--num); font-size: 13px; font-weight: 700; }
@@ -137,10 +139,11 @@
                 <div class="term-bar"><i></i><i></i><i></i><span>skills/</span></div>
                 <ul class="tree-root">
                 <li><span class="dir">公司專屬/</span><ul><li><span class="private">公司設計系統、簡報範本（不公開）</span></li></ul></li>
-                <li><span class="dir">簡報/</span><ul><li><code>slide-deck-builder</code></li></ul></li>
+                <li><span class="dir">流程/</span><ul><li><code>flow-site</code></li><li><code>flow-brand-sync</code></li></ul></li>
+                <li><span class="dir">簡報/</span><ul><li><code>slide-deck-builder</code></li><li><code>personal-ppt</code></li></ul></li>
                 <li><span class="dir">網頁/</span><ul><li><code>company-site-builder</code></li><li><code>personal-site-builder</code></li><li><code>web-design-review</code></li><li><code>ui-motion-craft</code></li></ul></li>
-                <li><span class="dir">品牌與吉祥物/</span><ul><li><code>mascot-design-branding</code></li><li><code>mascot-3d-assets</code></li><li><code>mascot-video-voiceover</code></li></ul></li>
-                <li><span class="dir">工具與自動化/</span><ul><li><code>tech-news</code></li><li><code>agent-desktop-operator</code></li></ul></li>
+                <li><span class="dir">品牌與吉祥物/</span><ul><li><code>mascot-design-branding</code></li><li><code>mascot-3d-assets</code></li><li><code>mascot-video-voiceover</code></li><li><code>personal-brand</code></li></ul></li>
+                <li><span class="dir">工具與自動化/</span><ul><li><code>tech-news</code></li><li><code>screenshot-redact</code></li></ul></li>
                 <li><span class="dir">履歷/</span><ul><li><code>resume-designer</code></li></ul></li>
                 </ul>
               </div>
