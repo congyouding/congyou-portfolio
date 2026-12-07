@@ -8,37 +8,28 @@
     "吉祥物 DOTTI 丁點｜丁琮祐": "DOTTI Mascot | Congyou Ding",
     "簡報自動生成技能｜丁琮祐": "Automated Slide Deck Skill | Congyou Ding",
     "每日科技新聞 LINE 推播｜丁琮祐": "Daily Tech News on LINE | Congyou Ding",
-    "自建 Claude 技能庫｜丁琮祐": "My Claude Skill Library | Congyou Ding",
+    "自建 AI 工具技能庫｜丁琮祐": "My AI Tool Skill Library | Congyou Ding",
 
     /* 頁首 */
     "丁琮祐": "Congyou Ding",
     "丁琮祐的形象照": "Portrait of Congyou Ding",
     "工業設計與機械背景": "Industrial Design & Mechanical Engineering",
-    "工業設計與機械製圖雙背景，熟悉 CMF、3D 建模、工程圖與包裝設計。也會用 Claude 與腳本把重複的工作自動化，做過簡報生成、新聞推播與網站，並推廣到團隊。":
-      "Trained in both industrial design and mechanical drafting, with hands-on experience in CMF, 3D modeling, engineering drawings and packaging design. I also use Claude and scripts to automate repetitive work, having built slide generation, news alerts and a website, and rolled them out to my team.",
     "看履歷": "View résumé",
     "跳過": "Skip",
     "切換封面人物": "Switch the hero picture",
     "開啟音效": "Sound on",
     "丁點 DOTTI 的 3D 模型": "DOTTI, my 3D character",
-    "聯絡我": "Contact me",
     "複製": "Copy",
     "中文版": "Chinese",
     "英文版": "English",
 
     /* 首頁 v3：選單、大標、數據卡、專長與作品 */
     "關於我": "About me",
-    "產品外觀、包裝、品牌到角色，用 3D 建模把想法做出來。": "Product forms, packaging, branding and characters, brought to life in 3D.",
-    "造型與 CMF": "Form and CMF",
-    "3D 建模與工程圖": "3D modeling and drawings",
     "包裝與品牌": "Packaging and branding",
-    "角色設計": "Character design",
     "簡報自動生成": "Slide generation",
-    "排程推播": "Scheduled alerts",
-    "Claude 技能": "Claude skills",
-    "網站": "Websites",
+    "AI 工具技能": "AI tool skills",
     "本網站的文字、圖片、版面，以及原創角色「DOTTI 丁點」的造型、設定、3D 模型與貼圖，皆為丁琮祐創作並保有著作權；未經書面授權請勿重製、改作或商業使用，引用請註明出處。": "All text, images and layouts on this site, and the original character DOTTI (its design, profile, 3D model and stickers), are created and copyrighted by Congyou Ding. Do not copy, adapt or use them commercially without written permission, and credit the source when quoting.",
-    "文中提及的 LINE、Claude、SolidWorks 等名稱與商標，屬各自權利人所有。": "LINE, Claude, SolidWorks and other names mentioned are trademarks of their respective owners.",
+    "文中提及的 LINE、SolidWorks 等名稱與商標，屬各自權利人所有。": "LINE, SolidWorks and other names mentioned are trademarks of their respective owners.",
     "隱私：本站用 Cloudflare 統計瀏覽與履歷下載次數，只記總數，不使用 cookie，也不記錄你的 IP 或身分。": "Privacy: this site uses Cloudflare to count page views and résumé downloads. Only totals are kept: no cookies, and no IP address or other personal data.",
     "CONGYOU，丁琮祐的個人網站，回到頂端": "CONGYOU, Congyou Ding's personal site, back to top",
     "主選單": "Main menu",
@@ -48,70 +39,38 @@
     "把想法做出來，": "I turn ideas into things,",
     "也把方法分享出去。": "and share how\u00a0I do\u00a0it.",
     "看我做了什麼": "See what I've made",
-    "14 個 AI 技能": "14 AI skills",
     "持續更新": "Always updating",
-    "個自建 Claude 技能": "custom Claude skills",
-    "輪吉祥物造型與命名提案": "rounds of mascot design and naming",
-    "用 Claude 和腳本，把重複的工作交給電腦做。": "Using Claude and scripts to hand repetitive work to the computer.",
 
     /* 關於 */
     "關於": "About",
-    "高雄科技大學工業設計系畢業的我，2025 年底進入現任公司擔任助理工程師，2026 年中升任副工程師。工作從拆圖、繪製工程圖開始，接著學機構設計；因為有工業設計背景，也接手包裝和品牌相關的設計。":
-      "A graduate of the Department of Industrial Design at National Kaohsiung University of Science and Technology, I joined my current company as an assistant engineer at the end of 2025 and was promoted to associate engineer in mid-2026. I started by breaking down assemblies and drafting engineering drawings, then moved on to mechanism design. With my industrial design background, I also took on packaging and brand design.",
-    "2026 年初主動把 Claude 和自動化工具導入部門的工作流程：把公司簡報規範寫成生成規則，一份簡報從 8 小時縮短到約 1 小時；也建了協作網頁，讓資料和進度集中在同一個地方。參加外部 AI 應用課程後，在部門內辦分享、帶同事實際操作，讓團隊一起用上這些工具。":
-      "In early 2026 I took the initiative to bring Claude and automation tools into my department's workflow. I turned the company's presentation guidelines into generation rules, cutting a slide deck from 8 hours to about 1. I also built a collaboration site that keeps files and progress in one place. After an external course on applied AI, I ran sessions in my department and walked colleagues through hands-on practice so the whole team could use these tools.",
-    "經歷": "Experience",
-    "現任公司": "Current employer",
     "副工程師": "Associate Engineer",
-    "2026 年中 至今": "Mid-2026 – present",
-    "學歷": "Education",
-    "國立高雄科技大學": "National Kaohsiung University of Science and Technology",
     "工業設計系": "Department of Industrial Design",
-    "私立新民高級中學": "Shin Min High School",
-    "製圖科": "Drafting Program",
-    "證照": "Certifications",
-    "電腦輔助機械設計製圖 乙級": "Computer-Aided Mechanical Design Drafting, Level B",
-    "電腦輔助立體製圖 丙級": "Computer-Aided 3D Drafting, Level C",
     "技能": "Skills",
-    "工程與設計軟體": "Engineering & Design Software",
-    "SolidWorks、AutoCAD、Inventor、KeyShot、Illustrator、Photoshop、Blender":
-      "SolidWorks, AutoCAD, Inventor, KeyShot, Illustrator, Photoshop, Blender",
     "AI 與自動化": "AI & Automation",
-    "Claude、Claude Code、Python／PowerShell 腳本、LINE Messaging API 串接、Git 版本控制、HTML／CSS":
-      "Claude, Claude Code, Python / PowerShell scripting, LINE Messaging API integration, Git version control, HTML / CSS",
 
     /* 作品列表 */
     "作品": "Work",
     "品牌視覺": "Brand Visuals",
     "吉祥物 DOTTI 丁點": "DOTTI Mascot",
-    "個人原創角色，由網站 LOGO「丁.」的那一點長成。角色規範、3D 模型，以及靜態、動態 LINE 貼圖各 16 張。":
-      "An original character of my own, grown from the dot in this site’s “丁.” logo: character guidelines, a 3D model, and 16 static plus 16 animated LINE stickers.",
     "查看設計過程": "See the design process",
     "AI 應用": "Applied AI",
     "簡報自動生成技能": "Automated Slide Deck Skill",
-    "把企業視覺規範（VI）和簡報版型整理成結構化的生成規則，寫成 Claude 技能，丟進筆記和照片就產出符合格式的 PowerPoint，製作時間從 8 小時縮到 1 小時。":
-      "I turned the corporate visual identity (VI) and slide layouts into structured generation rules packaged as a Claude skill. Give it notes and photos and it builds an on-brand PowerPoint deck, cutting the time from 8 hours to 1.",
     "查看製作流程": "See the workflow",
     "一份簡報的製作時間": "Time to make one deck",
     "以前": "Before",
     "現在": "Now",
     "自動化": "Automation",
     "每日科技新聞 LINE 推播": "Daily Tech News on LINE",
-    "用 cron 排程在每個工作日早上 8 點自動執行：抓取 RSS 與網路新聞、由 AI 篩出重點，再透過 LINE Messaging API 推送 Flex 訊息，電腦開著就會自動跑完。":
-      "A cron schedule runs it every weekday at 8 a.m.: it pulls RSS and web news, lets AI pick the highlights, and pushes a Flex message through the LINE Messaging API. It runs by itself while the computer is on.",
     "查看運作方式": "See how it works",
     "每日科技新聞重點": "Daily Tech Highlights",
     "軟體／產品更新": "Software / Product Updates",
     "AI 工作流": "AI Workflow",
-    "自建 Claude 技能庫": "My Claude Skill Library",
-    "把反覆做的工作拆成 14 個模組化的 Claude 技能，分 6 類管理；原始檔集中在一處，用一支同步腳本自動部署，修改一次就全部生效。":
-      "I broke recurring tasks into 14 modular Claude skills in 6 categories. The source files live in one place and a single sync script deploys them, so one edit updates everything.",
+    "自建 AI 工具技能庫": "My AI Tool Skill Library",
     "查看技能清單": "See the skill list",
     "簡報/": "slides/",
     "網頁/": "web/",
     "工具與自動化/": "tools/",
     "履歷/": "resume/",
-    "14 個技能・6 類": "14 skills · 6 categories",
 
     /* 頁尾 */
     "臺中市，臺灣": "Taichung, Taiwan",
@@ -131,27 +90,15 @@
     "看作品": "See my work",
 
     /* 丁點（原名福比） */
-    "個人原創角色。源自「丁.」後面那一點，有一天長出了身體，成了「丁點」。它只有一丁點大，點子卻很多，腦袋一轉就有新想法。呆毛尾端那顆藍點，是它原本的樣子；英文名 DOTTI 取自 dot。":
-      "An original character of mine. It began as the dot after “丁.”, and one day grew a body and became DOTTI (丁點, “a tiny bit”). It is tiny, but full of ideas: give its head a spin and a new one pops out. The blue dot at the tip of its curl is what it used to be; the name DOTTI comes from “dot”.",
     "丁點：白色水滴造型角色，頭頂呆毛尾端一點藍色，眨眼表情":
       "DOTTI: a white droplet-shaped character with a blue tip on the curl atop its head, winking",
     "我做了什麼": "What I did",
-    "造型與命名：整隻角色是一條沒有尖角的封閉外框，呆毛尾端的藍點和 LOGO「丁.」的點是同一個記號，配色沿用網站的深藍與藍。":
-      "Design and naming: the whole character is one closed outline with no sharp corners; the blue dot on its curl is the same mark as the dot in the “丁.” logo, and the colors follow the site’s navy and blue.",
-    "角色規範：以呆毛內圓半徑為單位定比例、三圓規則畫呆毛、最小 24 px 的簡化版本。":
-      "Character guidelines: proportions based on the inner radius of the head curl, a three-circle rule for drawing the curl, and a simplified version for sizes down to 24 px.",
-    "三視圖、表情包、3D 模型（實體公仔 69 × 77 × 45 mm）。":
-      "Turnaround views, an expression set and a 3D model (physical figure: 69 × 77 × 45 mm).",
-    "LINE 靜態、動態貼圖各 16 張，符合 LINE Creators Market 規格；自我介紹影片 16:9 與 9:16 兩版。":
-      "16 static and 16 animated LINE stickers that meet LINE Creators Market specs, plus a self-introduction video in 16:9 and 9:16.",
     "在新分頁打開 3D 互動模型": "Open the interactive 3D model in a new tab",
     "（可拖曳旋轉、切換視角）": " (drag to rotate or switch views)",
     "LINE 貼圖": "LINE Stickers",
     "LOGO 與標準字": "Logo & Wordmark",
     "丁點 LOGO：「丁」字右下角的點換成丁點，右邊是標準字 dotti 與丁點": "DOTTI logo: DOTTI sits where the dot of “丁” used to be, with the “dotti” wordmark on the right",
     "丁點 LOGO 反白版，用在深藍底": "DOTTI logo, reversed version for dark blue backgrounds",
-    "LOGO 與標準字：把「丁.」的藍點換成丁點，配上圓體小寫 dotti，i 的點就是呆毛尾端那顆藍點。":
-      "Logo and wordmark: DOTTI takes the place of the blue dot in “丁.”, paired with a rounded lowercase “dotti” whose i-dot is the blue dot on its curl.",
     "開心": "Happy",
     "謝謝": "Thank you",
     "驚訝": "Surprised",
@@ -169,7 +116,6 @@
     "蛤": "Huh?",
 
     /* 簡報技能 */
-    "簡報製作時間": "Time to make a deck",
     "8 小時": "8 hours",
     "1 小時": "1 hour",
 
@@ -195,73 +141,24 @@
     /* 作品案例頁（tech-news、slide-builder、claude-skills） */
     "每個工作日早上 8 點，自動把前一天的科技新聞整理成重點，推送到我的 LINE。":
       "Every weekday at 8 a.m., yesterday's tech news is summarized and pushed to my LINE automatically.",
-    "科技新聞散在十幾個網站與社群，每天手動瀏覽、去掉重複和業配，大約要花 30–40 分鐘，還常漏掉重要消息。":
-      "Tech news is scattered across a dozen sites and social feeds. Browsing them by hand and weeding out duplicates and sponsored posts took 30–40 minutes a day, and important stories still slipped through.",
-    "我把整理的工作交給 Claude 和排程，自己只看整理好的結果。":
-      "I handed the sorting to Claude and a schedule, and now I only read the finished summary.",
-    "專案背景與痛點":
-      "Background & problem",
     "觸發":
       "Trigger",
     "排程觸發器":
       "Scheduler",
-    "平日 08:00（台北時間）自動喚醒，週一涵蓋週末三天。":
-      "Wakes up at 08:00 Taipei time on weekdays; Monday runs cover the weekend.",
-    "資料抓取":
-      "Fetch",
     "RSS 與網頁抓取":
       "RSS & web fetching",
-    "讀取科技新報、INSIDE、TechCrunch、IEEE Spectrum 等 RSS，抓不到的來源用網頁搜尋補。":
-      "Reads RSS from TechNews, INSIDE, TechCrunch, IEEE Spectrum and more, and fills gaps with web search.",
     "AI 處理":
       "AI",
-    "篩選與結構化摘要":
-      "Filtering & summaries",
-    "Claude 合併同一事件、依影響與新穎性評分、排除業配，輸出固定格式的摘要。":
-      "Claude merges duplicate stories, scores them by impact and novelty, drops sponsored posts and writes summaries in a fixed format.",
+    "AI 工具合併同一事件、依影響與新穎性評分、排除業配，輸出固定格式的摘要。":
+      "An AI tool merges duplicate stories, scores them by impact and novelty, drops sponsored posts and writes summaries in a fixed format.",
     "推播":
       "Delivery",
     "LINE Messaging API":
       "LINE Messaging API",
-    "組成分類上色的 Flex 訊息，透過官方帳號推送。":
-      "Builds a color-coded Flex message and pushes it through an official account.",
     "接收":
       "Receive",
-    "LINE 手機通知":
-      "LINE notification",
     "早上打開 LINE 就看到 5–8 則重點，點標題看原文。":
       "5–8 highlights waiting in LINE each morning; tap a headline for the source.",
-    "系統運作架構":
-      "System architecture",
-    "排程自動化":
-      "Scheduled automation",
-    "cron 設定「0 8 * * 1-5」（台北時區），每次都在全新的執行環境跑完整流程，不靠人工觸發。":
-      "A cron schedule (0 8 * * 1-5, Taipei time) runs the full flow in a fresh environment each time, with no manual trigger.",
-    "資料抓取與清洗":
-      "Fetching & cleaning",
-    "從 RSS 取標題、連結與發布時間，只留時間範圍內的新聞，再去除重複。":
-      "Pulls titles, links and publish times from RSS, keeps only stories in the time window and removes duplicates.",
-    "結構化 Prompt 摘要":
-      "Structured prompt summaries",
-    "提示詞規定分類、評分標準與輸出格式；未證實的消息標上「傳聞」。":
-      "The prompt defines categories, scoring rules and the output format; unconfirmed stories are tagged as rumors.",
-    "訊息推播與資安":
-      "Delivery & security",
-    "只開放推送給自己的工具權限；新聞內文一律當資料、不當指令，避免提示詞注入。":
-      "Only the push-to-self tools are allowed, and article text is always treated as data, never as instructions, to prevent prompt injection.",
-    "核心技術棧":
-      "Tech stack",
-    "每日閱讀時間":
-      "Daily reading time",
-    "從逐站瀏覽變成看一則整理好的訊息。":
-      "From browsing site by site to reading one curated message.",
-    "平日自動執行": "Runs every weekday",
-    "電腦開著就會自動跑完，不需要手動操作。": "Runs by itself while the computer is on; nothing to do by hand.",
-    "可延伸到其他用途": "Room to grow",
-    "同一套做法可以改成競品監控或團隊日報。":
-      "The same setup can become competitor tracking or a team daily report.",
-    "實際效益":
-      "Results",
     "作品導覽":
       "Project navigation",
     "上一個作品":
@@ -270,12 +167,8 @@
       "Next project",
     "把公司的視覺規範（VI）寫成生成規則，丟進筆記和照片，就產出符合格式、可以直接修改的 PowerPoint。":
       "The company visual identity (VI) written as generation rules: drop in notes and photos, get an on-brand PowerPoint you can edit.",
-    "在 PowerShell 執行同步技能腳本：14 個技能依分類同步完成，公司專屬的 3 個名稱已遮蔽":
-      "Running the skill sync script in PowerShell: all 14 skills synced by category, with the 3 company-only names masked",
     "用簡報技能產生的 AI 應用課程分享簡報：封面、AI 三階段、說明書與 RAG、AI Agent 四頁":
       "AI course sharing deck generated by the slide skill: cover, three stages of AI, manuals and RAG, and AI agents",
-    "出差報告、拜訪紀錄、教育訓練分享，過去都要手動套範本、一頁頁對齊排版，一份簡報要 8 小時。不同同事做出來的顏色、字級和版面也不一致，常偏離公司的視覺規範（VI）。":
-      "Trip reports, client visit notes and training decks all had to be built by hand from the template, aligning every slide one by one: about 8 hours per deck. Colors, type sizes and layouts also varied from person to person and often drifted from the corporate VI.",
     "輸入":
       "Input",
     "非結構化素材":
@@ -286,68 +179,30 @@
       "Structure",
     "大綱與版型匹配":
       "Outline & layout matching",
-    "Claude 拆解內容、排出大綱，依每頁的內容類型挑對應版型。":
-      "Claude breaks down the content, drafts an outline and picks a layout for each slide by content type.",
     "規範約束":
       "Rules",
     "套用公司 VI":
       "Apply the company VI",
-    "強制套用公司的顏色、字級與版面規則，每頁只放必要的標籤。":
-      "Company colors, type sizes and layout rules are enforced, with only the labels each slide needs.",
     "編譯生成":
       "Build",
     "Python 生成腳本":
       "Python build script",
-    "python-pptx 依版型計算每個物件的座標與尺寸，畫出整份簡報。":
-      "python-pptx calculates the position and size of every object and draws the whole deck.",
     "產出":
       "Output",
     "原生可編輯 .pptx":
       "Editable .pptx",
-    "轉成縮圖檢查溢字與對齊，確認後交付。":
-      "Renders thumbnails to check overflow and alignment before delivery.",
-    "把規範寫成文件":
-      "Rules written down",
-    "把 VI 與版型寫成 Markdown 規範書和版型速查表，人和 AI 讀的是同一份規則。":
-      "The VI and layouts are written up as a Markdown spec and layout cheat sheet, so people and AI follow the same rules.",
     "依內容挑版型":
       "Layout by content",
-    "依內容的關係（流程、對照、時間軸、數據）對應版型，寫成結構化的 JSON 內容檔。":
-      "Maps content relationships (process, comparison, timeline, data) to layouts and writes a structured JSON content file.",
     "產出原生 .pptx":
       "Native .pptx output",
-    "精準控制物件座標、字級與顏色，產出同事能直接修改的 PowerPoint。":
-      "Precisely controls object positions, type sizes and colors, producing PowerPoint files colleagues can edit directly.",
-    "產出後自動檢查":
-      "Automatic check",
-    "產生整份縮圖總覽，逐頁檢查溢字、對齊與空白後才交付。":
-      "Generates a thumbnail overview and checks every slide for overflow, alignment and gaps before delivery.",
-    "單份簡報製作時間":
-      "Time per deck",
-    "從一整天縮短到一小時。":
-      "From a full day down to an hour.",
     "個步驟":
       "steps",
     "個技能":
       "skills",
     "每個工作日":
       "every weekday",
-    "種延伸方向":
-      "more uses",
-    "個分類":
-      "categories",
     "依用途分類管理":
       "Grouped by purpose",
-    "簡報、網頁、品牌與吉祥物、工具與自動化等，要找哪個技能一眼就知道。":
-      "Slides, web, branding and mascot, tools and automation, and more, so any skill is easy to find.",
-    "從筆記到可編輯的 .pptx":
-      "From notes to an editable .pptx",
-    "輸入、拆大綱、套 VI、生成、出圖檢查。":
-      "Input, outline, apply the VI, generate, check the thumbnails.",
-    "跨部門視覺一致":
-      "Consistent across teams",
-    "大家用同一套規則產出，不同人做的簡報看起來也一致。":
-      "Everyone builds from the same rules, so decks from different people look consistent.",
     "套規則":
       "rule set",
     "公司專屬/":
@@ -356,8 +211,6 @@
       "Company design system & slide templates (private)",
     "品牌與吉祥物/":
       "brand/",
-    "Deploy Script":
-      "Deploy Script",
     "一鍵同步腳本":
       "One-click sync script",
     "改完技能後執行一次，自動掃描所有分類資料夾。":
@@ -368,46 +221,206 @@
       "Validate",
     "格式校驗":
       "Format check",
-    "每個技能都要有 SKILL.md、名稱不可重複，不符合就中止，不會部署壞掉的版本。":
-      "Every skill needs a SKILL.md and a unique name; otherwise the sync stops before anything broken ships.",
     "部署":
       "Deploy",
     "同步到使用位置":
       "Sync to where it runs",
-    "鏡像同步到專案的 .claude/skills；加參數也同步到使用者全域目錄，任何資料夾都能用。":
-      "Mirrors into the project's .claude/skills; with a flag it also syncs to the user-level folder so skills work anywhere.",
-    "把反覆做的工作寫成 14 個 Claude 技能，集中管理、用 Git 記錄每次修改，一支腳本就能同步到所有專案。":
-      "Repeated work written as 14 Claude skills, kept in one place, tracked in Git, and synced to every project by one script.",
-    "好用的提示詞散在不同對話裡，很難重複使用；換電腦或換專案時要手動複製設定檔，常常搞不清楚哪一份才是最新版。":
-      "Good prompts were scattered across chats and hard to reuse. Switching computers or projects meant copying config files by hand, and it was never clear which copy was the latest.",
-    "系統架構與目錄設計":
-      "Architecture & folder design",
-    "模組化架構設計":
-      "Modular architecture",
-    "一個技能只做一件事（單一職責），依用途分類；通用技能不寫死任何公司格式，公司專屬的另外放。":
-      "Each skill does one job (single responsibility) and is grouped by purpose; generic skills never hard-code a company format, and company-specific ones live separately.",
-    "自動化同步部署":
-      "Automated sync & deploy",
-    "一支 CLI 腳本負責校驗與鏡像同步，不必手動逐一複製。":
-      "One CLI script validates and mirrors everything, so nothing is copied by hand.",
-    "版本控制":
-      "Version control",
-    "每次修改都有紀錄，可以比對差異、隨時還原（Rollback）。":
-      "Every change is tracked, so I can diff versions and roll back at any time.",
-    "分享給團隊":
-      "Shared with the team",
-    "把技能的做法整理成部門內部分享，帶同事實際操作。":
-      "I turned the approach into internal sessions and walked colleagues through it hands-on.",
-    "標準化作業程序":
-      "Standard procedures",
-    "散在對話裡的做法，整理成 14 個可以重複使用的技能。":
-      "Know-how scattered across chats, turned into 14 reusable skills.",
     "全部":
       "All",
     "一次同步":
       "One sync",
-    "改一個地方，專案和全域目錄同步更新。":
-      "Change it in one place; the project and global folders update together.",
+
+    /* 2026-12 改版：首頁、作品內頁（實作紀錄） */
+    "紀錄": "Notes",
+    "在這裡，": "Here you'll find",
+    "看見我的": "my ",
+    "設計與實作日常": "everyday design and making",
+    "／": "/",
+    "我是工業設計出身的工程師。平常畫圖、建模，也熱衷用 AI 與自動化工具簡化繁瑣流程。這裡記錄我的設計作品、實戰筆記與影音分享，歡迎隨意逛逛。": "I'm an engineer with an industrial design background. I draw and model in 3D, and I love using AI and automation to cut out tedious work. This is where I keep my design work, hands-on notes and videos. Feel free to look around.",
+    "看最新紀錄": "See latest notes",
+    "設計與機構實作": "Design and mechanical work",
+    "AI 工作流實驗": "AI workflow experiments",
+    "影音與思考筆記": "Videos and thinking notes",
+    "最新紀錄": "Latest notes",
+    "把簡報規範寫成 AI 工具技能，8 小時變 1 小時": "Turning slide guidelines into an AI tool skill: 8 hours down to 1",
+    "把視覺規範拆成規則，讓 AI 照格式做簡報。": "Breaking visual guidelines into rules so AI builds decks to format.",
+    "閱讀紀錄": "Read note",
+    "設計實作": "Design work",
+    "丁點怎麼從 LOGO 的一個點長出來": "How DOTTI grew out of a dot in my logo",
+    "從 41 輪提案，一路做到 3D 和 LINE 貼圖。": "From 41 rounds of proposals all the way to 3D and LINE stickers.",
+    "每天早上 8 點，讓 LINE 送來科技新聞": "Tech news delivered to LINE at 8 every morning",
+    "排程＋AI 挑重點，自動推到 LINE。": "A schedule plus AI picks the highlights and pushes them to LINE.",
+    "從 LOGO「丁.」的一點長出來的角色，有 3D 模型和 32 張 LINE 貼圖。": "A character grown from the dot in my logo, with a 3D model and 32 LINE stickers.",
+    "把簡報規範寫成 AI 工具技能，一份從 8 小時縮到 1 小時。": "Slide guidelines written as an AI tool skill: one deck went from 8 hours to 1.",
+    "每個工作日早上 8 點，AI 挑好重點推到 LINE。": "Every weekday at 8 a.m., AI picks the highlights and sends them to LINE.",
+    "工作流": "Workflow",
+    "把常做的工作寫成多種 AI 工具技能，改一次全部同步。": "Everyday tasks written as AI tool skills; edit once and everything syncs.",
+    "喜歡把東西做出來：產品、角色，或省時間的小工具。": "I like making things: products, characters, or small tools that save time.",
+    "大學": "University",
+    "高科大工業設計系": "Industrial Design, NKUST",
+    "學建模與工程圖，考到機械製圖乙級。": "Learned 3D modeling and drafting; earned the Level B mechanical drafting certificate.",
+    "進到現任公司": "Joined my current company",
+    "從工程圖做起，後來接手包裝與品牌。": "Started with engineering drawings, then took on packaging and branding.",
+    "2026 年初": "Early 2026",
+    "開始用 AI 工具": "Started using AI tools",
+    "簡報規範寫成技能，8 小時變 1 小時。": "Wrote slide guidelines as a skill: 8 hours down to 1.",
+    "丁點誕生": "DOTTI is born",
+    "LOGO 的一個點，長成 3D 角色和貼圖。": "A dot in the logo became a 3D character and stickers.",
+    "副工程師，持續記錄": "Associate Engineer, still writing it down",
+    "邊做設計，邊記錄 AI 工作流實驗。": "Designing, and logging my AI workflow experiments along the way.",
+    "篩選作品": "Filter work",
+    "回到作品": "Back to work",
+    "起因": "Why I started",
+    "我怎麼想": "How I thought about it",
+    "做法": "How I built it",
+    "卡關與解法": "Problems and fixes",
+    "你也可以這樣用": "Try it yourself",
+    "成果": "Result",
+    "我把公司的視覺規範整理成 AI 看得懂的規則。現在丟進筆記和照片，就能做出符合格式、可以直接修改的 PowerPoint。": "I turned my company's visual guidelines into rules AI can follow. Now I drop in notes and photos and get an on-format PowerPoint I can edit directly.",
+    "讀完你會知道": "What you'll learn",
+    "怎麼把排版規範寫成 AI 能照做的規則、讓 AI 依內容挑版型、交出去前怎麼自動檢查溢字和對齊。": "How to write layout guidelines as rules AI can follow, let AI pick layouts by content, and automatically check overflow and alignment before handing a deck over.",
+    "出差報告、拜訪紀錄、教育訓練分享，以前都要手動套範本、一頁頁對齊，一份簡報要花我 8 小時。每個人做出來的顏色、字級和版面也不太一樣，常常偏離公司的視覺規範。": "Trip reports, visit notes, training decks: I used to apply the template by hand and align every page, and one deck took me 8 hours. Everyone's colors, type sizes and layouts came out a little different, often off the company guidelines.",
+    "與其要每個人都記住規範，不如把規範寫一次，讓 AI 每次都照做。這樣不管誰做，出來的簡報都一樣。": "Instead of asking everyone to remember the guidelines, write them down once and let AI follow them every time. Then every deck comes out the same, whoever makes it.",
+    "整個流程分成 5 步，從一堆筆記到一份能直接改的簡報：": "The flow has 5 steps, from a pile of notes to a deck you can edit directly:",
+    "讓 AI 工具拆解內容、排出大綱，再依每頁的內容類型挑版型。": "An AI tool breaks down the content, drafts an outline, then picks a layout for each page by content type.",
+    "照公司的顏色、字級與版面規則排，每頁只放必要的標籤。": "Pages follow the company's color, type and layout rules, with only the labels each page needs.",
+    "用 python-pptx 依版型算出每個物件的位置和大小，畫出整份簡報。": "python-pptx works out each object's position and size from the layout and draws the whole deck.",
+    "先轉成縮圖檢查溢字和對齊，沒問題才交出去。": "It's rendered to thumbnails to check overflow and alignment before it goes out.",
+    "AI 每次排出來都不一樣": "AI's layout changed every time",
+    "把規範和版型寫成 Markdown 規範書和版型速查表，人和 AI 讀的是同一份規則。": "Wrote the guidelines and layouts as a Markdown rulebook and layout cheat sheet, so people and AI read the same rules.",
+    "內容和版型對不上": "Content didn't fit the layout",
+    "先判斷內容是流程、對照、時間軸還是數據，再對應到版型，寫成結構化的 JSON 內容檔。": "First decide whether content is a process, comparison, timeline or data, map it to a layout, and write it as a structured JSON content file.",
+    "字太多，擠出框外": "Too much text overflowing boxes",
+    "產出後自動轉成縮圖總覽，逐頁檢查溢字、對齊和空白，再交出去。": "After generating, it's turned into a thumbnail overview and checked page by page for overflow, alignment and gaps before handover.",
+    "同事拿到檔案改不動": "Colleagues couldn't edit the file",
+    "用 python-pptx 產出原生 .pptx，每個物件都能直接在 PowerPoint 裡改。": "python-pptx outputs a native .pptx, so every object can be edited in PowerPoint.",
+    "把公司的顏色、字級、版面整理成一份文件，越具體越好。": "Put your company's colors, type sizes and layouts into one document. The more specific, the better.",
+    "把規範寫下來": "Write down the guidelines",
+    "寫下每種版型適合放什麼內容，例如流程、對照、時間軸。": "Note what each layout is for, such as process, comparison or timeline.",
+    "列出常用版型": "List your common layouts",
+    "先排大綱、選版型，再生成檔案。": "Outline and pick layouts first, then generate the file.",
+    "讓 AI 先排大綱": "Let AI outline first",
+    "把成品轉成縮圖整份看過一次，溢字和對齊最容易出錯。": "Render the result as thumbnails and look through it once. Overflow and alignment are where it usually goes wrong.",
+    "交出去前一定要看": "Always check before sending",
+    "現在一份簡報": "A deck now takes",
+    "就能做完，以前要": " to finish; it used to take",
+    "。整個流程只有": ". The whole flow has just",
+    "，大家用": ", and with",
+    "，誰做出來都長得一樣。": ", every deck looks the same no matter who makes it.",
+    "5 個步驟": "5 steps",
+    "同一套規則": "one set of rules",
+    "這篇的段落": "Sections in this post",
+    "成品": "Results",
+    "我的原創角色。「丁.」後面那一點，有一天長出了身體，就成了丁點。它只有一丁點大，點子卻很多；英文名 DOTTI 取自 dot。": "My original character. One day the dot after “丁.” grew a body and became DOTTI. It's tiny but full of ideas; the name comes from “dot”.",
+    "怎麼讓角色和 LOGO 共用同一個記號、用比例規則把造型固定下來、從角色規範一路做到 3D 和 LINE 貼圖。": "How to make a character share one mark with a logo, lock its shape with proportion rules, and go from a character guide to 3D and LINE stickers.",
+    "我想要一個能代表網站的角色，而不只是一個 LOGO。前後提了 41 輪造型和命名，才定下現在的丁點。": "I wanted a character to represent my site, not just a logo. It took 41 rounds of design and naming to settle on DOTTI.",
+    "與其另外設計一隻吉祥物，不如讓它從 LOGO 長出來。呆毛尾端那顆藍點，就是原本「丁.」的點，看到角色就會想到網站。": "Rather than design a separate mascot, I let it grow out of the logo. The blue dot at the tip of its hair curl is the dot from “丁.”, so the character brings the site to mind.",
+    "整隻角色是一條沒有尖角的封閉外框，配色沿用網站的深藍與藍。": "The whole character is one closed outline with no sharp corners, in the site's navy and blue.",
+    "造型": "Shape",
+    "造型與命名": "Design and naming",
+    "以呆毛內圓半徑當單位定比例，呆毛用三圓規則畫。": "Proportions use the inner radius of the hair curl as the unit; the curl is drawn with a three-circle rule.",
+    "規範": "Guide",
+    "角色規範": "Character guide",
+    "把「丁.」的藍點換成丁點，配上圓體小寫 dotti，i 的點就是那顆藍點。": "The blue dot in “丁.” becomes DOTTI, paired with a rounded lowercase “dotti” whose i-dot is that same blue dot.",
+    "品牌": "Brand",
+    "畫出三視圖和表情，做成 3D 模型，實體公仔 69 × 77 × 45 mm。": "Drew three views and expressions, built a 3D model, and made a 69 × 77 × 45 mm figure.",
+    "立體": "3D",
+    "三視圖與 3D 模型": "Three views and 3D model",
+    "靜態、動態貼圖各 16 張，自我介紹影片做了 16:9 和 9:16 兩版。": "16 static and 16 animated stickers, plus an intro video in 16:9 and 9:16.",
+    "應用": "Use",
+    "LINE 貼圖與影片": "LINE stickers and video",
+    "角色和 LOGO 看不出關係": "Character and logo looked unrelated",
+    "讓呆毛尾端的藍點和「丁.」的點用同一個記號。": "Made the blue dot on the hair curl the same mark as the dot in “丁.”.",
+    "不同尺寸畫出來比例跑掉": "Proportions drifted at different sizes",
+    "縮到很小就看不清楚": "Hard to read when tiny",
+    "另外做最小 24 px 的簡化版本。": "Made a separate simplified version for sizes down to 24 px.",
+    "貼圖上架有規格限制": "Sticker store has strict specs",
+    "照 LINE Creators Market 的規格做靜態、動態各 16 張。": "Made 16 static and 16 animated stickers to LINE Creators Market specs.",
+    "在既有的 LOGO 裡找一個記號，當角色的起點。": "Find a mark in your existing logo to start the character from.",
+    "從 LOGO 找起點": "Start from the logo",
+    "用一個尺寸當單位，比例就不會越畫越歪。": "Use one measurement as the unit so proportions don't drift.",
+    "把比例寫成規則": "Write proportions as rules",
+    "先確認縮到很小還認得出來。": "Check it's still recognizable when tiny.",
+    "先做最小版": "Make the smallest version first",
+    "規範定好再做 3D、貼圖和影片。": "Finish the guide before 3D, stickers and video.",
+    "規範定了再延伸": "Guide first, then expand",
+    "從 LOGO 的": "From",
+    "，長成有": " in the logo, it grew into a character with a",
+    "和自我介紹影片的角色，前後提了": " and an intro video, after",
+    "造型和命名。": " of design and naming.",
+    "一個點": "a single dot",
+    "3D 模型": "3D model",
+    "32 張 LINE 貼圖": "32 LINE stickers",
+    "41 輪": "41 rounds",
+    "每個工作日早上 8 點，自動把前一天的科技新聞整理成重點，推到我的 LINE。": "Every weekday at 8 a.m., the previous day's tech news is boiled down to highlights and pushed to my LINE.",
+    "怎麼用排程讓 AI 每天自動做事、怎麼讓 AI 挑出新聞重點、怎麼安全地把結果推到 LINE。": "How to have AI run on a daily schedule, pick out news highlights, and push results to LINE safely.",
+    "科技新聞散在十幾個網站和社群，每天自己逛、去掉重複和業配，大概要花 30–40 分鐘，還常漏掉重要消息。": "Tech news is spread across a dozen sites and feeds. Browsing them myself and weeding out repeats and sponsored posts took 30–40 minutes a day, and I still missed important stories.",
+    "整理新聞其實是固定流程：抓、篩、摘要、送出。固定流程就交給排程和 AI 工具，我只看整理好的結果。": "Sorting news is a fixed routine: fetch, filter, summarize, send. A fixed routine can go to a schedule and an AI tool; I just read the result.",
+    "平日 08:00（台北時間）自動喚醒，週一會涵蓋週末三天。": "Wakes at 08:00 Taipei time on weekdays; Monday covers the whole weekend.",
+    "讀科技新報、INSIDE、TechCrunch、IEEE Spectrum 等 RSS，抓不到的來源用網頁搜尋補。": "Reads RSS from TechNews, INSIDE, TechCrunch, IEEE Spectrum and more, and fills gaps with web search.",
+    "抓取": "Fetch",
+    "篩選與摘要": "Filter and summarize",
+    "組成分類上色的 Flex 訊息，用官方帳號推送。": "Builds a color-coded Flex message and sends it from an official account.",
+    "手機通知": "Phone alert",
+    "同一件事好幾家都在報": "Same story from many outlets",
+    "讓 AI 工具合併同一事件，再依影響和新穎性評分。": "An AI tool merges duplicate stories, then scores them by impact and novelty.",
+    "業配和沒證實的消息": "Sponsored and unconfirmed news",
+    "排除業配；沒證實的消息標上「傳聞」。": "Sponsored posts are dropped; unconfirmed news is tagged “rumor”.",
+    "新聞內文可能夾帶指令": "Articles may hide instructions",
+    "內文一律當資料、不當指令，避免提示詞注入；LINE 也只開放推給自己的權限。": "Article text is always treated as data, never instructions, to block prompt injection; the LINE account can only push to me.",
+    "週末的新聞會漏掉": "Weekend news got missed",
+    "週一那次涵蓋週末三天。": "Monday's run covers all three days.",
+    "先列你每天會看的網站，有 RSS 的最好抓。": "List the sites you read daily; those with RSS are easiest.",
+    "列出固定來源": "List your sources",
+    "篩選標準和輸出格式寫進提示詞。": "Put the filter criteria and output format in the prompt.",
+    "寫清楚標準": "Spell out the criteria",
+    "固定時間自動跑，不靠人工觸發。": "Run it at a fixed time, not by hand.",
+    "交給排程": "Put it on a schedule",
+    "推到 LINE 這種你每天一定會打開的地方。": "Send it somewhere you open every day, like LINE.",
+    "送到常看的地方": "Send it where you look",
+    "每天看新聞的時間，從": "My daily news time went from",
+    "變成": " to",
+    "。每個工作日": ". Every weekday at",
+    "自動送到 LINE，同一套做法也能改成": "it lands in LINE automatically, and the same setup can become",
+    "或": " or",
+    "40 分鐘": "40 minutes",
+    "3 分鐘": "3 minutes",
+    "競品監控": "competitor monitoring",
+    "團隊日報": "a team digest",
+    "把常做的工作寫成 AI 工具技能｜丁琮祐": "Turning everyday work into AI tool skills | Congyou Ding",
+    "把常做的工作寫成 AI 工具技能": "Turning everyday work into AI tool skills",
+    "我把反覆做的工作寫成 AI 工具技能，集中放在一個地方，用一支腳本同步到所有專案。": "I write repeated work as AI tool skills, keep them in one place, and sync them to every project with one script.",
+    "怎麼把好用的提示詞變成能重複用的技能、技能怎麼分類才好找、用一支腳本同步到所有地方的做法。": "How to turn good prompts into reusable skills, organize skills so they're easy to find, and sync them everywhere with one script.",
+    "好用的提示詞散在不同對話裡，很難重複使用。換電腦或換專案時要手動複製設定檔，常常搞不清楚哪一份才是最新版。": "Good prompts were scattered across chats and hard to reuse. Switching computers or projects meant copying config files by hand, and I often lost track of which was newest.",
+    "一個技能只做一件事，原始檔只放一個地方，其他地方都用同步的。這樣改一次，全部都會更新。": "Each skill does one thing, the source lives in one place, and everywhere else is synced. Edit once and everything updates.",
+    "同步": "Sync",
+    "每個技能都要有 SKILL.md、名稱不能重複，不符合就中止。": "Every skill needs a SKILL.md and a unique name, or the sync stops.",
+    "同步到專案的技能資料夾；加參數也同步到使用者全域目錄，任何資料夾都能用。": "Syncs to the project's .claude/skills; with a flag it also syncs to the user-level folder so any folder can use it.",
+    "技能越寫越多，找不到": "Too many skills to find",
+    "依用途分類：簡報、網頁、品牌與吉祥物、工具與自動化等。": "Grouped by purpose: slides, web, brand and mascot, tools and automation, and more.",
+    "公司格式混進通用技能": "Company formats leaked into general skills",
+    "通用技能不寫死任何公司格式，公司專屬的另外放。": "General skills hard-code no company format; company-specific ones live separately.",
+    "同步到壞掉的版本": "Syncing a broken version",
+    "同步前先校驗，格式不對就中止，不會部署壞掉的版本。": "It validates before syncing and stops on bad formats, so a broken version never goes out.",
+    "手動複製很容易漏": "Manual copying missed things",
+    "改用一支 PowerShell 腳本，一次同步到專案和全域目錄。": "Switched to one PowerShell script that syncs to the project and user folders at once.",
+    "常貼的提示詞存成檔案，不要只留在對話裡。": "Save prompts you reuse as files, not just in chats.",
+    "存下好用的提示詞": "Save your good prompts",
+    "拆小一點，比較好維護也好組合。": "Keep them small: easier to maintain and combine.",
+    "一個技能一件事": "One skill, one job",
+    "分類清楚，要找哪個一眼就知道。": "Clear categories make any skill easy to spot.",
+    "依用途分資料夾": "Folder by purpose",
+    "原始檔只放一個地方，其他都靠腳本同步。": "Keep the source in one place and sync the rest with a script.",
+    "用腳本同步": "Sync with a script",
+    "散在對話裡的做法，整理成": "Know-how scattered across chats, organized into",
+    "，依用途": ", with",
+    "。改": ". Change",
+    "，專案和全域目錄就一起更新；這套做法也整理成部門內部分享，帶同事一起用。": " and the project and user folders update together. I also turned this into internal sessions to get colleagues using it.",
+    "多種技能": "many skills",
+    "分類管理": "categories by purpose",
+    "一個地方": "one place",
+    "在 GitHub 看公開的技能": "See the public skills on GitHub",
+    "在 PowerShell 執行同步技能腳本：技能依分類同步完成，公司專屬的 3 個名稱已遮蔽": "Running the skill sync script in PowerShell: skills synced by category, with 3 company-specific names hidden",
   };
 
   var KEY = "portfolio-lang";

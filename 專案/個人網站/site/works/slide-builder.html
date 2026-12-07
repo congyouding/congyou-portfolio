@@ -24,6 +24,65 @@
 <link rel="canonical" href="https://congyou727.com/works/slide-builder.html">
 <link rel="icon" href="../assets/brand/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css?v=20261204f">
+<style>
+/* 作品內頁：實作紀錄（改版預覽） */
+.log { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; align-items: start; }
+.log-side { position: sticky; top: 100px; }
+.log-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 20px; font-family: var(--num); font-size: 13px; font-weight: 700; color: var(--muted); }
+.log-meta span::before { content: "・"; }
+.g { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1.6; color: #fff; }
+.g-ai { background: var(--accent); } .g-design { background: var(--ink); }
+.toc { display: grid; gap: 2px; border-left: 2px solid var(--line); }
+.toc a { margin-left: -2px; padding: 6px 0 6px 14px; border-left: 2px solid transparent; color: var(--muted); font-size: 14px; font-weight: 700; text-decoration: none; transition: color .15s, border-color .15s; }
+.toc a:hover, .toc a.on { color: var(--ink); border-color: var(--accent); }
+.log-body { max-width: 760px; }
+.log .detail-title { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.35; text-wrap: balance; }
+/* 讀完你會知道：引言式（使用者選 T4） */
+.t4 { margin: 0 0 28px; padding-left: 20px; border-left: 3px solid var(--accent); }
+.t4 b { display: block; font-size: 13px; color: var(--accent); }
+.t4 p { margin: 4px 0 0; font-size: 17px; font-weight: 700; line-height: 1.7; color: var(--ink); }
+@media (max-width: 600px) { .t4 p { font-size: 15px; } }
+/* 成果：一句話總結（使用者選 R4） */
+.r4 p { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.7; color: var(--ink); }
+.r4 em { font-style: normal; color: var(--accent); background: linear-gradient(transparent 64%, rgba(31,111,235,.18) 64%); }
+.r4 s { color: var(--muted); text-decoration-thickness: 2px; }
+@media (max-width: 600px) { .r4 p { font-size: 17px; } }
+/* 卡關故事式 */
+.stuck-story p { margin: 0 0 14px; font-size: 16px; line-height: 1.95; }
+.stuck-story b { color: var(--ink); background: linear-gradient(transparent 64%, rgba(31,111,235,.14) 64%); }
+@media (max-width: 600px) { .stuck-story p { font-size: 14px; } }
+.take-box { margin: 0 0 28px; padding: 18px 22px; background: var(--accent-soft); border-left: 4px solid var(--ink); border-radius: 0 12px 12px 0; }
+.take-box b { display: block; margin-bottom: 6px; font-size: 14px; color: var(--ink); }
+.take-box ul { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8; }
+.log .case-sec { scroll-margin-top: 100px; }
+.log .case-sec > p { font-size: 16px; line-height: 1.9; }
+.log .pipeline { grid-template-columns: 1fr; gap: 22px; }
+.log .pipeline li + li::after { left: 50%; top: -16px; margin: 0 0 0 -5px; transform: rotate(135deg); }
+.stuck { list-style: none; margin: -16px 0 0; padding: 0; }
+.stuck li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.stuck .q { font-weight: 900; color: var(--ink); }
+.stuck .q::before { content: "卡關"; display: block; margin-bottom: 2px; font-size: 12px; color: var(--muted); }
+.stuck .a { font-size: 15px; line-height: 1.8; }
+.stuck .a::before { content: "解法"; display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: var(--accent); }
+.try { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: t; }
+.try li { padding: 18px 20px; background: #fff; border: 3px solid var(--accent-soft); box-shadow: 0 0 0 1px var(--line); border-radius: 14px; font-size: 14px; line-height: 1.75; counter-increment: t; }
+.try li::before { content: counter(t); display: inline-grid; place-items: center; width: 24px; height: 24px; margin-bottom: 8px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--num); font-size: 13px; font-weight: 700; }
+.try b { display: block; margin-bottom: 2px; font-size: 15px; color: var(--ink); }
+@media (max-width: 900px) {
+  .log { grid-template-columns: 1fr; gap: 0; }
+  .log-side { position: static; }
+  .toc { display: none; }
+}
+@media (max-width: 600px) {
+  .log .detail-title { font-size: 22px; }
+  .subtitle { font-size: 14px !important; }
+  .take-box { padding: 14px 16px; } .take-box ul { font-size: 13.5px; }
+  .log .case-sec > p, .stuck .a { font-size: 14px; }
+  .stuck li { grid-template-columns: 1fr; gap: 6px; }
+  .try { grid-template-columns: 1fr; }
+  .case-h { font-size: 18px; }
+}
+</style>
 </head>
 <body>
 
@@ -31,9 +90,9 @@
   <div class="wrap">
     <a class="nav-brand" href="../index.html" aria-label="CONGYOU，回到首頁"><img src="../assets/brand/logo.svg" alt="" width="40" height="40"><span class="brand-en" lang="en">CONGYOU</span></a>
     <nav aria-label="主選單">
+      <a href="../index.html#notes">紀錄</a>
+      <a href="../index.html#works">作品</a>
       <a href="../index.html#about">關於</a>
-      <a href="../index.html#track-design">設計</a>
-      <a href="../index.html#track-ai">AI 自動化</a>
       <a href="#contact">聯絡</a>
     </nav>
     <button type="button" class="lang-btn" aria-label="Switch to English" title="English" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></button>
@@ -43,48 +102,66 @@
 <main id="top">
   <section class="block detail">
     <div class="wrap">
-      <a class="back" href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>回到主頁</a>
-<article class="work case" id="slides">
-        <div class="work-meta">
-          <span class="kind">AI 應用</span>
-          <span>2026</span>
-        </div>
-        <div class="case-body">
-          <h1 class="detail-title">簡報自動生成技能</h1>
-          <p class="subtitle">把公司的視覺規範（VI）寫成生成規則，丟進筆記和照片，就產出符合格式、可以直接修改的 PowerPoint。</p>
+      <a class="back" href="../index.html#works"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>回到作品</a>
+      <article class="log case">
+        <aside class="log-side">
+          <p class="log-meta"><b class="g g-ai">AI 自動化</b>簡報<span>2026</span></p>
+          <nav class="toc" aria-label="這篇的段落">
+            <a href="#why">起因</a>
+            <a href="#think">我怎麼想</a>
+            <a href="#how">做法</a>
+            <a href="#stuck">卡關與解法</a>
+            <a href="#you">你也可以這樣用</a>
+            <a href="#result">成果</a>
+          </nav>
+        </aside>
+        <div class="log-body">
+          <h1 class="detail-title">把簡報規範寫成 AI 工具技能，8 小時變 1 小時</h1>
+          <p class="subtitle">我把公司的視覺規範整理成 AI 看得懂的規則。現在丟進筆記和照片，就能做出符合格式、可以直接修改的 PowerPoint。</p>
+          <div class="tk t4"><b>讀完你會知道</b><p>怎麼把排版規範寫成 AI 能照做的規則、讓 AI 依內容挑版型、交出去前怎麼自動檢查溢字和對齊。</p></div>
           <figure class="shot">
             <div class="shot-frame is-img"><img src="../assets/works/slide-builder-deck.jpg" alt="用簡報技能產生的 AI 應用課程分享簡報：封面、AI 三階段、說明書與 RAG、AI Agent 四頁" width="1600" height="900" loading="lazy"></div>
           </figure>
-          <section class="case-sec">
-            <h2 class="case-h">專案背景與痛點</h2>
-            <p>出差報告、拜訪紀錄、教育訓練分享，過去都要手動套範本、一頁頁對齊排版，一份簡報要 8 小時。不同同事做出來的顏色、字級和版面也不一致，常偏離公司的視覺規範（VI）。</p>
+          <section class="case-sec" id="why">
+            <h2 class="case-h">起因</h2>
+            <p>出差報告、拜訪紀錄、教育訓練分享，以前都要手動套範本、一頁頁對齊，一份簡報要花我 8 小時。每個人做出來的顏色、字級和版面也不太一樣，常常偏離公司的視覺規範。</p>
           </section>
-          <section class="case-sec">
-            <h2 class="case-h">系統運作架構</h2>
+          <section class="case-sec" id="think">
+            <h2 class="case-h">我怎麼想</h2>
+            <p>與其要每個人都記住規範，不如把規範寫一次，讓 AI 每次都照做。這樣不管誰做，出來的簡報都一樣。</p>
+          </section>
+          <section class="case-sec" id="how">
+            <h2 class="case-h">做法</h2>
+            <p>整個流程分成 5 步，從一堆筆記到一份能直接改的簡報：</p>
             <div class="pipe-wrap"><ol class="pipeline">
               <li><span class="layer">輸入</span><strong>非結構化素材</strong>會議筆記、技術草稿、照片、錄音逐字稿或舊簡報。</li>
-              <li><span class="layer">資訊架構</span><strong>大綱與版型匹配</strong>Claude 拆解內容、排出大綱，依每頁的內容類型挑對應版型。</li>
-              <li><span class="layer">規範約束</span><strong>套用公司 VI</strong>強制套用公司的顏色、字級與版面規則，每頁只放必要的標籤。</li>
-              <li><span class="layer">編譯生成</span><strong>Python 生成腳本</strong>python-pptx 依版型計算每個物件的座標與尺寸，畫出整份簡報。</li>
-              <li><span class="layer">產出</span><strong>原生可編輯 .pptx</strong>轉成縮圖檢查溢字與對齊，確認後交付。</li>
+              <li><span class="layer">資訊架構</span><strong>大綱與版型匹配</strong>讓 AI 工具拆解內容、排出大綱，再依每頁的內容類型挑版型。</li>
+              <li><span class="layer">規範約束</span><strong>套用公司 VI</strong>照公司的顏色、字級與版面規則排，每頁只放必要的標籤。</li>
+              <li><span class="layer">編譯生成</span><strong>Python 生成腳本</strong>用 python-pptx 依版型算出每個物件的位置和大小，畫出整份簡報。</li>
+              <li><span class="layer">產出</span><strong>原生可編輯 .pptx</strong>先轉成縮圖檢查溢字和對齊，沒問題才交出去。</li>
             </ol></div>
           </section>
-          <section class="case-sec">
-            <h2 class="case-h">核心技術棧</h2>
-            <ul class="stack">
-              <li><span class="tag">Markdown</span><strong>把規範寫成文件</strong><p>把 VI 與版型寫成 Markdown 規範書和版型速查表，人和 AI 讀的是同一份規則。</p></li>
-              <li><span class="tag">Prompt Routing</span><strong>依內容挑版型</strong><p>依內容的關係（流程、對照、時間軸、數據）對應版型，寫成結構化的 JSON 內容檔。</p></li>
-              <li><span class="tag">python-pptx</span><strong>產出原生 .pptx</strong><p>精準控制物件座標、字級與顏色，產出同事能直接修改的 PowerPoint。</p></li>
-              <li><span class="tag">Preview</span><strong>產出後自動檢查</strong><p>產生整份縮圖總覽，逐頁檢查溢字、對齊與空白後才交付。</p></li>
+          <section class="case-sec" id="stuck">
+            <h2 class="case-h">卡關與解法</h2>
+            <ul class="stuck">
+              <li><span class="q">AI 每次排出來都不一樣</span><span class="a">把規範和版型寫成 Markdown 規範書和版型速查表，人和 AI 讀的是同一份規則。</span></li>
+              <li><span class="q">內容和版型對不上</span><span class="a">先判斷內容是流程、對照、時間軸還是數據，再對應到版型，寫成結構化的 JSON 內容檔。</span></li>
+              <li><span class="q">字太多，擠出框外</span><span class="a">產出後自動轉成縮圖總覽，逐頁檢查溢字、對齊和空白，再交出去。</span></li>
+              <li><span class="q">同事拿到檔案改不動</span><span class="a">用 python-pptx 產出原生 .pptx，每個物件都能直接在 PowerPoint 裡改。</span></li>
             </ul>
           </section>
-          <section class="case-sec">
-            <h2 class="case-h">實際效益</h2>
-            <div class="stats">
-              <div class="stat is-key"><span class="num">8h <span class="arr">→</span> <em>1h</em></span><span class="lbl">單份簡報製作時間</span><p>從一整天縮短到一小時。</p></div>
-              <div class="stat"><span class="num"><em>5</em> <small>個步驟</small></span><span class="lbl">從筆記到可編輯的 .pptx</span><p>輸入、拆大綱、套 VI、生成、出圖檢查。</p></div>
-              <div class="stat"><span class="num"><em>1</em> <small>套規則</small></span><span class="lbl">跨部門視覺一致</span><p>大家用同一套規則產出，不同人做的簡報看起來也一致。</p></div>
-            </div>
+          <section class="case-sec" id="you">
+            <h2 class="case-h">你也可以這樣用</h2>
+            <ol class="try">
+              <li><b>把規範寫下來</b>把公司的顏色、字級、版面整理成一份文件，越具體越好。</li>
+              <li><b>列出常用版型</b>寫下每種版型適合放什麼內容，例如流程、對照、時間軸。</li>
+              <li><b>讓 AI 先排大綱</b>先排大綱、選版型，再生成檔案。</li>
+              <li><b>交出去前一定要看</b>把成品轉成縮圖整份看過一次，溢字和對齊最容易出錯。</li>
+            </ol>
+          </section>
+          <section class="case-sec" id="result">
+            <h2 class="case-h">成果</h2>
+            <div class="rs r4"><p>現在一份簡報 <em>1 小時</em>就能做完，以前要 <s>8 小時</s>。整個流程只有 <em>5 個步驟</em>，大家用 <em>同一套規則</em>，誰做出來都長得一樣。</p></div>
           </section>
         </div>
       </article>
@@ -101,13 +178,6 @@
     <div class="footer-row">
       <span class="contact">
         <img class="footer-logo" src="../assets/brand/logo-reverse.svg" alt="" width="40" height="40">
-        <span class="dl dl-footer">
-          <button type="button" class="dl-btn footer-btn" aria-expanded="false" aria-controls="resume-menu">看履歷<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
-          <span class="dl-menu" id="resume-menu" hidden>
-            <a href="../assets/resume.pdf" target="_blank" rel="noopener">中文版</a>
-            <a href="../assets/resume-en.pdf" target="_blank" rel="noopener" hreflang="en">英文版</a>
-          </span>
-        </span>
         <a href="mailto:p92072718@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>p92072718@gmail.com</a>
         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>臺中市，臺灣</span>
       </span>
@@ -116,14 +186,23 @@
     <section class="legal" aria-labelledby="legal-title">
       <h2 id="legal-title">著作權聲明</h2>
       <p>本網站的文字、圖片、版面，以及原創角色「DOTTI 丁點」的造型、設定、3D 模型與貼圖，皆為丁琮祐創作並保有著作權；未經書面授權請勿重製、改作或商業使用，引用請註明出處。</p>
-      <p>文中提及的 LINE、Claude、SolidWorks 等名稱與商標，屬各自權利人所有。</p>
+      <p>文中提及的 LINE、SolidWorks 等名稱與商標，屬各自權利人所有。</p>
       <p>隱私：本站用 Cloudflare 統計瀏覽與履歷下載次數，只記總數，不使用 cookie，也不記錄你的 IP 或身分。</p>
     </section>
   </div>
 </footer>
 
 <script src="../menu.js?v=20261204a"></script>
-<script src="../i18n.js?v=20261204f"></script>
+<script src="../i18n.js?v=20261207a"></script>
 <script src="../motion.js?v=20261204f"></script>
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+})();
+</script>
 </body>
 </html>

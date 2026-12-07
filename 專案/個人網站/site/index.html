@@ -42,6 +42,224 @@
   } catch (e) {}
 })();
 </script>
+<style>
+/* ==== 改版預覽（不上線） ==== */
+.n-sub2 { display: flex; width: fit-content; align-items: baseline; gap: .3em; margin: 14px 0 0; line-height: 1.3; font-size: clamp(18px, 1.6vw, 22px); font-weight: 700; letter-spacing: .04em; }
+.n-sub2 a { color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.n-sub2 a:hover { color: var(--accent); border-color: var(--accent); }
+.n-sub2 > span { color: var(--accent); font-weight: 400; }
+/* 手機主視覺：大標兩行不斷字，說明文字不再被右側空白擠窄 */
+@media (max-width: 600px) {
+  html:not([lang="en"]) .hero h1.headline { max-width: none; font-size: clamp(24px, 7.4vw, 30px); }
+  .hero .intro::before { display: none; }
+  .hero .intro { position: relative; z-index: 1; }
+  .n-sub2 { font-size: 17px; margin-top: 10px; }
+}
+/* 區塊標頭 */
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; border-bottom: 2px solid var(--ink); margin-bottom: 28px; }
+.sec-head .block-title { border-bottom: 0; margin-bottom: 0; }
+.sec-note { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 14px; font-size: 13px; font-weight: 700; color: var(--muted); }
+/* 最新紀錄 */
+#notes { background: #fff; }
+.note-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.note-card { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 20px; background: #fff; border: 3px solid var(--accent-soft); box-shadow: 0 0 0 1px var(--line); border-radius: 16px; color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.note-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--accent); }
+.nc-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.nc-meta b { color: var(--accent); }
+.nc-meta time { font-family: var(--num); font-weight: 700; }
+.note-card h3 { margin: 4px 0 0; font-size: 18px; line-height: 1.5; font-weight: 900; }
+.note-card p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--text); flex: 1; }
+.nc-go { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+/* 作品：可以帶走 */
+.row-main .take { margin: -2px 0 10px; font-size: 13px; color: var(--ink); }
+.row-main .take b { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 12px; }
+/* 關於我（縮短版） */
+.about-short { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.about-short .about-text p { font-size: 15px; line-height: 1.85; }
+.about-card { padding: 22px 24px; background: #fff; border: 3px solid var(--accent-soft); box-shadow: 0 0 0 1px var(--line); border-radius: 16px; }
+.about-card dl { margin: 0 0 18px; display: grid; gap: 12px; }
+.about-card dl > div { display: grid; grid-template-columns: 56px 1fr; gap: 12px; font-size: 14px; }
+.about-card dt { color: var(--muted); font-weight: 700; }
+.about-card dd { margin: 0; color: var(--ink); font-weight: 700; }
+@media (max-width: 800px) {
+  .note-list { grid-template-columns: 1fr; gap: 12px; }
+}
+/* 關於我：故事線 */
+.about-lead { margin: 0 0 36px; max-width: 40em; font-size: 16px; line-height: 1.85; }
+.story { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; position: relative; }
+.story::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--line); }
+.story li { position: relative; padding-top: 30px; }
+.story li::before { content: ""; position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+.story li.now::before { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+.story time { font-family: var(--num); font-size: 13px; font-weight: 700; color: var(--accent); }
+.story h3 { margin: 4px 0 6px; font-size: 16px; font-weight: 900; color: var(--ink); line-height: 1.5; }
+.story p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--text); }
+@media (max-width: 800px) {
+  .story { grid-template-columns: 1fr; gap: 22px; padding-left: 28px; }
+  .story::before { left: 5px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; }
+  .story li { padding-top: 0; }
+  .story li::before { left: -28px; top: 5px; }
+}
+/* 最新紀錄、作品：左右滑動 */
+.carousel { display: flex !important; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 16px !important; margin: 0 !important; scrollbar-width: none; }
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > li { flex: 0 0 340px; scroll-snap-align: start; border-top: 0 !important; }
+.carousel .work-row { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 14px 14px 18px; background: #fff; border: 3px solid var(--accent-soft); box-shadow: 0 0 0 1px var(--line); border-radius: 16px; transition: transform .2s, box-shadow .2s; }
+.carousel .work-row:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 0 0 1px var(--accent); }
+.carousel .row-thumb { order: -1; height: 170px; width: 100%; }
+.carousel .row-meta { flex-direction: row; justify-content: space-between; font-size: 12px; padding: 0 4px; }
+.carousel .row-meta .kind { color: var(--accent); }
+.carousel .row-main { padding: 0 4px; display: flex; flex-direction: column; flex: 1; }
+.carousel .row-main h4 { font-size: 18px; }
+.carousel .row-main p { font-size: 14px; line-height: 1.75; }
+.carousel .row-main .more { margin-top: auto; align-self: flex-start; }
+.car-nav { display: flex; align-items: center; gap: 8px; }
+.car-nav button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background .15s, color .15s, opacity .15s; }
+.car-nav button:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
+.car-nav button:disabled { opacity: .35; cursor: default; }
+.car-bar { flex: 1; height: 2px; background: var(--line); border-radius: 2px; position: relative; overflow: hidden; margin-right: 8px; }
+.car-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); border-radius: 2px; transition: left .2s, width .2s; }
+.car-foot { display: flex; align-items: center; margin-top: 4px; }
+.car-foot.static { display: none; }
+/* 桌機：作品組名放左側，作品卡片在右側滑動 */
+@media (min-width: 901px) {
+  .work-group { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .work-group .group-head { margin: 0; padding: 24px; grid-template-columns: 1fr; gap: 10px; }
+  .work-group .group-head .track-tags { margin-top: 4px; }
+  .work-group .car-wrap { min-width: 0; }
+}
+@media (max-width: 900px) {
+  .work-group .car-wrap { margin-top: 12px; }
+}
+@media (max-width: 700px) {
+  .carousel { margin: 0 -20px !important; padding: 4px 20px 16px !important; scroll-padding: 0 20px; }
+  .carousel > li { flex-basis: 82%; }
+  .carousel > li:only-child { flex-basis: 100%; }
+  .car-nav button { display: none; }
+}
+@media (min-width: 701px) { .note-list.carousel > li { flex-basis: calc((100% - 32px) / 2.4); } }
+.carousel .work-row { align-items: stretch; }
+@media (min-width: 901px) {
+  .carousel > li:only-child { flex: 1 1 auto; }
+  .carousel > li:only-child .work-row { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 8px 28px; padding: 14px 28px 14px 14px; }
+  .carousel > li:only-child .row-thumb { grid-row: 1 / 3; height: 100%; min-height: 220px; }
+  .carousel > li:only-child .row-meta { padding-top: 14px; }
+}
+
+/* 第十一輪 */
+.about-lead { max-width: none; }
+.carousel .row-meta .kind { color: var(--accent); }
+@media (max-width: 600px) {
+  /* 背景丁移到右下，藏在丁點後面，不再壓到文字 */
+  .hero-mark { top: auto; bottom: -24px; right: -64px; width: 250px; }
+}
+@media (max-width: 700px) {
+  .note-list.carousel > li { flex-basis: 72%; }
+  .note-card { padding: 16px 18px; gap: 6px; border-radius: 14px; }
+  .note-card h3 { font-size: 16px; margin: 2px 0 0; }
+  .note-card p { font-size: 13px; line-height: 1.7; }
+}
+@media (max-width: 800px) {
+  .story { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 8px; margin: 0 -20px 4px; scroll-padding: 0 20px; scrollbar-width: none; }
+  .story::-webkit-scrollbar { display: none; }
+  .story::before { display: none; }
+  .story li { flex: 0 0 60%; scroll-snap-align: start; padding-top: 30px; border-top: 0; background: linear-gradient(var(--line), var(--line)) 0 5px / calc(100% + 20px) 2px no-repeat; }
+  .story li:last-child { background-size: 100% 2px; }
+  .story li::before { left: 0; top: 0; }
+  .story + .car-foot, .car-wrap .story ~ .car-foot { margin-bottom: 24px; }
+}
+@media (min-width: 801px) { .car-wrap:has(.story) .car-foot { display: none; } }
+
+/* 第十二輪：作品分組顏色＋篩選 */
+.carousel .row-meta .kind { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.g { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; line-height: 1.6; }
+.g-design { background: var(--ink); color: #fff; }
+.g-ai { background: var(--accent); color: #fff; }
+.g-filter { display: flex; gap: 6px; padding-bottom: 12px; }
+.g-filter button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.g-filter button:hover { border-color: var(--ink); }
+.g-filter button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.g-dot { width: 8px; height: 8px; border-radius: 50%; }
+.g-dot.g-design { background: var(--ink); box-shadow: 0 0 0 1.5px #fff; }
+.g-dot.g-ai { background: var(--accent); box-shadow: 0 0 0 1.5px #fff; }
+.carousel > li[hidden] { display: none; }
+/* 手機：背景丁放回原位，文字繞開；整體字級縮小 */
+@media (max-width: 600px) {
+  .hero-mark { right: -70px; top: -30px; bottom: auto; width: 280px; }
+  html:not([lang="en"]) .hero h1.headline { max-width: none; font-size: 21px; line-height: 1.35; margin-bottom: 14px; }
+  /* 英文大標較長：寬度收在背景丁的直筆左側 12px（丁 = 右 -70px、寬 280px，直筆從左 115px 起） */
+  html[lang="en"] .hero h1.headline { max-width: calc(100vw - 123px); font-size: 21px; line-height: 1.35; margin-bottom: 14px; }
+  .n-sub2 { font-size: 14px; margin-top: 8px; }
+  .hero .intro { font-size: 13px; line-height: 1.8; }
+  .hero .intro::before { display: block; content: ""; float: right; width: 144px; height: 118px; }
+  .home-sec .block-title { font-size: 22px; }
+  .sec-note { font-size: 12px; }
+  .g-filter { gap: 4px; padding-bottom: 10px; }
+  .g-filter button { height: 26px; padding: 0 9px; font-size: 11.5px; gap: 4px; }
+  .g-dot { width: 6px; height: 6px; }
+  .note-card h3 { font-size: 15px; }
+  .note-card p { font-size: 12.5px; }
+  .nc-meta, .nc-go { font-size: 11.5px; }
+  .carousel .row-main h4 { font-size: 16px; }
+  .carousel .row-main p { font-size: 13px; line-height: 1.7; }
+  .row-main .take { font-size: 12px; }
+  .row-main .more { font-size: 12.5px; }
+  .carousel .row-thumb { height: 140px; }
+  .about-lead { font-size: 13.5px; margin-bottom: 24px; }
+  .story h3 { font-size: 15px; }
+  .story p { font-size: 12.5px; }
+  .story time { font-size: 12px; }
+  .site-nav a, nav a { font-size: 14px; }
+  .hero .facts { font-size: 11px; gap: 4px; margin-top: 14px; }
+  .hero .facts svg { width: 12px; height: 12px; }
+  .hero .facts span { gap: 5px; }
+}
+
+/* 第十四輪 */
+.carousel { padding: 6px 6px 14px !important; margin: 0 -6px !important; scroll-padding: 0 6px; }
+.carousel .work-row:hover, .note-card:hover { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.about-story .dl-about { margin-top: 4px; }
+.about-story .footer-btn { border-color: var(--accent-soft); }
+.about-story .footer-btn:hover, .about-story .footer-btn[aria-expanded="true"] { background: #fff; border-color: var(--ink); }
+/* 進度條可以拖曳 */
+.car-bar { height: 18px; margin-right: 12px; background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat; border-radius: 0; overflow: visible; cursor: pointer; touch-action: none; }
+.car-bar i { top: 7px; bottom: auto; height: 4px; border-radius: 4px; cursor: grab; transition: height .15s, top .15s; }
+.car-bar:hover i, .car-bar.drag i { top: 6px; height: 6px; }
+.car-bar.drag i { cursor: grabbing; transition: none; }
+.carousel.dragging, .story.dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; user-select: none; }
+@media (hover: hover) and (pointer: fine) { .carousel, .story { cursor: grab; } }
+@media (max-width: 700px) {
+  .carousel { margin: 0 -20px !important; padding: 6px 20px 14px !important; scroll-padding: 0 20px; }
+}
+/* 手機大小預覽（只在預覽版） */
+.phone-btn { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(11, 37, 69, .25); }
+.phone-btn:hover { background: var(--accent); }
+.phone-ov { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(11, 37, 69, .55); }
+.phone-ov[hidden] { display: none; }
+.phone-shell { position: relative; padding: 12px; border-radius: 44px; background: #0B2545; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
+.phone-shell iframe { display: block; width: 390px; height: min(844px, calc(100vh - 80px)); border: 0; border-radius: 32px; background: #fff; }
+.phone-x { position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); font-size: 18px; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
+
+/* 第十五輪：標題貼近底線、標題列垂直置中 */
+.home-sec .block-title { line-height: 1.25; padding-bottom: 12px; }
+.sec-head { align-items: center; padding-bottom: 12px; }
+.sec-head .block-title { padding-bottom: 0; }
+.sec-head .sec-note, .sec-head .g-filter { padding-bottom: 0; }
+@media (max-width: 600px) { .home-sec .block-title, .sec-head { padding-bottom: 10px; } .sec-head .block-title { padding-bottom: 0; } }
+
+/* 第十六輪：持續更新做成和篩選按鈕一樣的膠囊 */
+.sec-head .sec-note { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; }
+.sec-head .sec-note .live-dot { width: 7px; height: 7px; margin: 0; }
+@media (max-width: 600px) { .sec-head .sec-note { height: 26px; padding: 0 9px; font-size: 11.5px; gap: 5px; } }
+
+/* 驗收第 1 輪 */
+@media (max-width: 600px) {
+  .carousel { margin: 0 -16px !important; padding: 6px 16px 14px !important; scroll-padding: 0 16px; }
+  .story { margin: 0 -16px 4px; padding: 0 16px 8px; scroll-padding: 0 16px; }
+}
+.g { font-size: 12px; }
+.carousel:focus-visible, .story:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+</style>
 </head>
 <body>
 <div id="dotti-intro">
@@ -72,9 +290,9 @@
   <div class="wrap">
     <a class="nav-brand" href="#top" aria-label="CONGYOU，丁琮祐的個人網站，回到頂端"><img src="assets/brand/logo.svg" alt="" width="40" height="40"><span class="brand-en" lang="en">CONGYOU</span></a>
     <nav aria-label="主選單">
+      <a href="#notes">紀錄</a>
+      <a href="#works">作品</a>
       <a href="#about">關於</a>
-      <a href="#track-design">設計</a>
-      <a href="#track-ai">AI 自動化</a>
       <a href="#contact">聯絡</a>
     </nav>
     <button type="button" class="lang-btn" aria-label="Switch to English" title="English" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></button>
@@ -93,19 +311,13 @@
     </div>
     <div class="wrap">
     <div>
-      <h1 class="headline"><span class="hl-line">把想法做出來，</span><br><span class="hl-line hl">也把方法分享出去。</span></h1>
-      <p class="intro">工業設計與機械製圖雙背景，熟悉 CMF、3D 建模、工程圖與包裝設計。也會用 Claude 與腳本把重複的工作自動化，做過簡報生成、新聞推播與網站，並推廣到團隊。</p>
+      <h1 class="headline"><span class="hl-line">在這裡，</span><br><span class="hl-line">看見我的<span class="hl">設計與實作日常</span>。</span><span class="n-sub2"><a href="#works">設計</a><span aria-hidden="true">／</span><a href="#works">AI 自動化</a></span></h1>
+      <p class="intro">我是工業設計出身的工程師。平常畫圖、建模，也熱衷用 AI 與自動化工具簡化繁瑣流程。這裡記錄我的設計作品、實戰筆記與影音分享，歡迎隨意逛逛。</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#works">看我做了什麼<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a>
-        <div class="dl dl-contact">
-          <button type="button" class="btn btn-ghost dl-btn" aria-expanded="false" aria-controls="contact-menu">聯絡我<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
-          <div class="dl-menu contact-menu" id="contact-menu" hidden>
-            <a href="mailto:p92072718@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg><span>p92072718@gmail.com</span></a>
-            <button type="button" class="copy-line" data-copy="@p92072718"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.3 9.3 9.3 0 0 1-3.6-.7L3 21l1.6-4.3A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"></path></svg><span>LINE ID</span><b>@p92072718</b><em class="copy-hint">複製</em></button>
-          </div>
-        </div>
+        <a class="btn btn-primary" href="#works">看作品<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a>
+        <a class="btn btn-ghost" href="#notes">看最新紀錄<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
       </div>
-      <p class="facts"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg>工業設計與機械背景</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path></svg>14 個 AI 技能</span><span><i class="live-dot" aria-hidden="true"></i>持續更新</span></p>
+      <p class="facts"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg>設計與機構實作</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path></svg>AI 工作流實驗</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9.5 4.5 2.5-4.5 2.5z"></path></svg>影音與思考筆記</span></p>
     </div>
     <img class="hero-portrait" id="hero-dotti" src="assets/dotti/hero.webp" alt="丁點 DOTTI 的 3D 模型" width="820" height="800" fetchpriority="high">
     <img class="hero-portrait" id="hero-photo" src="assets/photo/portrait.webp" alt="丁琮祐的形象照" width="680" height="800" loading="lazy" hidden>
@@ -113,81 +325,38 @@
     </div>
   </section>
 
-  <section class="home-sec" id="about">
+
+  <section class="home-sec" id="notes">
     <div class="wrap">
-      <h2 class="block-title">關於我</h2>
-      <div class="about-grid">
-        <div>
-        <div class="about-text">
-          <p>高雄科技大學工業設計系畢業的我，2025 年底進入現任公司擔任助理工程師，2026 年中升任副工程師。工作從拆圖、繪製工程圖開始，接著學機構設計；因為有工業設計背景，也接手包裝和品牌相關的設計。</p>
-          <p>2026 年初主動把 Claude 和自動化工具導入部門的工作流程：把公司簡報規範寫成生成規則，一份簡報從 8 小時縮短到約 1 小時；也建了協作網頁，讓資料和進度集中在同一個地方。參加外部 AI 應用課程後，在部門內辦分享、帶同事實際操作，讓團隊一起用上這些工具。</p>
-        </div>
-          <ul class="stats-row">
-            <li><span class="num">8h<span class="arr">→</span>1h</span><span class="lbl">單份簡報製作時間</span></li>
-            <li><span class="num">14</span><span class="lbl">個自建 Claude 技能</span></li>
-            <li><span class="num">41</span><span class="lbl">輪吉祥物造型與命名提案</span></li>
-          </ul>
-        </div>
-        <dl class="about-list">
-          <div><dt>經歷</dt><dd><b>現任公司</b><br>副工程師　<span class="yr">2026 年中 至今</span></dd></div>
-          <div><dt>學歷</dt><dd><b>國立高雄科技大學</b>　工業設計系<br><span class="yr">2021–2025</span><br><b>私立新民高級中學</b>　製圖科<br><span class="yr">2018–2021</span></dd></div>
-          <div><dt>證照</dt><dd>電腦輔助機械設計製圖 乙級<br>電腦輔助立體製圖 丙級</dd></div>
-          <div><dt>技能</dt><dd class="skill-groups"><b>工程與設計軟體</b><br>SolidWorks、AutoCAD、Inventor、KeyShot、Illustrator、Photoshop、Blender<br><b>AI 與自動化</b><br>Claude、Claude Code、Python／PowerShell 腳本、LINE Messaging API 串接、Git 版本控制、HTML／CSS</dd></div>
-        </dl>
-      </div>
+      <div class="sec-head"><h2 class="block-title">最新紀錄</h2><span class="sec-note"><i class="live-dot" aria-hidden="true"></i>持續更新</span></div>
+      <ul class="note-list carousel">
+        <li><a class="note-card" href="works/slide-builder.html"><span class="nc-meta"><b>AI 工作流</b><time>2026</time></span><h3>把簡報規範寫成 AI 工具技能，8 小時變 1 小時</h3><p>把視覺規範拆成規則，讓 AI 照格式做簡報。</p><span class="nc-go">閱讀紀錄<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></li>
+        <li><a class="note-card" href="works/dotti.html"><span class="nc-meta"><b>設計實作</b><time>2026.11</time></span><h3>丁點怎麼從 LOGO 的一個點長出來</h3><p>從 41 輪提案，一路做到 3D 和 LINE 貼圖。</p><span class="nc-go">閱讀紀錄<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></li>
+        <li><a class="note-card" href="works/tech-news.html"><span class="nc-meta"><b>AI 工作流</b><time>2026</time></span><h3>每天早上 8 點，讓 LINE 送來科技新聞</h3><p>排程＋AI 挑重點，自動推到 LINE。</p><span class="nc-go">閱讀紀錄<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></a></li>
+      </ul>
     </div>
   </section>
-
   <section class="home-sec" id="works">
     <div class="wrap">
-      <h2 class="block-title">作品</h2>
-      <div class="work-group" id="track-design">
-        <div class="group-head">
-          <h3>設計</h3>
-          <div>
-            <p>產品外觀、包裝、品牌到角色，用 3D 建模把想法做出來。</p>
-            <ul class="track-tags">
-            <li>造型與 CMF</li>
-            <li>3D 建模與工程圖</li>
-            <li>包裝與品牌</li>
-            <li>角色設計</li>
-            </ul>
-          </div>
-        </div>
-        <ol class="work-list">
-        <li>
+      <div class="sec-head"><h2 class="block-title">作品</h2><div class="g-filter" role="group" aria-label="篩選作品"><button type="button" class="on" data-f="all">全部</button><button type="button" data-f="design"><i class="g-dot g-design"></i>設計</button><button type="button" data-f="ai"><i class="g-dot g-ai"></i>AI 自動化</button></div></div>
+      <ol class="work-list carousel">
+        <li data-g="design">
           <a class="work-row" href="works/dotti.html">
-            <div class="row-meta"><span class="kind">品牌視覺</span><span>2026.11</span></div>
+            <div class="row-meta"><span class="kind"><b class="g g-design">設計</b>品牌視覺</span><span>2026.11</span></div>
             <div class="row-main">
               <h4>吉祥物 DOTTI 丁點</h4>
-              <p>個人原創角色，由網站 LOGO「丁.」的那一點長成。角色規範、3D 模型，以及靜態、動態 LINE 貼圖各 16 張。</p>
+              <p>從 LOGO「丁.」的一點長出來的角色，有 3D 模型和 32 張 LINE 貼圖。</p>
               <span class="more">查看設計過程</span>
             </div>
             <div class="row-thumb cover-dotti" aria-hidden="true"><img src="assets/dotti/front.png" alt="" width="600" height="600" loading="lazy"></div>
           </a>
         </li>
-        </ol>
-      </div>
-      <div class="work-group" id="track-ai">
-        <div class="group-head">
-          <h3>AI 自動化</h3>
-          <div>
-            <p>用 Claude 和腳本，把重複的工作交給電腦做。</p>
-            <ul class="track-tags">
-            <li>簡報自動生成</li>
-            <li>排程推播</li>
-            <li>Claude 技能</li>
-            <li>網站</li>
-            </ul>
-          </div>
-        </div>
-        <ol class="work-list">
-        <li>
+        <li data-g="ai">
           <a class="work-row" href="works/slide-builder.html">
-            <div class="row-meta"><span class="kind">AI 應用</span><span>2026</span></div>
+            <div class="row-meta"><span class="kind"><b class="g g-ai">AI 自動化</b>簡報</span><span>2026</span></div>
             <div class="row-main">
               <h4>簡報自動生成技能</h4>
-              <p>把企業視覺規範（VI）和簡報版型整理成結構化的生成規則，寫成 Claude 技能，丟進筆記和照片就產出符合格式的 PowerPoint，製作時間從 8 小時縮到 1 小時。</p>
+              <p>把簡報規範寫成 AI 工具技能，一份從 8 小時縮到 1 小時。</p>
               <span class="more">查看製作流程</span>
             </div>
             <div class="row-thumb cover-slides" aria-hidden="true">
@@ -199,23 +368,23 @@
             </div>
           </a>
         </li>
-        <li>
+        <li data-g="ai">
           <a class="work-row" href="works/tech-news.html">
-            <div class="row-meta"><span class="kind">自動化</span><span>2026</span></div>
+            <div class="row-meta"><span class="kind"><b class="g g-ai">AI 自動化</b>推播</span><span>2026</span></div>
             <div class="row-main">
               <h4>每日科技新聞 LINE 推播</h4>
-              <p>用 cron 排程在每個工作日早上 8 點自動執行：抓取 RSS 與網路新聞、由 AI 篩出重點，再透過 LINE Messaging API 推送 Flex 訊息，電腦開著就會自動跑完。</p>
+              <p>每個工作日早上 8 點，AI 挑好重點推到 LINE。</p>
               <span class="more">查看運作方式</span>
             </div>
             <div class="row-thumb cover-news" aria-hidden="true"><div class="mini-news"><b>每日科技新聞重點</b><i style="color:#7C3AED">AI</i><span></span><i style="color:#0E7490">軟體／產品更新</i><span></span></div></div>
           </a>
         </li>
-        <li>
+        <li data-g="ai">
           <a class="work-row" href="works/claude-skills.html">
-            <div class="row-meta"><span class="kind">AI 工作流</span><span>2026</span></div>
+            <div class="row-meta"><span class="kind"><b class="g g-ai">AI 自動化</b>工作流</span><span>2026</span></div>
             <div class="row-main">
-              <h4>自建 Claude 技能庫</h4>
-              <p>把反覆做的工作拆成 14 個模組化的 Claude 技能，分 6 類管理；原始檔集中在一處，用一支同步腳本自動部署，修改一次就全部生效。</p>
+              <h4>自建 AI 工具技能庫</h4>
+              <p>把常做的工作寫成多種 AI 工具技能，改一次全部同步。</p>
               <span class="more">查看技能清單</span>
             </div>
             <div class="row-thumb cover-skills" aria-hidden="true">
@@ -227,12 +396,33 @@
                   <li><span class="dir">工具與自動化/</span>tech-news</li>
                   <li><span class="dir">履歷/</span>resume-designer</li>
                 </ul>
-                <div class="term-foot">14 個技能・6 類</div>
+                <div class="term-foot">依用途分類管理</div>
               </div>
             </div>
           </a>
         </li>
+      </ol>
+    </div>
+  </section>
+  <section class="home-sec" id="about">
+    <div class="wrap">
+      <h2 class="block-title">關於我</h2>
+      <div class="about-story">
+        <p class="about-lead">喜歡把東西做出來：產品、角色，或省時間的小工具。</p>
+        <ol class="story">
+          <li><time>大學</time><h3>高科大工業設計系</h3><p>學建模與工程圖，考到機械製圖乙級。</p></li>
+          <li><time>2025.12</time><h3>進到現任公司</h3><p>從工程圖做起，後來接手包裝與品牌。</p></li>
+          <li><time>2026 年初</time><h3>開始用 AI 工具</h3><p>簡報規範寫成技能，8 小時變 1 小時。</p></li>
+          <li><time>2026.11</time><h3>丁點誕生</h3><p>LOGO 的一個點，長成 3D 角色和貼圖。</p></li>
+          <li class="now"><time>現在</time><h3>副工程師，持續記錄</h3><p>邊做設計，邊記錄 AI 工作流實驗。</p></li>
         </ol>
+        <span class="dl dl-about">
+          <button type="button" class="dl-btn footer-btn" aria-expanded="false" aria-controls="about-resume-menu">看履歷<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <span class="dl-menu" id="about-resume-menu" hidden>
+            <a href="assets/resume.pdf" target="_blank" rel="noopener">中文版</a>
+            <a href="assets/resume-en.pdf" target="_blank" rel="noopener" hreflang="en">英文版</a>
+          </span>
+        </span>
       </div>
     </div>
   </section>
@@ -243,13 +433,6 @@
     <div class="footer-row">
       <span class="contact">
         <img class="footer-logo" src="assets/brand/logo-reverse.svg" alt="" width="40" height="40">
-        <span class="dl dl-footer">
-          <button type="button" class="dl-btn footer-btn" aria-expanded="false" aria-controls="resume-menu">看履歷<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
-          <span class="dl-menu" id="resume-menu" hidden>
-            <a href="assets/resume.pdf" target="_blank" rel="noopener">中文版</a>
-            <a href="assets/resume-en.pdf" target="_blank" rel="noopener" hreflang="en">英文版</a>
-          </span>
-        </span>
         <a href="mailto:p92072718@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>p92072718@gmail.com</a>
         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>臺中市，臺灣</span>
       </span>
@@ -258,7 +441,7 @@
     <section class="legal" aria-labelledby="legal-title">
       <h2 id="legal-title">著作權聲明</h2>
       <p>本網站的文字、圖片、版面，以及原創角色「DOTTI 丁點」的造型、設定、3D 模型與貼圖，皆為丁琮祐創作並保有著作權；未經書面授權請勿重製、改作或商業使用，引用請註明出處。</p>
-      <p>文中提及的 LINE、Claude、SolidWorks 等名稱與商標，屬各自權利人所有。</p>
+      <p>文中提及的 LINE、SolidWorks 等名稱與商標，屬各自權利人所有。</p>
       <p>隱私：本站用 Cloudflare 統計瀏覽與履歷下載次數，只記總數，不使用 cookie，也不記錄你的 IP 或身分。</p>
     </section>
   </div>
@@ -324,7 +507,77 @@
   if (location.hash) mark(location.hash);
 })();
 </script>
-<script src="i18n.js?v=20261204f"></script>
+<script src="i18n.js?v=20261207a"></script>
 <script src="motion.js?v=20261204f"></script>
+<script>
+document.querySelectorAll('.carousel, .story').forEach(function (list) {
+  var wrap = document.createElement('div'); wrap.className = 'car-wrap';
+  list.parentNode.insertBefore(wrap, list); wrap.appendChild(list);
+  var foot = document.createElement('div'); foot.className = 'car-foot';
+  foot.innerHTML = '<span class="car-bar" aria-hidden="true"><i></i></span><span class="car-nav"><button type="button" aria-label="上一個">&#8592;</button><button type="button" aria-label="下一個">&#8594;</button></span>';
+  wrap.appendChild(foot);
+  list.tabIndex = 0; if (!list.hasAttribute('aria-label')) list.setAttribute('aria-label', '可左右捲動的清單');
+  var bar = foot.querySelector('.car-bar'), thumb = bar.querySelector('i'), b = foot.querySelectorAll('button');
+  function step() { var li = list.querySelector('li:not([hidden])'); return li ? li.offsetWidth + 16 : 300; }
+  b[0].onclick = function () { list.scrollBy({ left: -step(), behavior: 'smooth' }); };
+  b[1].onclick = function () { list.scrollBy({ left: step(), behavior: 'smooth' }); };
+  function max() { return list.scrollWidth - list.clientWidth; }
+  function upd() {
+    var m = max();
+    foot.classList.toggle('static', m < 4);
+    var w = list.clientWidth / list.scrollWidth * 100;
+    thumb.style.width = w + '%'; thumb.style.left = (m > 0 ? list.scrollLeft / m * (100 - w) : 0) + '%';
+    b[0].disabled = list.scrollLeft < 4; b[1].disabled = list.scrollLeft > m - 4;
+  }
+  list.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  /* 拖曳進度條 */
+  var off = null;
+  function barTo(x) {
+    var r = bar.getBoundingClientRect(), tw = thumb.offsetWidth, room = r.width - tw;
+    var p = room > 0 ? Math.min(1, Math.max(0, (x - r.left - off) / room)) : 0;
+    list.scrollLeft = p * max();
+  }
+  bar.addEventListener('pointerdown', function (e) {
+    var tr = thumb.getBoundingClientRect();
+    off = (e.clientX >= tr.left && e.clientX <= tr.right) ? e.clientX - tr.left : tr.width / 2;
+    bar.setPointerCapture(e.pointerId); bar.classList.add('drag'); list.classList.add('dragging'); barTo(e.clientX); e.preventDefault();
+  });
+  bar.addEventListener('pointermove', function (e) { if (off !== null) barTo(e.clientX); });
+  function endBar() { if (off === null) return; off = null; bar.classList.remove('drag'); list.classList.remove('dragging'); }
+  bar.addEventListener('pointerup', endBar); bar.addEventListener('pointercancel', endBar);
+  /* 滑鼠直接拖卡片 */
+  var sx = null, sl = 0, moved = false;
+  list.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    sx = e.clientX; sl = list.scrollLeft; moved = false;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 5) { moved = true; list.classList.add('dragging'); }
+    if (moved) list.scrollLeft = sl - dx;
+  });
+  window.addEventListener('pointerup', function () {
+    if (sx === null) return; sx = null;
+    if (moved) {
+      list.classList.remove('dragging');
+      var w = step(); list.scrollTo({ left: Math.round(list.scrollLeft / w) * w, behavior: 'smooth' });
+    }
+  });
+  list.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  list.addEventListener('dragstart', function (e) { e.preventDefault(); });
+});
+</script>
+
+<script>
+document.querySelectorAll('.g-filter button').forEach(function (b) {
+  b.onclick = function () {
+    var f = b.dataset.f, list = document.querySelector('#works .carousel');
+    b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    list.querySelectorAll('li').forEach(function (li) { li.hidden = f !== 'all' && li.dataset.g !== f; });
+    list.scrollLeft = 0; list.dispatchEvent(new Event('scroll'));
+  };
+});
+</script>
 </body>
 </html>
