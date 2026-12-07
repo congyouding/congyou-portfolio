@@ -101,7 +101,7 @@ const B64=document.getElementById('glb').textContent.trim();const bin=Uint8Array
     const m=o.material;m.envMapIntensity=.55;if(o.name.includes('body')){m.sheen=0;m.roughness=.62;}
     if(o.name==='eye'){m.metalness=0;m.roughness=.45;m.envMapIntensity=.12;}}});
   rig.add(g.scene);document.getElementById('load').hidden=true;
-},()=>{document.getElementById('load').textContent='模型載入失敗，請重新整理頁面';});
+},()=>{document.getElementById('load').textContent=document.documentElement.lang==='en'?'Couldn\'t load the model. Please refresh the page.':'模型載入失敗，請重新整理頁面';});
 
 const VIEWS={front:[0,8],q34:[35,10],side:[90,6],back:[180,8]};
 let tween=null;
@@ -145,4 +145,5 @@ renderer.setAnimationLoop(()=>{
 });
 </script>
 
+<script src="i18n.js?v=20261207b"></script>
 </body></html>

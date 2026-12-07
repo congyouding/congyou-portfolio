@@ -422,6 +422,24 @@
     "一個地方": "one place",
     "在 GitHub 看公開的技能": "See the public skills on GitHub",
     "在 PowerShell 執行同步技能腳本：技能依分類同步完成，公司專屬的 3 個名稱已遮蔽": "Running the skill sync script in PowerShell: skills synced by category, with 3 company-specific names hidden",
+    /* 首頁橫滑清單按鈕（由首頁腳本產生，所以 i18n.js 要放在它後面載入） */
+    "可左右捲動的清單": "Scrollable list",
+    "上一個": "Previous",
+    "下一個": "Next",
+
+    /* 3D 互動模型頁 dotti-3d.html */
+    "丁點 DOTTI 3D": "DOTTI 3D | Congyou Ding",
+    "丁點": "",
+    "69 × 77 × 45 mm · 霧面軟膠": "69 × 77 × 45 mm · matte soft vinyl",
+    "© 2026 丁琮祐 版權所有，未經授權不得重製或使用": "© 2026 Congyou Ding. All rights reserved.",
+    "拖曳旋轉 · 滾輪縮放": "Drag to rotate · Scroll to zoom",
+    "載入模型中…": "Loading model…",
+    "視角": "View",
+    "正面": "Front",
+    "側面": "Side",
+    "背面": "Back",
+    "自動旋轉": "Spin",
+    "呼吸": "Breathe",
   };
 
   var KEY = "portfolio-lang";
