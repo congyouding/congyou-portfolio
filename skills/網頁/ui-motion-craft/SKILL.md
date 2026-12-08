@@ -71,6 +71,7 @@ CSS and WAAPI on transform/opacity run off the main thread; rAF/JS animation dro
 
 - Animate `transform` and `opacity`. Exceptions: `clip-path`, and measured height for accordions. Never animate width/height/margin/padding/top/left.
 - **Never `scale(0)`.** Start at `scale(0.9-0.97)` + `opacity: 0`.
+- **Scroll-reveal on body text: move it, don't fade it.** An axe/contrast check that runs on load can catch text mid-fade and fail `color-contrast`. Slide text with `transform` only; fade decoration (numbers in circles, lines, icons) instead. (個人網站時間軸 2026-12-08 實際踩到)
 - **Origin-aware**: popovers, dropdowns, tooltips scale from the trigger (`transform-origin: var(--transform-origin)` in Base UI). Modals are exempt (stay centered).
 - `translateY(100%)` is relative to the element's own size; prefer percentages over px.
 - `scale()` scales children too (a feature for press feedback).
