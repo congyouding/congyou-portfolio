@@ -86,6 +86,7 @@ html[lang="en"] .stuck .a::before { content: "Fix"; }
 }
 </style>
 <style>.log-meta .g{font-size:12px}.log .case-sec > p.gh-link{margin:32px 0 0}.log .stickers{padding:0;margin:0 0 8px;gap:8px}.sub-h{margin:28px 0 12px;font-size:16px;font-weight:900;color:var(--ink)}.dotti-hero{background:var(--accent-soft);padding:24px}.dotti-hero img{max-height:380px;width:auto!important;margin:0 auto}.log a[href$="dotti-3d.html"]{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;margin-right:10px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:700;text-decoration:none}.log a[href$="dotti-3d.html"]:hover{background:var(--accent-soft)}</style>
+<link rel="stylesheet" href="../kit.css">
 </head>
 <body>
 
@@ -135,6 +136,7 @@ html[lang="en"] .stuck .a::before { content: "Fix"; }
           </section>
           <section class="case-sec" id="how">
             <h2 class="case-h">做法</h2>
+            <ol class="flowbar"><li><a href="#s-1">同步<small>一鍵同步腳本</small></a></li><li><a href="#s-2">校驗<small>格式校驗</small></a></li><li><a href="#s-3">部署<small>同步到使用位置</small></a></li></ol>
             <div class="tree-wrap"><div class="tree" role="group" aria-label="skills 資料夾結構">
                 <div class="term-bar"><i></i><i></i><i></i><span>skills/</span></div>
                 <ul class="tree-root">
@@ -147,7 +149,7 @@ html[lang="en"] .stuck .a::before { content: "Fix"; }
                 <li><span class="dir">履歷/</span><ul><li><code>resume-designer</code></li></ul></li>
                 </ul>
               </div>
-              <div class="pipe-wrap"><ol class="pipeline"><li><span class="layer">同步</span><strong>一鍵同步腳本</strong>改完技能後執行一次，自動掃描所有分類資料夾。</li><li><span class="layer">校驗</span><strong>格式校驗</strong>每個技能都要有 SKILL.md、名稱不能重複，不符合就中止。</li><li><span class="layer">部署</span><strong>同步到使用位置</strong>同步到專案的技能資料夾；加參數也同步到使用者全域目錄，任何資料夾都能用。</li></ol></div></div>
+              <div class="tl-box"><ol class="tl"><li id="s-1"><h3 class="tl-h">一鍵同步腳本<span>同步</span></h3><p>改完技能後執行一次，自動掃描所有分類資料夾。</p></li><li id="s-2"><h3 class="tl-h">格式校驗<span>校驗</span></h3><p>每個技能都要有 SKILL.md、名稱不能重複，不符合就中止。</p></li><li id="s-3"><h3 class="tl-h">同步到使用位置<span>部署</span></h3><p>同步到專案的技能資料夾；加參數也同步到使用者全域目錄，任何資料夾都能用。</p></li></ol></div></div>
           </section>
           <section class="case-sec" id="stuck">
             <h2 class="case-h">卡關與解法</h2>
@@ -193,6 +195,7 @@ html[lang="en"] .stuck .a::before { content: "Fix"; }
 
 <script src="../menu.js?v=20261204a"></script>
 <script src="../i18n.js?v=20261207b"></script>
+<script src="../kit.js"></script>
 <script src="../motion.js?v=20261204f"></script>
 <script>
 (function () {

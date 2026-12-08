@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丁點短片工具組合包｜丁琮祐</title>
+<meta name="description" content="丁琮祐的個人網站：工業設計與機械製圖背景，吉祥物設計、AI 工具導入與自動化。">
+<meta name="author" content="丁琮祐">
+<meta name="copyright" content="© 2026 丁琮祐 版權所有">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="丁.｜丁琮祐的個人網站">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="丁點短片工具組合包｜丁琮祐">
+<meta property="og:description" content="丁琮祐的個人網站：工業設計與機械製圖背景，吉祥物設計、AI 工具導入與自動化。">
+<meta property="og:url" content="https://congyou727.com/works/toolkit.html">
+<meta property="og:image" content="https://congyou727.com/assets/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="丁點與網站大標：把想法做出來，也把方法分享出去。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://congyou727.com/works/toolkit.html">
+<link rel="icon" href="../assets/brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=20261204f">
+<style>
+/* 作品內頁：實作紀錄（改版預覽） */
+.log { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; align-items: start; }
+.log-side { position: sticky; top: 100px; }
+.log-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 20px; font-family: var(--num); font-size: 13px; font-weight: 700; color: var(--muted); }
+.log-meta span::before { content: "・"; }
+.g { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1.6; color: #fff; }
+.g-ai { background: var(--accent); } .g-design { background: var(--ink); }
+.toc { display: grid; gap: 2px; border-left: 2px solid var(--line); }
+.toc a { margin-left: -2px; padding: 6px 0 6px 14px; border-left: 2px solid transparent; color: var(--muted); font-size: 14px; font-weight: 700; text-decoration: none; transition: color .15s, border-color .15s; }
+.toc a:hover, .toc a.on { color: var(--ink); border-color: var(--accent); }
+.log-body { max-width: 760px; }
+.log .detail-title { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.35; text-wrap: balance; }
+/* 讀完你會知道：引言式（使用者選 T4） */
+.t4 { margin: 0 0 28px; padding-left: 20px; border-left: 3px solid var(--accent); }
+.t4 b { display: block; font-size: 13px; color: var(--accent); }
+.t4 p { margin: 4px 0 0; font-size: 17px; font-weight: 700; line-height: 1.7; color: var(--ink); }
+@media (max-width: 600px) { .t4 p { font-size: 15px; } }
+/* 成果：一句話總結（使用者選 R4） */
+.r4 p { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.7; color: var(--ink); }
+.r4 em { font-style: normal; color: var(--accent); background: linear-gradient(transparent 64%, rgba(31,111,235,.18) 64%); }
+.r4 s { color: var(--muted); text-decoration-thickness: 2px; }
+@media (max-width: 600px) { .r4 p { font-size: 17px; } }
+/* 卡關故事式 */
+.stuck-story p { margin: 0 0 14px; font-size: 16px; line-height: 1.95; }
+.stuck-story b { color: var(--ink); background: linear-gradient(transparent 64%, rgba(31,111,235,.14) 64%); }
+@media (max-width: 600px) { .stuck-story p { font-size: 14px; } }
+.take-box { margin: 0 0 28px; padding: 18px 22px; background: var(--accent-soft); border-left: 4px solid var(--ink); border-radius: 0 12px 12px 0; }
+.take-box b { display: block; margin-bottom: 6px; font-size: 14px; color: var(--ink); }
+.take-box ul { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8; }
+.log .case-sec { scroll-margin-top: 100px; }
+.log .case-sec > p { font-size: 16px; line-height: 1.9; }
+.log .pipeline { grid-template-columns: 1fr; gap: 22px; }
+.log .pipeline li + li::after { left: 50%; top: -16px; margin: 0 0 0 -5px; transform: rotate(135deg); }
+.stuck { list-style: none; margin: -16px 0 0; padding: 0; }
+.stuck li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.stuck .q { font-weight: 900; color: var(--ink); }
+.stuck .q::before { content: "卡關"; display: block; margin-bottom: 2px; font-size: 12px; color: var(--muted); }
+.stuck .a { font-size: 15px; line-height: 1.8; }
+.stuck .a::before { content: "解法"; display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: var(--accent); }
+html[lang="en"] .stuck .q::before { content: "Problem"; }
+html[lang="en"] .stuck .a::before { content: "Fix"; }
+.try { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: t; }
+.try li { padding: 18px 20px; background: #fff; border: 3px solid var(--accent-soft); box-shadow: 0 0 0 1px var(--line); border-radius: 14px; font-size: 14px; line-height: 1.75; counter-increment: t; }
+.try li::before { content: counter(t); display: inline-grid; place-items: center; width: 24px; height: 24px; margin-bottom: 8px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--num); font-size: 13px; font-weight: 700; }
+.try b { display: block; margin-bottom: 2px; font-size: 15px; color: var(--ink); }
+@media (max-width: 900px) {
+  .log { grid-template-columns: 1fr; gap: 0; }
+  .log-side { position: static; }
+  .toc { display: none; }
+}
+@media (max-width: 600px) {
+  .log .detail-title { font-size: 22px; }
+  .subtitle { font-size: 14px !important; }
+  .take-box { padding: 14px 16px; } .take-box ul { font-size: 13.5px; }
+  .log .case-sec > p, .stuck .a { font-size: 14px; }
+  .stuck li { grid-template-columns: 1fr; gap: 6px; }
+  .try { grid-template-columns: 1fr; }
+  .case-h { font-size: 18px; }
+}
+</style>
+<style>.log-meta .g{font-size:12px}.log .case-sec > p.gh-link{margin:32px 0 0}.log .stickers{padding:0;margin:0 0 8px;gap:8px}.sub-h{margin:28px 0 12px;font-size:16px;font-weight:900;color:var(--ink)}.dotti-hero{background:var(--accent-soft);padding:24px}.dotti-hero img{max-height:380px;width:auto!important;margin:0 auto}.log a[href$="dotti-3d.html"]{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;margin-right:10px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:700;text-decoration:none}.log a[href$="dotti-3d.html"]:hover{background:var(--accent-soft)}</style>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+.kitpage .wrap { max-width: 880px; }
+.kit-eyebrow { display: flex; align-items: center; gap: 12px; margin: 8px 0 6px; font-family: var(--num); font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--accent); }
+.kit-eyebrow::after { content: ""; width: 48px; height: 2px; background: var(--accent); }
+.kit-title { text-wrap: balance; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.3; }
+.kit-lead { max-width: 640px; margin: 0 0 18px; font-size: 16px; line-height: 1.85; }
+.kit-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; }
+.kit-stats li { padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; font-weight: 700; color: var(--ink); }
+.kit-stats b { font-family: var(--num); color: var(--accent); }
+.kit-tl > li > p { margin-bottom: 12px; color: var(--muted); }
+.tool { margin-top: 10px; padding: 18px 20px; background: #fff; border: 3px solid var(--accent-soft); box-shadow: 0 0 0 1px var(--line); border-radius: 14px; transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; }
+@media (hover: hover) { .tool:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line), 0 8px 20px rgba(11,37,69,.08); } }
+.tool.is-try { border-style: dashed; border-color: var(--line); box-shadow: none; background: transparent; }
+.tool-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.tool-top strong { font-size: 17px; font-weight: 900; color: var(--ink); }
+.tool-top small { font-family: var(--num); font-size: 12px; color: var(--muted); }
+.kchip { padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.kchip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.kchip.try { border-color: var(--accent); color: var(--accent); }
+.tool-top .kchip:first-of-type { margin-left: auto; }
+.tool-role { margin: 8px 0 0; font-size: 15px; line-height: 1.8; }
+.tool-note { margin: 12px 0 0; padding: 10px 14px; background: var(--accent-soft); border-radius: 10px; font-size: 14px; line-height: 1.8; }
+.tool-note b { margin-right: 6px; color: var(--accent); }
+.kit-sec { margin-top: 56px; }
+.swap { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 0; padding: 0; }
+.swap li { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; }
+.swap s { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.swap p { margin: 6px 0 0; font-size: 14px; line-height: 1.8; }
+.kit-date { margin: 32px 0 0; font-size: 13px; color: var(--muted); }
+@media (max-width: 600px) {
+  .tool { padding: 14px 16px; } .tool-top .kchip:first-of-type { margin-left: 0; }
+  .tool-role { font-size: 14px; } .swap { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="nav-brand" href="../index.html" aria-label="CONGYOU，回到首頁"><img src="../assets/brand/logo.svg" alt="" width="40" height="40"><span class="brand-en" lang="en">CONGYOU</span></a>
+    <nav aria-label="主選單">
+      <a href="../index.html#notes">紀錄</a>
+      <a href="../index.html#works">作品</a>
+      <a href="../index.html#about">關於</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+    <button type="button" class="lang-btn" aria-label="Switch to English" title="English" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="block detail kitpage">
+    <div class="wrap">
+      <a class="back" href="../index.html#notes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>回到紀錄</a>
+      <p class="kit-eyebrow">工具組合包 01</p>
+      <h1 class="detail-title kit-title">丁點短片，用這些工具做出來</h1>
+      <p class="kit-lead">從寫腳本到輸出成片，每一步交給一個工具。標出哪些我已經在用、哪些正在試，也寫下換掉的工具和原因。</p>
+      <ul class="kit-stats"><li><b>6</b> 個步驟</li><li><b>5</b> 個在用</li><li><b>2</b> 個準備試</li><li><b>2</b> 個換掉</li></ul>
+      <ol class="flowbar">
+        <li><a href="#k-1">腳本<small>AI 工具</small></a></li>
+        <li><a href="#k-2">配音<small>Gemini TTS</small></a></li>
+        <li><a href="#k-3">畫面<small>three.js</small></a></li>
+        <li><a href="#k-4">逐格輸出<small>Playwright</small></a></li>
+        <li><a href="#k-5">字幕<small>Whisper</small></a></li>
+        <li><a href="#k-6">合成<small>FFmpeg</small></a></li>
+      </ol>
+
+      <ol class="tl kit-tl">
+        <li id="k-1"><h2 class="tl-h">腳本</h2><p>先決定要講什麼、每段幾秒、丁點什麼時候出來。</p>
+          <div class="tool"><div class="tool-top"><strong>AI 工具＋線上文件</strong><span class="kchip on">我在用</span></div>
+            <p class="tool-role">寫腳本和分鏡，逐句排好畫面與配音。</p>
+            <p class="tool-note"><b>我怎麼用</b>寫之前先看 Kurzgesagt、iFixit 這類影片怎麼開場、怎麼剪，再照「短片不放開場重點、長片丁點先講 10 秒」的規則寫。</p></div></li>
+        <li id="k-2"><h2 class="tl-h">配音</h2><p>丁點的聲音每集都要一樣。</p>
+          <div class="tool"><div class="tool-top"><strong>Gemini TTS</strong><small>Google</small><span class="kchip on">我在用</span><span class="kchip">付費 API・有免費額度</span></div>
+            <p class="tool-role">把逐句台詞念成丁點的聲音。</p>
+            <p class="tool-note"><b>我怎麼用</b>挑了 3 種接近舊版配音的聲線比對音高，選定一組後固定不換，語氣寫成「明亮、調皮、像在分享發現」。</p></div></li>
+        <li id="k-3"><h2 class="tl-h">畫面</h2><p>3D 場景、字幕和丁點，全部用網頁寫。</p>
+          <div class="tool"><div class="tool-top"><strong>three.js</strong><small>mrdoob</small><span class="kchip on">我在用</span><span class="kchip">MIT</span></div>
+            <p class="tool-role">網頁 3D：場景、燈光、鏡頭，丁點的 3D 模型也直接放進來。</p>
+            <p class="tool-note"><b>我怎麼用</b>「丁點拆原子筆」短片的零件爆炸圖，就是 three.js 場景加上網頁字幕。</p></div></li>
+        <li id="k-4"><h2 class="tl-h">逐格輸出</h2><p>把網頁畫面一格一格算成影片。</p>
+          <div class="tool"><div class="tool-top"><strong>Playwright</strong><small>Microsoft</small><span class="kchip on">我在用</span><span class="kchip">Apache-2.0</span></div>
+            <p class="tool-role">開瀏覽器逐格截圖，不用開剪輯軟體。</p></div>
+          <div class="tool is-try"><div class="tool-top"><strong>HyperFrames</strong><small>HeyGen</small><span class="kchip try">準備試</span><span class="kchip">Apache-2.0</span></div>
+            <p class="tool-role">一樣是「網頁寫畫面、逐格算成 MP4」，但預覽、渲染都包好了，可能取代我自己寫的截圖腳本。</p></div></li>
+        <li id="k-5"><h2 class="tl-h">字幕</h2><p>配音對上字幕，順便抓唸錯的字。</p>
+          <div class="tool is-try"><div class="tool-top"><strong>faster-whisper</strong><small>SYSTRAN</small><span class="kchip try">準備試</span><span class="kchip">MIT</span></div>
+            <p class="tool-role">從配音抓出每個字的時間，自動對字幕；再跟稿子比，唸錯就重做。</p></div></li>
+        <li id="k-6"><h2 class="tl-h">合成</h2><p>合音軌、調響度、出封面。</p>
+          <div class="tool"><div class="tool-top"><strong>FFmpeg</strong><span class="kchip on">我在用</span><span class="kchip">LGPL／GPL</span></div>
+            <p class="tool-role">把逐格畫面接成影片，合上配音和配樂，最後出 IG 和 YouTube 兩種尺寸。</p></div></li>
+      </ol>
+
+      <section class="kit-sec">
+        <h2 class="case-h">換掉的工具</h2>
+        <ul class="swap">
+          <li><b><s>edge-tts</s></b><p>免費、上手快，但中文長句常常念到一半失敗，商用授權也要另外確認。換成 Gemini TTS。</p></li>
+          <li><b><s>外部配音平台</s></b><p>每句都要手動產生再下載，聲線設定也沒留紀錄。改成用 API 直接產，參數記下來每集共用。</p></li>
+        </ul>
+      </section>
+      <p class="kit-date">工具狀態與授權於 2026-12-08 查證，以各專案官方說明為準。</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-row">
+      <span class="contact">
+        <img class="footer-logo" src="../assets/brand/logo-reverse.svg" alt="" width="40" height="40">
+        <a href="mailto:p92072718@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>p92072718@gmail.com</a>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>臺中市，臺灣</span>
+      </span>
+      <span>© 2026 丁琮祐　版權所有</span>
+    </div>
+    <section class="legal" aria-labelledby="legal-title">
+      <h2 id="legal-title">著作權聲明</h2>
+      <p>本網站的文字、圖片、版面，以及原創角色「DOTTI 丁點」的造型、設定、3D 模型與貼圖，皆為丁琮祐創作並保有著作權；未經書面授權請勿重製、改作或商業使用，引用請註明出處。</p>
+      <p>文中提及的 LINE、SolidWorks 等名稱與商標，屬各自權利人所有。</p>
+      <p>隱私：本站用 Cloudflare 統計瀏覽與履歷下載次數，只記總數，不使用 cookie，也不記錄你的 IP 或身分。</p>
+    </section>
+  </div>
+</footer>
+
+<script src="../menu.js?v=20261204a"></script>
+<script src="../i18n.js?v=20261207b"></script>
+<script src="../kit.js"></script>
+<script src="../kit.js"></script>
+<script src="../motion.js?v=20261204f"></script>
+</body>
+</html>
