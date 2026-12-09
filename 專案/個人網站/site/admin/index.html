@@ -60,6 +60,9 @@
 
   .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
   .cols > div { min-width: 0; }
+  .part { margin: 36px 0 14px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink); font-size: 20px; line-height: 1.4; }
+  .part small { margin-left: 10px; font-size: 14px; font-weight: 400; color: var(--muted); }
+  #p-visits { margin-top: 0; padding-top: 0; border-top: 0; }
   .note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
   .msg { margin: 0 0 14px; padding: 14px 16px; border-radius: 12px; background: #fff7ed; border: 1px solid #fdba74; color: #7c2d12; }
   .msg[hidden], [hidden] { display: none; }
@@ -82,10 +85,9 @@
 </header>
 <div class="layout">
 <aside class="side">
-  <h2 id="g-data">網站數據</h2>
+  <h2 id="g-data">數據</h2>
   <nav aria-labelledby="g-data">
-    <a href="#h-visits" aria-current="true">網站訪問人數</a>
-    <a href="#h-behavior">點擊與行為</a>
+    <a href="#h-visits" aria-current="true">網站數據</a>
     <a href="#h-search">搜尋表現</a>
     <a href="#h-dl">履歷下載</a>
   </nav>
@@ -102,7 +104,8 @@
 <main>
 
   <section aria-labelledby="h-visits">
-    <h2 id="h-visits" class="sr">網站訪問人數</h2>
+    <h2 id="h-visits" class="sr">網站數據</h2>
+    <h3 class="part" id="p-visits">訪問人數<small>Cloudflare，近 30 天</small></h3>
     <p id="vmsg" class="msg" role="status" hidden></p>
     <div id="vcontent" hidden>
       <div class="tiles">
@@ -168,10 +171,7 @@
       </div>
       </div>
     </div>
-  </section>
-
-  <section aria-labelledby="h-behavior" hidden>
-    <h2 id="h-behavior" class="sr">點擊與行為</h2>
+    <h3 class="part" id="h-behavior">點擊與行為<small>PostHog，近 30 天</small></h3>
     <p id="bmsg" class="msg" role="status" hidden></p>
     <div id="bcontent" hidden>
       <div class="tiles">
@@ -182,9 +182,8 @@
       </div>
       <div class="cols"><div>
       <div class="card">
-        <h3>每日趨勢<small>近 30 天</small></h3>
-        <p class="legend"><span><i style="background:var(--accent)"></i>瀏覽量</span><span><i style="background:var(--ink)"></i>點擊</span></p>
-        <svg id="bchart" role="img" aria-label="近 30 天每日瀏覽量與點擊次數折線圖" viewBox="0 0 720 240"></svg>
+        <h3>每日點擊<small>瀏覽量看上方「每日趨勢」</small></h3>
+        <svg id="bchart" role="img" aria-label="近 30 天每日點擊次數折線圖" viewBox="0 0 720 200"></svg>
       </div>
       <div class="card">
         <h3>被點最多的地方<small>近 30 天</small></h3>
@@ -366,7 +365,7 @@
   function region(code) { try { return new Intl.DisplayNames(["zh-TW"], { type: "region" }).of(code) || code; } catch (e) { return code; } }
   function renderDetail(d) {
     if (!d) { $("vdetail").hidden = true; return; }
-    share(d.pages, function (k) { return k || "/"; }, "v-pages");
+    share(d.pages, pageName, "v-pages");
     share(d.referrers, function (k) { return k || "直接輸入或書籤"; }, "v-refs");
     share(d.countries, function (k) { return k ? region(k) : "不明"; }, "v-countries");
     share(d.devices, function (k) { return DEVICES[k] || k || "不明"; }, "v-devices");
@@ -383,6 +382,7 @@
     rows("vrows", list, [v, u]);
     renderDetail(data.detail);
     $("vcontent").hidden = false;
+    toPart();
   }
 
   function plainRows(tbodyId, items, label) {
@@ -435,7 +435,7 @@
     var sc = data.scroll || [], seen = sum(sc.map(function (r) { return r.n; }));
     $("b-scroll").textContent = seen ? Math.round(sum(sc.map(function (r) { return r.n * r.scroll; })) / seen) + "%" : "–";
     $("b-rage").textContent = rage;
-    line($("bchart"), list, [[v, BLUE, "瀏覽量"], [c, INK, "點擊"]], 14, 200);
+    line($("bchart"), list, [[c, INK, "點擊"]], 12, 170);
     cells("b-clicklist", data.clicks && data.clicks.map(function (r) { return [r.label || "（圖片或沒有文字）", pageName(r.page), r.n]; }), 3);
     ["entry", "exit"].forEach(function (k) {
       var rows = data[k], all = rows ? sum(rows.map(function (r) { return r.n; })) : 0;
@@ -443,6 +443,7 @@
     });
     cells("b-scrolllist", sc.map(function (r) { return [pageName(r.key), r.n, r.scroll + "%"]; }), 3);
     $("bcontent").hidden = false;
+    toPart();
   }
 
   function render(data) {
@@ -466,10 +467,15 @@
 
   var links = [].slice.call(document.querySelectorAll('.side nav a[href^="#"]'));
   var ids = links.map(function (a) { return a.getAttribute("href").slice(1); });
+  var PARTS = { "h-behavior": "h-visits" }; // parts inside a page (old links to the former 點擊與行為 page land here)
   function show() { // one page at a time, chosen by the #hash; unknown or empty hash -> first page
-    var id = ids.indexOf(location.hash.slice(1)) < 0 ? ids[0] : location.hash.slice(1);
+    var h = location.hash.slice(1), part = PARTS[h] ? h : null, id = part ? PARTS[h] : ids.indexOf(h) < 0 ? ids[0] : h;
     ids.forEach(function (x) { $(x).parentNode.hidden = x !== id; });
     links.forEach(function (a) { if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    toPart();
+  }
+  function toPart() { // the data above loads later and pushes the part down: scroll again after each block appears
+    var h = location.hash.slice(1); if (PARTS[h]) $(h).scrollIntoView();
   }
   links.forEach(function (a) {
     a.addEventListener("click", function (e) { e.preventDefault(); history.pushState(null, "", a.getAttribute("href")); show(); window.scrollTo(0, 0); });
