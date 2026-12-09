@@ -29,6 +29,7 @@
   .side nav a[aria-current="true"] { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
   .side hr { width: 100%; margin: 16px 0; border: 0; border-top: 1px solid var(--soft); }
   .side .fine { margin: auto 0 0; padding: 16px 12px 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .side .fine.self { margin-top: 8px; padding-top: 0; }
   main { min-width: 0; width: 100%; }
   main section[hidden] { display: none; }
 
@@ -51,7 +52,7 @@
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
   th, td { padding: 9px 12px; border-bottom: 1px solid var(--soft); text-align: right; }
   th:first-child, td:first-child { text-align: left; }
-  thead th { background: var(--panel); color: var(--ink); font-size: 14px; font-weight: 700; }
+  thead th { background: var(--panel); color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; }
   thead th:first-child { border-radius: 8px 0 0 8px; }
   thead th:last-child { border-radius: 0 8px 8px 0; }
   tbody th { font-weight: 600; color: var(--ink); }
@@ -84,6 +85,7 @@
   <h2 id="g-data">網站數據</h2>
   <nav aria-labelledby="g-data">
     <a href="#h-visits" aria-current="true">網站訪問人數</a>
+    <a href="#h-behavior">點擊與行為</a>
     <a href="#h-search">搜尋表現</a>
     <a href="#h-dl">履歷下載</a>
   </nav>
@@ -92,8 +94,10 @@
   <nav aria-labelledby="g-links" class="links">
     <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Cloudflare 流量分析</a>
     <a href="https://search.google.com/search-console?resource_id=sc-domain:congyou727.com" target="_blank" rel="noopener">Google Search Console</a>
+    <a href="https://us.posthog.com/project/802318/heatmaps" target="_blank" rel="noopener">PostHog 熱點圖</a>
   </nav>
-  <p class="fine">只有你登入後看得到。履歷下載只記日期、檔案、次數；訪問人數來自 Cloudflare。都不記 IP，也不用 cookie。</p>
+  <p class="fine">只有你登入後看得到。履歷下載只記日期、檔案、次數；訪問人數來自 Cloudflare，點擊與行為來自 PostHog。都不記 IP，也不用 cookie。</p>
+  <p class="fine self" id="self-note">打開過後台的這台裝置，逛網站不會被 PostHog 算進去。</p>
 </aside>
 <main>
 
@@ -163,6 +167,65 @@
       </div>
       </div>
       </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-behavior" hidden>
+    <h2 id="h-behavior" class="sr">點擊與行為</h2>
+    <p id="bmsg" class="msg" role="status" hidden></p>
+    <div id="bcontent" hidden>
+      <div class="tiles">
+        <div class="tile"><b id="b-clicks">0</b><span>近 30 天點擊（按鈕、連結）</span></div>
+        <div class="tile alt"><b id="b-depth">–</b><span>每次造訪平均看幾頁</span></div>
+        <div class="tile"><b id="b-scroll">–</b><span>平均捲到頁面的多深</span></div>
+        <div class="tile en"><b id="b-rage">0</b><span>連續狂點（可能卡住了）</span></div>
+      </div>
+      <div class="cols"><div>
+      <div class="card">
+        <h3>每日趨勢<small>近 30 天</small></h3>
+        <p class="legend"><span><i style="background:var(--accent)"></i>瀏覽量</span><span><i style="background:var(--ink)"></i>點擊</span></p>
+        <svg id="bchart" role="img" aria-label="近 30 天每日瀏覽量與點擊次數折線圖" viewBox="0 0 720 240"></svg>
+      </div>
+      <div class="card">
+        <h3>被點最多的地方<small>近 30 天</small></h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">按鈕或連結</th><th scope="col">在哪一頁</th><th scope="col">次數</th></tr></thead>
+            <tbody id="b-clicklist"></tbody>
+          </table>
+        </div>
+        <p class="note">想看「點在畫面哪裡」，到 <a href="https://us.posthog.com/project/802318/heatmaps" target="_blank" rel="noopener">PostHog 熱點圖</a> 輸入網址就會疊在頁面上。</p>
+      </div>
+      </div>
+      <div>
+      <div class="card">
+        <h3>從哪一頁進來</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">第一頁</th><th scope="col">造訪</th><th scope="col">占比</th></tr></thead>
+            <tbody id="b-entry"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>從哪一頁離開</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">最後一頁</th><th scope="col">造訪</th><th scope="col">占比</th></tr></thead>
+            <tbody id="b-exit"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>各頁捲動深度</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">頁面</th><th scope="col">瀏覽</th><th scope="col">平均捲到</th></tr></thead>
+            <tbody id="b-scrolllist"></tbody>
+          </table>
+        </div>
+      </div>
+      </div></div>
     </div>
   </section>
 
@@ -244,6 +307,7 @@
 </div>
 <script>
 (function () {
+  try { localStorage.setItem("congyou-notrack", "1"); } catch (e) { var sn = document.getElementById("self-note"); if (sn) sn.hidden = true; }
   var $ = function (id) { return document.getElementById(id); };
   var ZH = "resume.pdf", EN = "resume-en.pdf";
   var BLUE = "#1f6feb", INK = "#0b2545", ORANGE = "#c2410c", GRID = "#d5deea", AXIS = "#475569";
@@ -347,6 +411,40 @@
     $("scontent").hidden = false;
   }
 
+  function cells(tbodyId, list, cols) { // generic table rows: list of arrays, first cell is the row header
+    var tb = $(tbodyId);
+    if (!list || !list.length) { var r0 = document.createElement("tr"), c0 = document.createElement("td"); c0.colSpan = cols; c0.style.textAlign = "left"; c0.textContent = "還沒有資料"; r0.appendChild(c0); tb.appendChild(r0); return; }
+    list.forEach(function (row) {
+      var tr = document.createElement("tr");
+      row.forEach(function (x, j) { var td = document.createElement(j ? "td" : "th"); if (!j) { td.scope = "row"; td.className = "key"; } td.textContent = x; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  }
+  var PAGES = { "/": "首頁", "/dotti-3d": "丁點 3D", "/works/dotti": "作品：丁點", "/works/slide-builder": "作品：簡報技能", "/works/tech-news": "作品：新聞推播", "/works/claude-skills": "作品：技能庫", "/works/toolkit": "紀錄：工具組合包" };
+  function pageName(p) { p = (p || "/").replace(/\.html$/, "").replace(/(.)\/$/, "$1"); return PAGES[p] || p; }
+  function pct(part, all) { return all ? Math.round(part / all * 100) + "%" : "–"; }
+  function renderBehavior(data) {
+    if (data.configured === false) return say("bmsg", "點擊與行為還沒接上：需要在 Cloudflare Pages 設定 POSTHOG_PERSONAL_API_KEY（機密）與 POSTHOG_PROJECT_ID，設定方式寫在專案 README。");
+    if (data.error) return say("bmsg", "讀不到 PostHog 資料（" + data.error + "）。其他數字不受影響。");
+    var by = {}; data.daily.forEach(function (r) { by[r.day] = r; });
+    var list = days(data.today, 30);
+    var v = list.map(function (d) { return (by[d] || {}).views || 0; }), c = list.map(function (d) { return (by[d] || {}).clicks || 0; });
+    var visits = sum(data.daily.map(function (r) { return r.visits; })), rage = sum(data.daily.map(function (r) { return r.rage; }));
+    $("b-clicks").textContent = sum(c);
+    $("b-depth").textContent = visits ? (sum(v) / visits).toFixed(1) : "–";
+    var sc = data.scroll || [], seen = sum(sc.map(function (r) { return r.n; }));
+    $("b-scroll").textContent = seen ? Math.round(sum(sc.map(function (r) { return r.n * r.scroll; })) / seen) + "%" : "–";
+    $("b-rage").textContent = rage;
+    line($("bchart"), list, [[v, BLUE, "瀏覽量"], [c, INK, "點擊"]], 14, 200);
+    cells("b-clicklist", data.clicks && data.clicks.map(function (r) { return [r.label || "（圖片或沒有文字）", pageName(r.page), r.n]; }), 3);
+    ["entry", "exit"].forEach(function (k) {
+      var rows = data[k], all = rows ? sum(rows.map(function (r) { return r.n; })) : 0;
+      cells("b-" + k, rows && rows.map(function (r) { return [pageName(r.key), r.n, pct(r.n, all)]; }), 3);
+    });
+    cells("b-scrolllist", sc.map(function (r) { return [pageName(r.key), r.n, r.scroll + "%"]; }), 3);
+    $("bcontent").hidden = false;
+  }
+
   function render(data) {
     var by = {}; data.daily.forEach(function (r) { (by[r.day] = by[r.day] || {})[r.file] = r.count; });
     var tot = {}; data.totals.forEach(function (r) { tot[r.file] = r.total; });
@@ -382,6 +480,10 @@
     .then(function (r) { if (r.status === 401) { location.reload(); return new Promise(function () {}); } return r.ok ? r.json() : { error: "HTTP " + r.status }; })
     .then(renderVisits)
     .catch(function () { say("vmsg", "讀不到訪問人數，稍後再試。履歷下載數字不受影響。"); });
+  fetch("/admin/api/behavior", { credentials: "same-origin", cache: "no-store" })
+    .then(function (r) { if (r.status === 401) { location.reload(); return new Promise(function () {}); } return r.ok ? r.json() : { error: "HTTP " + r.status }; })
+    .then(renderBehavior)
+    .catch(function () { say("bmsg", "讀不到 PostHog 資料，稍後再試。其他數字不受影響。"); });
   fetch("/admin/api/search", { credentials: "same-origin", cache: "no-store" })
     .then(function (r) { if (r.status === 401) { location.reload(); return new Promise(function () {}); } return r.ok ? r.json() : { error: "HTTP " + r.status }; })
     .then(renderSearch)

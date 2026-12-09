@@ -360,3 +360,64 @@ test("login: password hash check", async () => {
   assert.equal(await checkPassword("abc", "garbage"), false);
   assert.equal(await checkPassword("abc", ""), false);
 });
+
+// ---- clicks and behaviour from PostHog (lib/admin-behavior.js) ----
+import { handleBehavior, QUERIES } from "../lib/admin-behavior.js";
+const PENV = { ...ENV, POSTHOG_PERSONAL_API_KEY: "phx_secret1", POSTHOG_PROJECT_ID: "802318" };
+const behaviorCall = (jwt, env, ph) => {
+  const calls = [];
+  const fetchFn = async (url, init) => {
+    if (String(url).includes("/cdn-cgi/access/certs")) return new Response(JSON.stringify({ keys: [jwk] }));
+    calls.push({ url, init });
+    return ph ? ph(url, init) : new Response("{}");
+  };
+  return handleBehavior({ request: new Request("https://x/admin/api/behavior", { headers: jwt ? { "Cf-Access-Jwt-Assertion": jwt } : {} }), env }, { fetchFn, now: NOW }).then((res) => ({ res, calls }));
+};
+const which = (init) => Object.keys(QUERIES).find((k) => QUERIES[k] === JSON.parse(init.body).query.query);
+
+test("behavior: not logged in or Access missing: refused before PostHog is contacted", async () => {
+  const a = await behaviorCall(null, PENV);
+  assert.equal(a.res.status, 403);
+  assert.equal(a.calls.length, 0);
+  const b = await behaviorCall(await token(), { POSTHOG_PERSONAL_API_KEY: "k", POSTHOG_PROJECT_ID: "1" });
+  assert.equal(b.res.status, 503);
+});
+
+test("behavior: settings missing: configured false, no request sent", async () => {
+  const { res, calls } = await behaviorCall(await token(), ENV);
+  assert.deepEqual(await res.json(), { configured: false });
+  assert.equal(calls.length, 0);
+});
+
+test("behavior: returns daily numbers and lists; key only goes to PostHog; a failing list keeps the rest", async () => {
+  const rows = {
+    daily: [["2026-12-02", 12, 5, 30, 1], ["2026-12-03", "4", "2", "6", "0"]],
+    clicks: [["閱讀紀錄", "/", 7], [null, "/works/dotti", 2]],
+    scroll: [["/", 9, 64]],
+    entry: [["/", 5]],
+    exit: [["/works/toolkit", 3]],
+  };
+  const ph = async (u, init) => which(init) === "exit" ? new Response(JSON.stringify({ detail: "boom" }), { status: 500 }) : new Response(JSON.stringify({ results: rows[which(init)] }));
+  const { res, calls } = await behaviorCall(await token(), PENV, ph);
+  const d = await res.json();
+  assert.equal(res.headers.get("Cache-Control"), "no-store");
+  assert.equal(d.configured, true);
+  assert.equal(d.today, "2026-12-03");
+  assert.deepEqual(d.daily[1], { day: "2026-12-03", views: 4, visits: 2, clicks: 6, rage: 0 });
+  assert.deepEqual(d.clicks, [{ label: "閱讀紀錄", page: "/", n: 7 }, { label: "", page: "/works/dotti", n: 2 }]);
+  assert.deepEqual(d.scroll, [{ key: "/", n: 9, scroll: 64 }]);
+  assert.deepEqual(d.entry, [{ key: "/", n: 5 }]);
+  assert.equal(d.exit, null);
+  assert.equal(calls.length, 5);
+  assert.ok(calls.every((c) => c.url === "https://us.posthog.com/api/projects/802318/query/" && c.init.headers.Authorization === "Bearer phx_secret1"));
+  assert.ok(!JSON.stringify(d).includes("phx_secret1"));
+});
+
+test("behavior: PostHog error on the main query is reported without leaking the key", async () => {
+  const bad = await behaviorCall(await token(), PENV, async () => new Response(JSON.stringify({ detail: "Invalid personal API key." }), { status: 401 }));
+  const d = await bad.res.json();
+  assert.match(d.error, /Invalid personal API key/);
+  assert.ok(!JSON.stringify(d).includes("phx_secret1"));
+  const down = await behaviorCall(await token(), PENV, async () => { throw new Error("network down"); });
+  assert.match((await down.res.json()).error, /network down/);
+});
