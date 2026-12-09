@@ -186,6 +186,7 @@ SELECT file, SUM(count) AS total FROM downloads GROUP BY file;
   - `WEB_ANALYTICS_SITE_TAG`：Web Analytics 站點標籤 `4de6ea4ca9354f2d801ea9e706fa9bba`（就是每個頁面追蹤碼裡的 token，公開資訊）。
   - `ANALYTICS_API_TOKEN`：**機密**，要在「我的個人資料 → API 權杖 → 建立權杖 → 自訂權杖」建，權限只給「帳戶 → 帳戶分析 → 讀取」，資源限定這個帳戶；建完把值貼到 Pages 環境變數並選「加密」，不要寫進 repo 或聊天。
   - 這段程式的 GraphQL 查詢沒有用真的權杖試跑過（只有單元測試）；設好變數後如果後台顯示「讀不到訪問人數（…）」，括號裡是 Cloudflare 回的錯誤原因。
+- **PostHog 網站統計**（2026-12-09 加，`site/analytics.js`）：流量、來源、點擊與熱點圖。設定是**無 cookie 模式**（`cookieless_mode: "always"`、`person_profiles: "never"`），不存 cookie 或 localStorage、不認人、不錄影；只在 `congyou727.com` 啟動，本機和 `*.pages.dev` 不送資料。所有公開頁（後台除外）在 `</head>` 前載入它。PostHog 專案 802318（US Cloud）已開「Enable cookieless tracking」和熱點圖；這兩個關掉資料會被丟掉。無 cookie 模式沒有國家資料（看 Cloudflare）。token `phc_` 開頭是公開的。
 - **搜尋表現**（`functions/admin/api/search.js` → `lib/admin-search.js`）：後台伺服器用 Google 服務帳戶讀 Search Console（近 28 天的點擊、曝光、點擊率、平均排名、熱門字詞與頁面）。Google 的資料晚 2 到 3 天，圖表只畫到有資料的最後一天。需要兩個環境變數，沒設時後台顯示「尚未設定」：
   - `GSC_SERVICE_ACCOUNT`：**機密**，服務帳戶的 JSON 金鑰整段內容。服務帳戶 `portfolio-admin@thermal-cathode-513101-a2.iam.gserviceaccount.com`，在 Google Cloud 專案 `thermal-cathode-513101-a2`（個人 Gmail、沒有組織）建立；另一個專案掛在自動建立的組織 `p92072718-org` 底下，組織政策禁止建立金鑰，所以不能用。
   - `GSC_SITE`：`sc-domain:congyou727.com`。

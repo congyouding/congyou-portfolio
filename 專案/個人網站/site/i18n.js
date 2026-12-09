@@ -80,7 +80,7 @@
     "AI 工具技能": "AI tool skills",
     "本網站的文字、圖片、版面，以及原創角色「DOTTI 丁點」的造型、設定、3D 模型與貼圖，皆為丁琮祐創作並保有著作權；未經書面授權請勿重製、改作或商業使用，引用請註明出處。": "All text, images and layouts on this site, and the original character DOTTI (its design, profile, 3D model and stickers), are created and copyrighted by Congyou Ding. Do not copy, adapt or use them commercially without written permission, and credit the source when quoting.",
     "文中提及的 LINE、SolidWorks 等名稱與商標，屬各自權利人所有。": "LINE, SolidWorks and other names mentioned are trademarks of their respective owners.",
-    "隱私：本站用 Cloudflare 統計瀏覽與履歷下載次數，只記總數，不使用 cookie，也不記錄你的 IP 或身分。": "Privacy: this site uses Cloudflare to count page views and résumé downloads. Only totals are kept: no cookies, and no IP address or other personal data.",
+    "隱私：本站用 Cloudflare 和 PostHog 統計瀏覽、點擊與履歷下載次數，不使用 cookie，也不記錄你的 IP 或身分。": "Privacy: this site uses Cloudflare and PostHog to count page views, clicks and résumé downloads. No cookies, and no IP address or other personal data.",
     "CONGYOU，丁琮祐的個人網站，回到頂端": "CONGYOU, Congyou Ding's personal site, back to top",
     "主選單": "Main menu",
     "設計": "Design",
