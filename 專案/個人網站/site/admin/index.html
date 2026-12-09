@@ -588,8 +588,10 @@
       var w = (R - L) / n, pad = Math.min(3, w / 5);
       list.forEach(function (d, i) {
         var hz = zh[i] / max * (B - T), he = en[i] / max * (B - T);
-        if (zh[i]) { var r1 = svg("rect", { class: "barc", x: L + i * w + pad, y: B - hz, width: w - 2 * pad, height: hz, fill: BLUE, rx: 2 }); var t1 = svg("title", {}); t1.textContent = d + " 中文 " + zh[i]; r1.appendChild(t1); c.appendChild(r1); }
-        if (en[i]) { var r2 = svg("rect", { class: "barc", x: L + i * w + pad, y: B - hz - he, width: w - 2 * pad, height: he, fill: ORANGE, rx: 2 }); var t2 = svg("title", {}); t2.textContent = d + " 英文 " + en[i]; r2.appendChild(t2); c.appendChild(r2); }
+        if (!zh[i] && !en[i]) return;
+        var g = svg("g", { class: "barc" }); c.appendChild(g);
+        if (zh[i]) { var r1 = svg("rect", { x: L + i * w + pad, y: B - hz, width: w - 2 * pad, height: hz, fill: BLUE, rx: 2 }); var t1 = svg("title", {}); t1.textContent = d + " 中文 " + zh[i]; r1.appendChild(t1); g.appendChild(r1); }
+        if (en[i]) { var r2 = svg("rect", { x: L + i * w + pad, y: B - hz - he, width: w - 2 * pad, height: he, fill: ORANGE, rx: 2 }); var t2 = svg("title", {}); t2.textContent = d + " 英文 " + en[i]; r2.appendChild(t2); g.appendChild(r2); }
       });
     });
     var both = zh.map(function (x, i) { return x + en[i]; });
