@@ -1,7 +1,8 @@
 {
   "detector": {
     "ignoreRules": [
-      "codex-grid-background"
+      "codex-grid-background",
+      "side-tab"
     ],
     "ignoreFiles": [],
     "ignoreValues": [
@@ -13,6 +14,18 @@
         ],
         "createdAt": "2026-12-12T03:46:01.026Z",
         "reason": "作品列的 row-thumb 是 aria-hidden 裝飾封面，內容刻意貼齊裁切"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-12T04:57:51.861Z",
+        "reason": "品牌字體，刻意保留"
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-12T04:57:51.896Z",
+        "reason": "品牌數字字體，刻意保留"
       }
     ]
   }
