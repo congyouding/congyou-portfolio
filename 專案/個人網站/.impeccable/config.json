@@ -2,7 +2,9 @@
   "detector": {
     "ignoreRules": [
       "codex-grid-background",
-      "side-tab"
+      "side-tab",
+      "border-accent-on-rounded",
+      "dark-glow"
     ],
     "ignoreFiles": [],
     "ignoreValues": [

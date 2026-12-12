@@ -765,9 +765,7 @@ section.block.detail { padding-top: 40px; }
 .facts span { display: inline-flex; align-items: center; gap: 7px; }
 .facts span + span::before { display: none; }
 .facts svg { flex-shrink: 0; width: 15px; height: 15px; color: var(--accent); }
-.live-dot { flex-shrink: 0; width: 8px; height: 8px; margin: 0 3px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); animation: live-glow 2.4s ease-out infinite; }
-@keyframes live-glow { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); } 70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
-@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25); } }
+.live-dot { flex-shrink: 0; width: 8px; height: 8px; margin: 0 3px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25); }
 
 /* 丁點縮圖：改用正面半身大頭渲染（assets/dotti/front.png，用 3D 模型正對鏡頭渲染，不歪頭、不旋轉，左眼眨眼），
    身體在下緣被圖邊切掉，圖的下緣剛好貼齊縮圖框下緣；左右留白一樣，水平置中。
