@@ -39,12 +39,12 @@
 .log .detail-title { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.35; text-wrap: balance; }
 /* 讀完你會知道：引言式（使用者選 T4） */
 .t4 { margin: 0 0 28px; padding-left: 20px; border-left: 3px solid var(--accent); }
-.t4 b { display: block; font-size: 13px; color: var(--accent); }
+.t4 b { display: block; font-size: 13px; color: #1556bd; }
 .t4 p { margin: 4px 0 0; font-size: 17px; font-weight: 700; line-height: 1.7; color: var(--ink); }
 @media (max-width: 600px) { .t4 p { font-size: 15px; } }
 /* 成果：一句話總結（使用者選 R4） */
 .r4 p { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.7; color: var(--ink); }
-.r4 em { font-style: normal; color: var(--accent); background: linear-gradient(transparent 64%, rgba(31,111,235,.18) 64%); }
+.r4 em { font-style: normal; color: #1556bd; background: linear-gradient(transparent 64%, rgba(31,111,235,.18) 64%); }
 .r4 s { color: var(--muted); text-decoration-thickness: 2px; }
 @media (max-width: 600px) { .r4 p { font-size: 17px; } }
 /* 卡關故事式 */
@@ -63,7 +63,7 @@
 .stuck .q { font-weight: 900; color: var(--ink); }
 .stuck .q::before { content: "卡關"; display: block; margin-bottom: 2px; font-size: 12px; color: var(--muted); }
 .stuck .a { font-size: 15px; line-height: 1.8; }
-.stuck .a::before { content: "解法"; display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: var(--accent); }
+.stuck .a::before { content: "解法"; display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: #1556bd; }
 html[lang="en"] .stuck .q::before { content: "Problem"; }
 html[lang="en"] .stuck .a::before { content: "Fix"; }
 .try { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: t; }
@@ -82,7 +82,7 @@ html[lang="en"] .stuck .a::before { content: "Fix"; }
   .log .case-sec > p, .stuck .a { font-size: 14px; }
   .stuck li { grid-template-columns: 1fr; gap: 6px; }
   .try { grid-template-columns: 1fr; }
-  .case-h { font-size: 18px; }
+  .case-h { font-size: 22px; }
 }
 </style>
 <style>.log-meta .g{font-size:12px}.log .case-sec > p.gh-link{margin:32px 0 0}.log .stickers{padding:0;margin:0 0 8px;gap:8px}.sub-h{margin:28px 0 12px;font-size:16px;font-weight:900;color:var(--ink)}.dotti-hero{background:var(--accent-soft);padding:24px}.dotti-hero img{max-height:380px;width:auto!important;margin:0 auto}.log a[href$="dotti-3d.html"]{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;margin-right:10px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:700;text-decoration:none}.log a[href$="dotti-3d.html"]:hover{background:var(--accent-soft)}</style>
@@ -90,13 +90,13 @@ html[lang="en"] .stuck .a::before { content: "Fix"; }
 <link rel="stylesheet" href="../kit.css">
 <style>
 .kitpage .wrap { max-width: 880px; }
-.kit-eyebrow { display: flex; align-items: center; gap: 12px; margin: 8px 0 6px; font-family: var(--num); font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--accent); }
+.kit-eyebrow { display: flex; align-items: center; gap: 12px; margin: 8px 0 6px; font-family: var(--num); font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #1556bd; }
 .kit-eyebrow::after { content: ""; width: 48px; height: 2px; background: var(--accent); }
 .kit-title { text-wrap: balance; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.3; }
 .kit-lead { max-width: 640px; margin: 0 0 18px; font-size: 16px; line-height: 1.85; }
 .kit-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; }
 .kit-stats li { padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; font-weight: 700; color: var(--ink); }
-.kit-stats b { font-family: var(--num); color: var(--accent); }
+.kit-stats b { font-family: var(--num); color: #1556bd; }
 .kit-tl > li > p { margin-bottom: 12px; color: var(--muted); }
 .tool { margin-top: 10px; padding: 18px 20px; background: #fff; border: 3px solid var(--accent-soft); box-shadow: 0 0 0 1px var(--line); border-radius: 14px; transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; }
 @media (hover: hover) { .tool:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line), 0 8px 20px rgba(11,37,69,.08); } }
@@ -106,11 +106,11 @@ html[lang="en"] .stuck .a::before { content: "Fix"; }
 .tool-top small { font-family: var(--num); font-size: 12px; color: var(--muted); }
 .kchip { padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); }
 .kchip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-.kchip.try { border-color: var(--accent); color: var(--accent); }
+.kchip.try { border-color: var(--accent); color: #1556bd; }
 .tool-top .kchip:first-of-type { margin-left: auto; }
 .tool-role { margin: 8px 0 0; font-size: 15px; line-height: 1.8; }
 .tool-note { margin: 12px 0 0; padding: 10px 14px; background: var(--accent-soft); border-radius: 10px; font-size: 14px; line-height: 1.8; }
-.tool-note b { margin-right: 6px; color: var(--accent); }
+.tool-note b { margin-right: 6px; color: #1556bd; }
 .kit-sec { margin-top: 56px; }
 .swap { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 0; padding: 0; }
 .swap li { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; }
