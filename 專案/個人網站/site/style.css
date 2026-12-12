@@ -300,7 +300,7 @@ button.btn { font-family: inherit; line-height: inherit; cursor: pointer; }
 .dl-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 100%; z-index: 5; padding: 6px; background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(15,23,42,.12); }
 .dl-menu[hidden] { display: none; }
 .dl-menu a { display: block; padding: 8px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 15px; white-space: nowrap; }
-.dl-menu a:hover, .dl-menu a:focus-visible { background: var(--panel); color: var(--accent); outline: none; }
+.dl-menu a:hover, .dl-menu a:focus-visible { background: var(--panel); color: var(--accent-dark); outline: none; }
 @media (prefers-reduced-motion: reduce) { .dl-btn svg { transition: none; } }
 
 /* ===== v2 個人風格 =====
@@ -691,7 +691,7 @@ section.block.detail { padding-top: 40px; }
 .group-head .track-tags { margin: 0; }
 .group-head .track-tags li { background: #fff; border: 1px solid var(--line); color: var(--ink); }
 .work-group .work-list { margin-top: 8px; }
-.row-main h4 { margin: 0 0 6px; font-size: 19px; font-weight: 900; line-height: 1.4; color: var(--ink); }
+.row-main h3 { margin: 0 0 6px; font-size: 19px; font-weight: 900; line-height: 1.4; color: var(--ink); }
 @media (max-width: 760px) {
   .group-head { grid-template-columns: 1fr; gap: 8px; padding: 20px; }
   .group-head h3 { font-size: 22px; }
@@ -809,7 +809,7 @@ section.block.detail { padding-top: 40px; }
 .contact-menu .copy-line span { color: var(--text); }
 .contact-menu .copy-line b { font-family: Inter, sans-serif; font-weight: 600; }
 .contact-menu .copy-hint { margin-left: auto; padding-left: 12px; font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); }
-.contact-menu a:hover, .contact-menu a:focus-visible, .contact-menu .copy-line:hover, .contact-menu .copy-line:focus-visible { background: var(--panel); color: var(--accent); outline: none; }
+.contact-menu a:hover, .contact-menu a:focus-visible, .contact-menu .copy-line:hover, .contact-menu .copy-line:focus-visible { background: var(--panel); color: var(--accent-dark); outline: none; }
 .footer-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100px; height: 35px; padding: 0; border: 1px solid #E6EEFB; border-radius: 999px; background: #E6EEFB; color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: background-color 150ms ease-out; }
 .footer-btn:hover { background: #fff; border-color: #fff; }
 html[lang="en"] .footer-btn { width: auto; padding: 0 14px; } /* "View résumé" is wider than 100px */

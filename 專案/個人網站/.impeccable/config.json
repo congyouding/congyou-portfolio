@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-12T03:46:01.026Z",
+        "reason": "作品列的 row-thumb 是 aria-hidden 裝飾封面，內容刻意貼齊裁切"
+      }
+    ]
+  }
+}
