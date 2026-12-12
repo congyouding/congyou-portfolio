@@ -423,7 +423,7 @@ footer .contact a { min-height: 40px; }
    結構：副標題 → 截圖框 → 01 背景 → 02 架構流程卡 → 03 技術棧卡 → 04 效益數據卡 → 上一個／下一個作品 */
 .case .subtitle { margin: 0 0 28px; font-size: 18px; line-height: 1.7; color: var(--text); }
 .case-sec { margin-top: 56px; }
-.case-h { display: flex; align-items: baseline; gap: 12px; margin: 0 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font-size: 20px; font-weight: 900; line-height: 1.4; color: var(--ink); }
+.case-h { display: flex; align-items: baseline; gap: 12px; margin: 0 0 20px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font-size: 28px; font-weight: 900; line-height: 1.4; color: var(--ink); }
 .case-h .no { font-family: var(--num); font-size: 15px; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; }
 .case-sec > p { margin: 0 0 12px; }
 
