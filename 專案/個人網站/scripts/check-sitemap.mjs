@@ -21,11 +21,14 @@ const toFile = (loc) => {
 };
 
 const listed = new Set();
+const locOf = new Map();
 for (const loc of locs) {
   if (!loc.startsWith(ORIGIN)) { problems.push(`sitemap 有不是 ${ORIGIN} 的網址：${loc}`); continue; }
+  // Cloudflare Pages 會把 .html 網址轉到沒有副檔名的版本，sitemap 寫 .html 會被 Google 判成「頁面會重新導向」
+  if (loc.endsWith(".html")) problems.push(`sitemap 網址不要寫 .html（主機會轉址）：${loc}`);
   const f = toFile(loc);
   if (!f) problems.push(`sitemap 列了不存在的頁面：${loc}`);
-  else listed.add(f);
+  else { listed.add(f); locOf.set(f, loc); }
 }
 
 for (const file of htmlFiles()) {
@@ -37,5 +40,13 @@ for (const file of htmlFiles()) {
     continue;
   }
   if (!listed.has(file) && !NOT_LISTED.has(rel(file))) problems.push(`${rel(file)} 是公開頁面，但 sitemap 沒有列`);
+  // 標準網址、og:url 要和 sitemap 寫的一模一樣，不然 Google 會自己挑另一個當正本（「重複網頁」）
+  const loc = locOf.get(file);
+  if (loc) {
+    const canonical = $('link[rel="canonical"]').attr("href");
+    const ogUrl = $('meta[property="og:url"]').attr("content");
+    if (canonical !== loc) problems.push(`${rel(file)} 的 canonical（${canonical}）和 sitemap 的 ${loc} 不一樣`);
+    if (ogUrl && ogUrl !== loc) problems.push(`${rel(file)} 的 og:url（${ogUrl}）和 sitemap 的 ${loc} 不一樣`);
+  }
 }
 finish("sitemap 檢查", problems);

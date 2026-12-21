@@ -65,7 +65,7 @@
 
 ## 分享預覽圖與搜尋縮圖
 - **網站分享預覽圖（公開）**：`site/assets/brand/og.png`（1200 × 630），照首頁封面排（2026-12-02 改，同日第二版）：淺藍灰底、白色超大「丁」從右上角出血、左上 LOGO＋CONGYOU、左邊主視覺大標與一行事實、右邊 3D 丁點（正面、左眼眨眼、兩手朝下、身體往右傾 10°，放大到只露出頭和手、下緣被深藍條切齊；不放本人照片、不放名片。圖檔 `工具/og-dotti.png`：用 `專案/丁點/工具/render_avatar.html` 以 yaw 0、pitch 4、roll 0、dist 240、ty 38、wink 渲染 1600 × 1600，rembg 去背後順時針轉 10°，裁到手的下緣）、網址在深藍條；每頁的 Open Graph／Twitter 標籤都指向它。大標、事實文字寫在 `工具/make_images.py` 的 `HEADLINE`、`FACTS`（網站改了要同步），圖讀 `工具/og-dotti.png`；換圖或改文字後 `python 工具/make_images.py` 重新產生。
-- **Google 搜尋縮圖不放照片**：`site/robots.txt` 禁止搜尋引擎抓 `assets/photo/`；首頁結構化資料（JSON-LD）把縮圖指定為正方形 LOGO `site/assets/brand/logo-square.png`（1200 × 1200，也由 `make_images.py` 產生）。`site/sitemap.xml` 列出全部頁面。Google 要等重新檢索才會換圖，可到 Search Console 對首頁「要求建立索引」加快。
+- **Google 搜尋縮圖不放照片**：`site/robots.txt` 禁止搜尋引擎抓 `assets/photo/`；首頁結構化資料（JSON-LD）把縮圖指定為正方形 LOGO `site/assets/brand/logo-square.png`（1200 × 1200，也由 `make_images.py` 產生）。`site/sitemap.xml` 列出全部頁面。**網址一律不寫 .html**（例如 `https://congyou727.com/works/dotti`）：Cloudflare 會把 .html 網址轉到沒副檔名的版本，sitemap、canonical、og:url、站內連結寫 .html 會被 Google 判成「頁面會重新導向」或「重複網頁，Google 選了不同的標準網頁」（2026-12-21 修正）。Google 要等重新檢索才會換圖，可到 Search Console 對首頁「要求建立索引」加快。
 - LINE、Facebook 會快取預覽：換圖後若還是舊的，到 Facebook「分享偵錯工具」重新抓取；LINE 通常要等一段時間。
 - 個人名片含手機與 LINE，不公開。
 
@@ -230,7 +230,7 @@ npm run check:a11y
 | HTML 語法 | `scripts/check-html.mjs`（html-validate） | 標籤結構、必要屬性。不管 DOCTYPE 大小寫和 inline style |
 | 中英字典 | `scripts/check-i18n.mjs` | 頁面上有中文卻沒有英文對照（規則和 `i18n.js` 一樣：整段文字或 alt／aria-label／title 要完全對上 key）；字典裡沒用到的 key 只警告 |
 | 內部連結 | `scripts/check-links.mjs` | 站內連結、圖片、短網址指向的檔案不存在，或 `#錨點` 找不到；`_redirects` 的目的地不存在或格式錯。外部網址不檢查 |
-| sitemap | `scripts/check-sitemap.mjs` | sitemap 列了不存在的頁面，或公開頁面沒列（跳轉頁、noindex 頁不該列） |
+| sitemap | `scripts/check-sitemap.mjs` | sitemap 列了不存在的頁面，或公開頁面沒列（跳轉頁、noindex 頁不該列）；網址寫了 .html；頁面的 canonical、og:url 和 sitemap 不一致 |
 | 敏感資料 | `scripts/check-sensitive.mjs` | 手機號碼、金鑰、私鑰。**信箱和 LINE ID 是刻意公開的，不會擋** |
 | 無障礙 | `scripts/check-a11y.mjs`（axe＋Playwright） | WCAG 2.1 AA；每頁中英各測一次，首頁「聯絡我」「看履歷」選單展開後也測。嚴重問題算失敗，其他只警告 |
 
