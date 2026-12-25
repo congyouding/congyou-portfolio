@@ -9,7 +9,7 @@
     "影音製作": "Video making",
     "丁點影片，從分鏡到成片怎麼做": "Making a DOTTI video, from storyboard to final cut",
     "六個步驟各用什麼工具，還有一個倒水鏡頭改了哪裡。": "The tool behind each of the six steps, and what changed in one pouring shot.",
-    "丁點設計課": "DOTTI Design Class",
+    "影片專區": "Videos",
     "看更多": "See more",
     "最新一集": "Latest",
     "敬請期待": "Coming soon",
