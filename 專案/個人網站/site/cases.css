@@ -1,0 +1,42 @@
+/* 作品內頁的互動示範：排程（丁點發布管控）、分鏡與成片比較（丁點影片製作）（2026-12-22） */
+.demo { --soft:var(--accent-soft);--num:"Space Grotesk",Inter,"Noto Sans TC",sans-serif;--ease:cubic-bezier(.22,1,.36,1); }
+.log .shot-frame.demo { display: block; aspect-ratio: auto; padding: 20px; overflow: visible; }
+.demo *, .demo *::before { box-sizing: border-box; min-width: 0; }
+.demo button { font: inherit; color: inherit; cursor: pointer; }
+.demo p { margin: 0; }
+.demo img, .demo video, .demo svg { display: block; max-width: none; }
+.demo :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.demo .ui {text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.demo .ui>header {display:flex;justify-content:space-between;align-items:center;padding:13px 24px;background:var(--ink);color:#fff;font-weight:700}.demo .ui>header small {font-size:13px;font-weight:400;color:var(--line)}
+.demo .board {display:grid;grid-template-columns:72px 1fr 1fr;gap:8px 12px;padding:16px 24px 20px;font-size:14px}
+.demo .board .col {font-size:13px;color:var(--muted)}.demo .board .wk {align-self:center;font-size:13px;color:var(--muted)}
+.demo .slot {height:68px;border-radius:10px;border:1px dashed var(--line);transition:background .15s,border-color .15s}.demo .slot.over {border-color:var(--accent);background:var(--soft)}
+.demo .cd {position:relative;display:block;width:100%;height:100%;padding:9px 16px;border-radius:9px;border:1px solid var(--accent);background:var(--soft);color:var(--ink);text-align:left;font-weight:700;line-height:1.5;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.demo .cd small {display:block;font-size:13px;font-weight:400}.demo .slot:has(.cd) {border-color:transparent}
+.demo .slot:has(.held),.demo .slot:has(.mate) {border-color:var(--line)}.demo .slot.over:has(.cd) {border-color:var(--accent)}
+.demo .cd.fixed {background:var(--ink);border-color:var(--ink);color:#fff;cursor:default}.demo .cd:not(.fixed) {cursor:grab}
+.demo .cd.sel {box-shadow:0 0 0 2px var(--accent)}.demo .cd.held {z-index:3;cursor:grabbing;box-shadow:0 12px 26px rgb(11 37 69/.22)}.demo .cd.mate {z-index:2;box-shadow:0 6px 14px rgb(11 37 69/.14)}
+.demo .ctl {display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid var(--line)}.demo .ctl p {flex:1 1 260px;font-size:14px;color:var(--ink);font-weight:500}
+.demo .cmp {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px) minmax(0,1fr);gap:22px;align-items:center;font-size:14px;line-height:1.7}.demo .cmp b {display:block;margin-bottom:4px;font-size:16px;color:var(--ink)}
+.demo .view {position:relative;aspect-ratio:9/11;border-radius:16px;overflow:hidden;background:var(--ink);--p:50%}
+.demo .view>:is(img,video) {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.demo .view>.old {clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.demo .view input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.demo .bar2 {position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}.demo .bar2 i {position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 10px rgb(11 37 69/.3)}.demo .bar2 svg {width:22px}
+.demo .view:has(input:focus-visible) {outline:3px solid var(--accent);outline-offset:3px}
+.demo .tb {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;text-decoration:none;transition:background .2s,color .2s}.demo .tb:hover {background:var(--accent);border-color:var(--accent)}
+.demo .tb.line {background:#fff;color:var(--ink)}.demo .tb.line:hover {background:var(--soft);border-color:var(--ink)}.demo .tb:disabled {opacity:.4;cursor:default;background:#fff;color:var(--ink)}
+#m-how .flowbar { margin-bottom: 24px; }
+.log .flowbar a small { white-space: normal; overflow: visible; }
+.log-result, .log p { text-wrap: pretty; }
+@media (max-width: 760px) {
+  .log .shot-frame.demo { padding: 10px; }
+  .demo .board { grid-template-columns: 44px 1fr 1fr; gap: 8px; padding: 12px 14px 16px; } .demo .cd { padding: 9px 10px; }
+  .demo .ui > header, .demo .ctl { padding-inline: 16px; } .demo .ctl p { flex-basis: 100%; } .demo .ctl .tb { padding: 0 16px; }
+  .demo .cmp { grid-template-columns: 1fr 1fr; gap: 12px 20px; align-items: start; } .demo .cmp .mid { grid-column: 1 / -1; grid-row: 1; }
+}
+@media (max-width: 600px) {
+  #m-how .flowbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow: visible; }
+  #m-how .flowbar li { min-width: 0; width: auto; margin: 0; } #m-how .flowbar li::before, #m-how .flowbar li::after { display: none; }
+  #m-how .flowbar a { display: block; width: 100%; box-sizing: border-box; }
+}
+@media (prefers-reduced-motion: reduce) { .demo * { animation: none !important; transition: none !important; } }

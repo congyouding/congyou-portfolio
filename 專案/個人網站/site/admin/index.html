@@ -544,7 +544,7 @@
     if (data.pages.length) fill($("s-pages"), q(data.pages, function (k) { return k.replace(/^https:\/\/congyou727\.com/, "") || "/"; })); else empty($("s-pages"), 4);
   }
 
-  var PAGES = { "/": "首頁", "/dotti-3d": "丁點 3D", "/works/dotti": "作品：丁點", "/works/slide-builder": "作品：簡報技能", "/works/tech-news": "作品：新聞推播", "/works/claude-skills": "作品：技能庫", "/works/toolkit": "紀錄：工具組合包" };
+  var PAGES = { "/": "首頁", "/dotti-3d": "丁點 3D", "/works/dotti": "作品：丁點", "/works/slide-builder": "作品：簡報技能", "/works/tech-news": "作品：新聞推播", "/works/claude-skills": "作品：技能庫", "/works/dotti-video": "作品：丁點影片製作", "/works/dotti-planner": "作品：丁點發布管控", "/works/toolkit": "紀錄：工具組合包（已併入影片製作）" };
   function pageName(p) { p = (p || "/").replace(/\.html$/, "").replace(/(.)\/$/, "$1"); return PAGES[p] || p; }
   function renderBehavior(data) {
     if (data.configured === false) return say("bmsg", "點擊與行為還沒接上：需要在 Cloudflare Pages 設定 POSTHOG_PERSONAL_API_KEY（機密）與 POSTHOG_PROJECT_ID，設定方式寫在專案 README。");

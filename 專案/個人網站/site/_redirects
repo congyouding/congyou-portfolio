@@ -32,3 +32,7 @@
 /works/fuby        /works/dotti                301
 /fuby-3d.html      /dotti-3d                   301
 /fuby-3d           /dotti-3d                   301
+
+# 搬家的頁面：工具組合包併入丁點影片製作（2026-12-22）
+/works/toolkit.html /works/dotti-video         301
+/works/toolkit      /works/dotti-video         301
