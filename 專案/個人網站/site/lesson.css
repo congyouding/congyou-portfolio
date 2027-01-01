@@ -21,6 +21,7 @@
 #lesson .ls-tag.on { color: var(--accent); }
 /* 播放鈕放右上：右下是丁點的臉 */
 #lesson .ls-play { position: absolute; right: 14px; top: 14px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(230, 238, 251, .4); color: #fff; transition: transform .25s cubic-bezier(.22,1,.36,1); }
+#lesson .ls-play.low { top: auto; bottom: 14px; }
 #lesson .ls-play svg { width: 20px; height: 20px; }
 #lesson .ls-ico { position: absolute; left: 42%; top: 40%; display: grid; place-items: center; width: 25%; aspect-ratio: 1; border-radius: 18%; background: #fff; color: var(--accent); font: 700 30px/1 "Space Grotesk", Inter, sans-serif; transform: translate(-50%, -50%) rotate(-6deg); }
 #lesson li:nth-child(3) .ls-ico { transform: translate(-50%, -50%) rotate(6deg); }
@@ -33,5 +34,5 @@
 #lesson a.ls-card:hover .ls-play, #lesson a.ls-card:focus-visible .ls-play { transform: scale(1.08); }
 #lesson a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (max-width: 1000px) { #lesson .ls-tag { left: 8px; bottom: 6px; padding: 0 8px; font-size: 12px; } #lesson .ls-list { gap: 20px; } #lesson .ls-list > li { flex-basis: calc((100% - 40px) / 2.4); } }
-@media (max-width: 700px) { #lesson .ls-list { gap: 16px; } #lesson .ls-list > li { flex-basis: 82%; } #lesson h3 { font-size: 18px; margin-top: 12px; } #lesson .ls-play { right: 10px; top: 10px; } #lesson .ls-more { min-height: 44px; } }
+@media (max-width: 700px) { #lesson .ls-list { gap: 16px; } #lesson .ls-list > li { flex-basis: 82%; } #lesson h3 { font-size: 18px; margin-top: 12px; } #lesson .ls-play { right: 10px; top: 10px; } #lesson .ls-play.low { top: auto; bottom: 10px; } #lesson .ls-more { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { #lesson * { transition: none !important; } #lesson a.ls-card:hover .ls-thumb, #lesson a.ls-card:hover .ls-play { transform: none; } }
