@@ -29,7 +29,7 @@
 </script>
 <link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=20261225a">
-<link rel="stylesheet" href="lesson.css?v=20261225a">
+<link rel="stylesheet" href="lesson.css?v=20270101a">
 <script>
 /* 丁點開場動畫：每個分頁只播一次；網址帶 #錨點、系統設定「減少動態效果」時不播；?intro 強制播。動畫在 intro.js */
 (function () {
@@ -342,14 +342,14 @@
   <section class="home-sec" id="lesson">
     <div class="wrap">
       <div class="sec-head"><h2 class="block-title">影片專區</h2><a class="ls-more" href="https://www.youtube.com/@dotti727" target="_blank" rel="noopener">看更多<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      <!-- 一張卡一集，只放長片。新的一集上架時：把 div.ls-card 改成 a.ls-card（連到影片）、換上封面圖、標題和說明，標籤和播放鈕照第 1 集 -->
+      <!-- 一張卡一集，只放長片。新的一集上架時：把 div.ls-card 改成 a.ls-card（連到影片）、換上封面圖、標題和說明，「最新一集」標籤移到新的一集。播放鈕預設右上，會擋到封面的字就加 low 改放右下 -->
       <ul class="ls-list carousel">
         <li><a class="ls-card" href="https://youtu.be/qbUV-uXm8Fw" target="_blank" rel="noopener">
-          <div class="ls-thumb"><img src="assets/lesson/ep01/cover.jpg" alt="" width="960" height="540" loading="lazy"><span class="ls-tag on">最新一集</span><span class="ls-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span></div>
+          <div class="ls-thumb"><img src="assets/lesson/ep01/cover.jpg" alt="" width="960" height="540" loading="lazy"><span class="ls-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span></div>
           <h3>設計師怎麼解決問題？</h3><p>拿一支會滴水的壺嘴，示範解決問題的四步。</p></a></li>
-        <li><div class="ls-card">
-          <div class="ls-thumb"><span class="ls-ico" aria-hidden="true">02</span><img class="ls-dot" src="assets/dotti/front.png" alt="" width="600" height="600" loading="lazy"><span class="ls-tag">敬請期待</span></div>
-          <h3>第 2 集</h3></div></li>
+        <li><a class="ls-card" href="https://youtu.be/SM4E-3FRdAA" target="_blank" rel="noopener">
+          <div class="ls-thumb"><img src="assets/lesson/ep02/cover.jpg" alt="" width="960" height="540" loading="lazy"><span class="ls-tag on">最新一集</span><span class="ls-play low" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></span></div>
+          <h3>為什麼有些東西一看就會用？</h3><p>從一扇常被推錯的門，看懂好設計怎麼溝通。</p></a></li>
         <li><div class="ls-card">
           <div class="ls-thumb"><span class="ls-ico" aria-hidden="true">03</span><img class="ls-dot" src="assets/dotti/front.png" alt="" width="600" height="600" loading="lazy"><span class="ls-tag">敬請期待</span></div>
           <h3>第 3 集</h3></div></li>
@@ -637,6 +637,6 @@ document.querySelectorAll('.g-filter button').forEach(function (b) {
   };
 });
 </script>
-<script src="i18n.js?v=20261225a"></script>
+<script src="i18n.js?v=20270101a"></script>
 </body>
 </html>
